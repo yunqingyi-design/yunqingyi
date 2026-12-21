@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yunqing Yi — Product Designer</title>
+<meta name="description" content="Yunqing Yi is a product designer in the San Francisco Bay Area with 6+ years designing consumer e-commerce and operations products. Design owner across loyalty, growth, checkout and the drivers app at Weee!.">
+<meta property="og:title" content="Yunqing Yi — Product Designer">
+<meta property="og:description" content="Growth and loyalty products that move business numbers and keep users' trust. 6+ years in consumer e-commerce and operations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yunqingyi.com/">
+<!-- Link previews need a full URL. Update if the site lives somewhere else. -->
+<meta property="og:image" content="https://yunqingyi.com/assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16181D;
+  --ink-2:#5A5E68;
+  --ink-3:#8E929C;
+  --paper:#FCFCFA;
+  --soft:#F4F4F1;
+  --line:#E8E8E4;
+  --todo:#B26B00;
+  --todo-bg:#FFF7E8;
+  --maxw:1080px;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+@media(max-width:560px){.wrap{padding:0 18px}}
+
+/* ---------- image slots still to fill ---------- */
+.ph{border:1.5px dashed #E2C58F;background:var(--todo-bg);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--todo);font-size:13.5px;line-height:1.5}
+.ph b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.todo-text{color:var(--todo);background:var(--todo-bg);padding:1px 6px;border-radius:4px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;background:rgba(252,252,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:50}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:20px;font-weight:600;white-space:nowrap;letter-spacing:-.01em}
+.logo em{color:var(--ink-3);font-style:normal;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.nav-links a:hover,.nav-links a.on{color:var(--ink)}
+.nav-links a.resume-link{color:var(--ink);border:1px solid var(--ink);padding:6px 14px;border-radius:99px;transition:all .15s}
+.nav-links a.resume-link:hover{background:var(--ink);color:#fff}
+@media(max-width:560px){.nav-in{padding:12px 18px}.logo{font-size:18px}.nav-links{gap:14px;font-size:13.5px}.nav-links a.resume-link{padding:5px 12px}}
+
+/* ---------- routing ---------- */
+.page{display:none}
+.page.active{display:block}
+
+/* ---------- home hero ---------- */
+.hero{padding:88px 0 56px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:22px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);padding:6px 14px 6px 12px;border-radius:99px;margin-bottom:26px}
+.status i{width:8px;height:8px;border-radius:50%;background:#2E9E5B;display:block}
+.intro{font-size:20px;font-weight:500;color:var(--ink-2);margin-bottom:14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.intro b{color:var(--ink);font-weight:700}
+.say{font-size:13px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:#fff}
+.hero h1{font-weight:500;font-size:clamp(34px,5.2vw,58px);line-height:1.1;letter-spacing:-.03em;max-width:900px}
+.hero h1 em{font-style:normal;font-weight:800}
+.hero .sub{margin-top:24px;font-size:17.5px;line-height:1.65;color:var(--ink-2);max-width:640px}
+.cta-row{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;font-size:14px;font-weight:700;transition:all .15s;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.ghost{color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* proof strip */
+.proof{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof>div{padding:22px 20px 22px 0}
+.proof>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.proof .n{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.proof .l{font-size:12.5px;color:var(--ink-3);margin-top:8px;line-height:1.45}
+@media(max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof>div:nth-child(3){padding-left:0;border-left:none}.proof>div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- work grid ---------- */
+.work{padding:40px 0 30px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.section-head h2{font-weight:700;font-size:26px;letter-spacing:-.02em}
+.section-head span{font-size:13px;color:var(--ink-3)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:5fr 7fr;gap:48px;padding:40px 0;border-bottom:1px solid var(--line)}
+.row .txt{display:flex;flex-direction:column}
+/* cover images: 3:2 — export at 1800 x 1200 px */
+.row .pic{aspect-ratio:2048/920;border-radius:12px;overflow:hidden;background:var(--soft);transition:transform .25s}
+.row .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.row:hover .pic{transform:scale(1.015)}
+.row .tagline{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;line-height:1.2}
+.row h3{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:12px}
+.row .result{font-size:14px;color:var(--ink-3);font-weight:500}
+.row .more-link{margin-top:auto;padding-top:22px;font-size:14px;font-weight:700;color:var(--ink);line-height:1}
+.row:hover .more-link{text-decoration:underline}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:18px;padding:28px 0}.row .pic{order:-1}.row h3{font-size:22px}.row .more-link{margin-top:0;padding-top:16px}}
+.p-card .read{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px}
+
+/* more work */
+.more{padding:60px 0 90px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile .media{aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+.tile .media .ph{height:100%;border-radius:12px}
+.tile .tk{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:16px 0 6px;display:flex;gap:8px;align-items:center}
+.tile .tk .wip{font-size:10.5px;letter-spacing:.06em;color:var(--todo);background:var(--todo-bg);padding:2px 8px;border-radius:99px}
+.tile h4{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.tile p{font-size:14px;color:var(--ink-2)}
+
+/* ---------- case study pages ---------- */
+.case-hero{padding:64px 0 40px}
+.back{font-size:13px;color:var(--ink-3);display:inline-block;margin-bottom:28px}
+.back:hover{color:var(--ink)}
+.case-hero .tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;color:var(--ink-3)}
+.case-hero h1{font-weight:700;font-size:clamp(30px,4.4vw,44px);line-height:1.14;letter-spacing:-.025em;max-width:820px}
+.case-hero .problem{margin-top:20px;font-size:17px;color:var(--ink-2);max-width:660px}
+
+/* role + decisions */
+.role{display:grid;grid-template-columns:240px 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:34px;overflow:hidden}
+.role .facts-col{padding:22px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.role .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.role .v{font-size:14px;font-weight:600;line-height:1.45}
+.role .dec{padding:22px 26px}
+.role .dec ol{list-style:none;counter-reset:d;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.role .dec li{counter-increment:d;position:relative;padding-left:30px;font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.role .dec li::before{content:counter(d,decimal-leading-zero);position:absolute;left:0;top:1px;font-size:12px;font-weight:800;color:var(--ink-3)}
+.role .dec li strong{color:var(--ink)}
+@media(max-width:760px){.role{grid-template-columns:1fr}.role .facts-col{border-right:none;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;gap:14px 28px}}
+
+.stat-band{display:flex;gap:36px 52px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap;margin-top:40px}
+.stat-band.in-row{margin:0;padding:2px 0 4px;border:none;gap:24px 48px}
+.stat-band.in-row .n{font-size:32px}
+@media(max-width:560px){.stat-band{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}.stat-item .n{font-size:30px !important}}
+.stat-item .n{font-weight:700;font-size:38px;line-height:1;letter-spacing:-.025em}
+.stat-item .l{font-size:12.5px;line-height:1.45;color:var(--ink-3);margin-top:8px;max-width:180px}
+.case-section{padding:52px 0}
+.case-section + .case-section{border-top:1px solid var(--line)}
+.case-section h2{font-weight:700;font-size:26px;letter-spacing:-.02em;margin-bottom:12px;max-width:720px;line-height:1.25}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;color:var(--ink-3)}
+.case-section p{color:var(--ink-2);max-width:680px;margin-bottom:14px;font-size:15.5px}
+.case-section p strong{color:var(--ink)}
+.img-slot{margin:24px 0}
+.img-slot .ph{min-height:320px}
+.img-slot.tall .ph{min-height:440px}
+figure{margin:28px 0}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:10px;max-width:680px}
+figcaption strong{color:var(--ink-2)}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+.img-2col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+@media(max-width:700px){.img-2col{grid-template-columns:1fr}}
+.img-2col .ph{min-height:280px}
+
+/* narrative components */
+.tension{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+@media(max-width:700px){.tension{grid-template-columns:1fr}}
+.t-card{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fff}
+.t-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.t-card p{font-size:15px;color:var(--ink-2);margin:0;max-width:none}
+.statement{margin:30px 0;padding:28px 32px;border-radius:14px;background:var(--soft)}
+.statement p{font-size:22px;line-height:1.4;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0;max-width:660px}
+@media(max-width:560px){.statement{padding:22px}.statement p{font-size:19px}}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+.moves.m4{grid-template-columns:repeat(2,1fr)}
+.moves.m2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.moves,.moves.m4,.moves.m2{grid-template-columns:1fr}}
+.move{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.move .m-n{font-size:12px;font-weight:800;letter-spacing:.08em;margin-bottom:10px;color:var(--ink-3)}
+.move h4{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.35}
+.move p{font-size:13.5px;color:var(--ink-2);margin:0;max-width:none}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+@media(max-width:760px){.ba{grid-template-columns:1fr}}
+.ba-item{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.ba-row{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ba-row .b{font-size:17px;color:var(--ink-3)}
+.ba-row .ar{font-size:13px;color:var(--ink-3)}
+.ba-row .a{font-size:17px;font-weight:800}
+.ba-item p{font-size:13.5px;color:var(--ink-2);margin:0;max-width:none}
+.note{margin:26px 0 0;padding:18px 22px;border:1px dashed #D6D6D0;border-radius:12px}
+.note .t-label{margin-bottom:8px}
+.note p{font-size:14.5px;margin:0;max-width:none}
+
+/* results table */
+.rtable{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;max-width:760px}
+.rtable th{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.rtable td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+.rtable td:first-child{color:var(--ink);font-weight:600}
+.rtable td.num{font-weight:800;color:var(--ink);white-space:nowrap}
+@media(max-width:560px){.rtable{font-size:13px}}
+
+/* learnings */
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 0}
+@media(max-width:700px){.learn{grid-template-columns:1fr}}
+.learn div{background:var(--soft);border-radius:12px;padding:20px 22px}
+.learn p{font-size:14.5px;margin:0;max-width:none}
+
+.case-cta{padding:56px 0 40px;text-align:center;border-top:1px solid var(--line)}
+.case-cta h3{font-weight:700;font-size:24px;letter-spacing:-.02em;margin-bottom:8px}
+.case-cta p{color:var(--ink-2);margin:0 auto 22px;max-width:520px}
+.case-next{display:flex;justify-content:space-between;gap:16px;padding:0 0 70px;font-size:14px;font-weight:600}
+.case-next a{color:var(--ink-2)}
+.case-next a:hover{color:var(--ink)}
+
+
+/* case study v2 components */
+.proto-card{background:#F6F3EA;border-radius:16px;padding:26px 28px;max-width:760px}
+.proto-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A6400;background:#FBEFC4;border-radius:999px;padding:4px 10px;margin-bottom:14px}
+.proto-card p{color:var(--ink-2);font-size:15.5px;margin-bottom:14px}
+.proto-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:4px 0 8px}
+.proto-list{margin:0 0 20px 18px;color:var(--ink-2);font-size:15px;display:grid;gap:6px}
+.proto-list b{color:var(--ink);font-weight:600}
+.proto-btn{display:inline-flex;align-items:center;gap:6px;background:#1a1a1a;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.proto-btn:hover{opacity:.85}
+.proto-card .proto-note{font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
+
+.torch-media .torch-vid{width:100%;height:100%;object-fit:cover;display:block}
+
+.torch-media{position:relative;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(120% 90% at 50% 110%,#F6D9D6 0%,#E4E7F6 55%,#EEF0F8 100%)}
+.torch-media img{height:88%;width:auto;display:block;margin-bottom:-6%;filter:drop-shadow(0 14px 22px rgba(30,40,90,.22));animation:torchFloat 4.5s ease-in-out infinite}
+@keyframes torchFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.torch-media img{animation:none}}
+
+.tile .media.tool-open{display:block;position:relative;width:100%;padding:0;border:0;background:#F3E8F5;cursor:zoom-in}
+.tile .media.tool-open img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.tile .media.tool-open:hover img{transform:scale(1.03)}
+.tile .media.tool-open .tool-try{right:14px;bottom:14px}
+
+.tool-fig .tool-open{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden}
+.tool-fig .tool-open img{transition:transform .35s ease}
+.tool-fig .tool-open:hover img{transform:scale(1.015)}
+.tool-try{position:absolute;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;background:#1a1a1a;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .2s}
+.tool-try i{font-style:normal;font-size:11px}
+.tool-fig .tool-open:hover .tool-try{transform:translateY(-2px)}
+.tool-fig figcaption{font-size:13px;color:var(--ink-3);margin-top:10px;text-align:center}
+.tool-modal{position:fixed;inset:0;z-index:1000;background:rgba(20,16,24,.55);backdrop-filter:blur(4px);display:flex;flex-direction:column;padding:28px}
+.tool-modal[hidden]{display:none}
+.tm-bar{display:flex;align-items:center;gap:16px;background:#fff;border-radius:14px 14px 0 0;padding:10px 12px 10px 18px;border-bottom:1px solid #eee}
+.tm-title{font-weight:600;font-size:14px;flex:1}
+.tm-link{font-size:13px;color:#1860c4;text-decoration:none}
+.tm-close{width:34px;height:34px;border-radius:50%;border:0;background:#f1efe9;font-size:15px;cursor:pointer}
+.tm-frame{flex:1;width:100%;border:0;background:#f4f3ef;border-radius:0 0 14px 14px}
+html.tm-lock,html.tm-lock body{overflow:hidden}
+@media (max-width:760px){.tool-modal{padding:0}.tm-bar{border-radius:0}.tm-frame{border-radius:0}.tm-link{display:none}.tool-try{right:10px;bottom:10px;font-size:12px;padding:8px 12px}}
+
+#page-about .st-star,#page-about .st-hug{width:56px !important;height:auto}
+#page-about .st-star{transform:rotate(6deg);margin-top:-6px}
+#page-about .st-hug{margin:24px 0 8px;transform:rotate(-4deg)}
+
+.about-grid.no-photo{grid-template-columns:1fr;max-width:760px}
+#page-about .st-hug{width:120px;margin:28px 0 10px;transform:rotate(-3deg)}
+
+#page-about .st{display:block;height:auto;pointer-events:none;user-select:none}
+#page-about .st-h1{display:flex;align-items:center;gap:14px}
+#page-about .st-star{width:64px;transform:rotate(6deg);margin-top:-10px}
+#page-about .st-h2{display:flex;align-items:flex-end;justify-content:space-between}
+#page-about .st-tea{width:62px;margin:-28px 4px -6px 0;transform:rotate(-4deg)}
+#page-about .st-p{overflow:hidden}
+#page-about .st-corgis{float:right;width:118px;margin:-6px 0 6px 18px;transform:rotate(3deg)}
+#page-about .st-sleep{width:130px;margin:18px auto 0;opacity:.95}
+@media (max-width:760px){#page-about .st-sleep{display:none}#page-about .st-star{width:52px}#page-about .st-corgis{width:96px}}
+
+#page-about .principles{margin-bottom:34px}
+#page-about .bio-2{margin-top:0}
+
+.off-work{list-style:none;margin:10px 0 36px;padding:0;border-top:1px solid var(--line)}
+.off-work li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.ow-k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8A6400;padding-top:2px}
+@media (max-width:760px){.off-work li{grid-template-columns:1fr;gap:2px}}
+
+.la-m{display:none}
+.tree-hint{text-align:center !important}
+@media (max-width:760px){
+  .la-shots{display:none !important}
+  .la-m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;background:#F2EFE8;border-radius:12px;padding:16px 14px 12px;margin:0 0 16px}
+  .la-m img{width:100%;height:auto;display:block;border:0 !important;box-shadow:none !important;background:none !important;padding:0 !important;margin:0 !important;border-radius:0 !important}
+  .la-m img:only-of-type{grid-column:2}
+  .la-m span{grid-column:1/-1;font-size:11.5px;color:var(--ink-3);border-top:1.5px solid #D9D3C4;padding-top:8px}
+}
+
+.tree-hint{display:none;font-size:12px;color:var(--ink-3,#8a8a8a);margin:8px 0 0;text-align:right}
+@media (max-width:760px){.tree-hint{display:block}}
+
+.r-pair img{width:100%;height:auto;display:block;border:0 !important;border-radius:14px !important}
+
+.shot-grid figure img{border:0 !important;border-radius:14px !important;display:block;width:100%;height:auto}
+
+.cm-img{display:block;width:calc(100% + 16px);margin:-6px -8px 16px;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.g-img{background:#F3E8F5}
+.guide-img{width:100%;height:auto;display:block;border-radius:16px}
+
+.ds-fig img{width:100%;height:auto;display:block;border-radius:16px;border:0}
+.ab-img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:12px;margin-bottom:16px;background:#E4ECF7;border:0}
+
+.res3.r2c{grid-template-columns:1fr 1.5fr}
+.win3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.w3{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px}
+.case-section .w3 p{font-size:15px;color:var(--ink);margin:6px 0 0}
+@media(max-width:700px){.win3{grid-template-columns:1fr}}
+.tree-scroll{width:100%;overflow-x:auto}
+.tree{min-width:820px;width:max-content;margin:0 auto;display:flex;justify-content:flex-start}
+.tree ul{display:flex;justify-content:center;padding:18px 0 0;margin:0;position:relative}
+.tree>ul{padding-top:0}
+.tree li{list-style:none;text-align:center;position:relative;padding:18px 5px 0;display:flex;flex-direction:column;align-items:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:1.5px solid #CFC8B8}
+.tree li::after{right:auto;left:50%;border-left:1.5px solid #CFC8B8}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:1.5px solid #CFC8B8;border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:1.5px solid #CFC8B8}
+.tree>ul>li{padding-top:0}
+.tree .sm-node{white-space:nowrap}
+.tree .sm-node.root{background:#fff;border:1.5px solid var(--ink)}
+.tree .sm-node.leaf{font-size:13.5px;color:var(--ink);padding:8px 13px;background:#FAF8F3}
+.tree .sm-node.leaf.home{background:#FBEFC4;border-color:#F0DCA0}
+.tree .sm-node.flow{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.tree .sm-node.flow .fl-t{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin:0 0 2px}
+.tree .sm-node.flow span:not(.fl-t){font-size:12.5px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:0}
+.sitemap{background:#F6F3EA;border:1px solid #ECE6D3;border-radius:18px;padding:24px;margin:22px 0 0;display:flex;flex-direction:column;align-items:center}
+.sm-node{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:center}
+.sm-node b{display:block;font-size:14.5px;color:var(--ink)}
+.sm-node span{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.sm-node.home{background:#FBEFC4;border-color:#F0DCA0}
+.sm-node.home span{color:#8A6400}
+.sm-down{display:block;width:1.5px;height:22px;background:#CFC8B8;margin:6px 0}
+.sm-app{width:100%;max-width:680px;background:#fff;border:1.5px solid var(--ink);border-radius:22px;padding:18px}
+.sm-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sm-side{max-width:46%;text-align:left;background:#FAF8F3}
+.sm-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin-bottom:8px}
+.sm-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sm-flow-wrap{margin:14px auto 0;padding-top:14px;border-top:1px dashed #D9D3C4}
+.sm-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0}
+.sm-flow span{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.sm-flow span.on{background:#FBEFC4;border-color:#E8C766;color:#6E5000}
+.sm-flow i{width:18px;height:1.5px;background:#CFC8B8}
+.sm-flow em{font-style:normal;font-size:12px;color:var(--ink-3)}
+.dr-ba{max-width:560px !important;background:#F2EFE8 !important}
+.dr-ba img{border-radius:12px !important;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.dr-ba span{color:var(--ink-3) !important}
+@media(max-width:600px){.sm-top{flex-direction:column}.sm-side{max-width:none}.sm-tabs{grid-template-columns:1fr}}
+.ds-color{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;margin:18px 0 14px}
+.dsc{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+.dsc .sw{flex:0 0 52px;height:52px;border-radius:12px;display:block}
+.dsc b{display:block;font-size:15px;color:var(--ink);font-family:ui-monospace,Menlo,monospace;margin-top:2px}
+.dsc span:not(.sw){display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.dsc-arrow{align-self:center;justify-self:center;width:20px;height:1.5px;background:#CFC8B8;position:relative}
+.dsc-arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:6px solid #CFC8B8;border-right:0}
+.st-steps{margin:4px 0 12px !important}
+.st-steps span{font-size:12px !important;padding:5px 11px !important}
+.st-steps i{width:16px !important}
+@media(max-width:700px){.ds-color{grid-template-columns:1fr;gap:10px}.dsc-arrow{display:none}}
+.two-step{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;margin:22px 0 0}
+.stp{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 20px}
+.stp.focus{background:#FFF9E8;border-color:#F0DCA0}
+.stp-n{font-size:12px;font-weight:700;color:var(--ink-3)}
+.stp.focus .stp-n{color:#8A6400}
+.stp h4{font-size:17px;margin:4px 0 6px}
+.case-section .stp p{font-size:14.5px;color:var(--ink-2);margin:0}
+.stp-arrow{align-self:center;justify-self:center;width:20px;height:1.5px;background:#CFC8B8;position:relative}
+.stp-arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:6px solid #CFC8B8;border-right:0}
+.dfc.wide{grid-column:1/-1}
+@media(max-width:700px){.two-step{grid-template-columns:1fr;gap:10px}.stp-arrow{display:none}}
+.app-map .am-part.wide{grid-column:1/-1}
+.app-map{grid-template-columns:1fr 1fr !important}
+.dr-found{display:grid;grid-template-columns:1fr 260px;gap:28px;align-items:start;margin:22px 0 28px}
+.df-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dfc{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px}
+.case-section .dfc p{font-size:14.5px;color:var(--ink);margin:6px 0 0}
+.dr-shot{margin:0 !important;background:#F2EFE8;border-radius:16px;padding:20px 20px 0;overflow:hidden}
+.dr-shot img{width:100%;height:auto;display:block;border-radius:14px 14px 0 0 !important;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.dr-shot figcaption{font-size:12px;color:var(--ink-3);text-align:center;padding:10px 0 12px}
+@media(max-width:760px){.dr-found{grid-template-columns:1fr}.df-cards{grid-template-columns:1fr}.dr-shot{max-width:280px}}
+.app-map{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:22px 0 28px}
+.am-part{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start}
+.am-part.major{background:#FFF9E8;border-color:#F0DCA0}
+.am-name{font-size:16px;font-weight:700;color:var(--ink)}
+.am-desc{font-size:13.5px;color:var(--ink-2);margin:3px 0 12px}
+.am-flow{display:flex;align-items:center;margin:-4px 0 14px;flex-wrap:wrap}
+.am-flow span{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px;background:#fff;border:1px solid #F0DCA0;color:var(--ink)}
+.am-flow span.on{background:#FBEFC4;border-color:#E8C766;color:#6E5000}
+.am-flow i{width:22px;height:1.5px;background:#D9C58C}
+.am-tag{margin-top:auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#FBEFC4;color:#8A6400}
+.am-tag.light{background:#EDEAE2;color:var(--ink-2)}
+@media(max-width:700px){.app-map{grid-template-columns:1fr}}
+.opt-frame{border:1px solid #ECE6D3;background:#F6F3EA;border-radius:18px;padding:22px 22px 0;margin:28px 0 0}
+.of-head{font-size:14px;color:var(--ink-2);margin-bottom:14px}
+.opt-frame .co-opts{margin:0}
+.co-opts .nm-tag:not(.ship){background:#EDEAE2;color:var(--ink-2)}
+.of-foot{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;margin:20px -22px 0;padding:18px 22px 20px;border-top:1px solid #E4DCC6}
+.case-section .of-foot p{font-size:15px;color:var(--ink);margin:4px 0 0;max-width:none}
+.of-why .t-label{color:#8A6400}
+@media(max-width:700px){.of-foot{grid-template-columns:1fr;gap:14px}}
+.co-opts .nm-name{color:var(--ink) !important}
+.pc{list-style:none;margin:6px 0 0;padding:0}
+.pc li{font-size:13.5px;color:var(--ink-2);padding:3px 0 3px 22px;position:relative;line-height:1.45}
+.pc li::before{position:absolute;left:0;top:3px;width:16px;text-align:center;font-weight:700}
+.pc li.pro::before{content:"+";color:#2E7D4F}
+.pc li.con::before{content:"−";color:#B4442F}
+.co-flows{margin:20px 0 0;border-top:1px solid var(--line)}
+.cf-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cf-row .co-flow{margin:0}
+.cf-k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.cf-row.final .cf-k{color:#8A6400}
+.cf-note{font-size:13px;color:var(--ink-3);text-align:right}
+.cf-row.final .cf-note{color:var(--ink);font-weight:600}
+@media(max-width:700px){.cf-row{grid-template-columns:1fr;gap:6px}.cf-note{text-align:left}}
+.dv-steps{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin-top:14px}
+.dvs{border-radius:12px;background:#fff;border:1px solid var(--line);padding:16px 18px}
+.dvs-n{font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:6px}
+.case-section .dvs p{font-size:16px;line-height:1.45;color:var(--ink);margin:0}
+.dvs.root{background:#FBEFC4;border-color:#F0DCA0}
+.dvs.root .dvs-n{color:#8A6400}
+.case-section .dvs.root p{color:var(--ink)}
+.dv-known{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid #E4DCC6}
+.dk-l{font-size:13px;color:var(--ink-3);margin-right:4px}
+.dk{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+@media(max-width:760px){.dv-steps{grid-template-columns:1fr}}
+.dive{border:1px solid #ECE6D3;border-radius:16px;background:#F6F3EA;padding:26px 28px 24px;margin:0 0 20px}
+.case-section .dive p.dv-big{font-size:22px;line-height:1.35;font-weight:500;letter-spacing:-.01em;color:var(--ink);margin:8px 0 22px;max-width:680px}
+.dv-big strong{font-weight:700;background:linear-gradient(transparent 62%,#F6D77A 62%)}
+.dv-h{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:10px}
+.dv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dv{background:#F6F3EA;border-radius:10px;padding:14px 16px}
+.dv b{display:block;font-size:15px;color:var(--ink)}
+.dv span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.case-section .dive p.dv-then{max-width:none;font-size:15px;color:var(--ink-2);margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:700px){.dv-grid{grid-template-columns:1fr}.case-section .dive p.dv-big{font-size:19px}}
+.co-flowfig{margin:28px 0 36px !important;background:linear-gradient(160deg,#EEF8F6 0%,#D6EEE8 100%);border-radius:16px;padding:40px 24px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden;min-height:420px}
+.co-flowfig img{width:300px;max-width:80%;height:auto;display:block;border:0 !important;background:none !important;border-radius:22px 22px 0 0 !important;filter:drop-shadow(0 10px 24px rgba(20,90,80,.16))}
+.co-flowfig figcaption{width:calc(100% + 48px);box-sizing:border-box;text-align:center;font-size:12px;color:#4F6B66;padding:12px 0 16px;margin:0 -24px;background:#D6EEE8;position:relative;box-shadow:0 -30px 30px #D6EEE8}
+.res-strip.r2{grid-template-columns:1fr 1fr}
+.dec-cards.c2{grid-template-columns:1fr 1fr}
+@media(max-width:760px){.dec-cards.c2{grid-template-columns:1fr}}
+.carts-ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.cba{border:1px solid var(--line);border-radius:16px;padding:20px 22px 22px;background:#fff}
+.cba.after{background:#F6F3EA;border-color:#ECE6D3}
+.cba .t-label{margin-bottom:14px}
+.cb-rows{display:flex;flex-direction:column;gap:10px;flex:1}
+.cb-row{display:flex;align-items:center}
+.cart{display:block;flex:0 0 auto;min-width:150px;font-size:12px;line-height:1.35;color:var(--ink-3);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.cart b{display:block;font-size:13.5px;color:var(--ink)}
+.cart b em{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:#EDEAE2;color:var(--ink-2);margin-left:4px;vertical-align:1px}
+.cb-row .cart{width:172px}
+.cb-line{flex:1;height:1px;background:#CFC8B8;margin:0 10px;min-width:16px}
+.cb-co{flex:0 0 auto;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:99px;background:#EDEAE2;color:var(--ink-2);white-space:nowrap}
+.cb-co.one{background:var(--ink);color:#fff;font-size:13.5px;padding:9px 16px}
+.cb-merge{display:flex;align-items:center}
+.cb-brace{align-self:stretch;width:18px;margin:6px 12px 6px 10px;border:1.5px solid #CFC8B8;border-left:0;border-radius:0 12px 12px 0;position:relative}
+.cb-brace::after{content:"";position:absolute;right:-13px;top:50%;width:12px;height:1.5px;background:#CFC8B8}
+@media(max-width:760px){.carts-ba{grid-template-columns:1fr}.cart{min-width:0}}
+.co-split{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start;margin-top:8px}
+.co-split .tension.one-col{grid-template-columns:1fr 1fr;margin:20px 0}
+@media(max-width:760px){.co-split{grid-template-columns:1fr}.co-split .co-fig{max-width:300px}}
+.co-fig{margin:0 !important}
+.co-fig img{width:100%;height:auto;display:block;border:0 !important;background:none !important;border-radius:0 !important}
+.co-fig.dark{background:#1B1B1B;border-radius:16px;padding:22px 22px 0;overflow:hidden}
+.co-fig figcaption{font-size:12px;color:var(--ink-3);text-align:center;padding:10px 0 12px}
+.co-fig.dark figcaption{color:#B8B4AA;background:#1B1B1B;margin:0 -22px;padding:12px 0 14px;position:relative;box-shadow:0 -30px 30px #1B1B1B}
+.co-flow{display:flex;align-items:center;gap:0;margin:18px 0 0;flex-wrap:wrap}
+.co-flow span{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;background:#EDEAE2;color:var(--ink-2)}
+.co-flow span.on{background:#FBEFC4;color:#6E5000;box-shadow:inset 0 0 0 1px #F0DCA0}
+.co-flow i{width:28px;height:1.5px;background:#CFC8B8;position:relative}
+.co-flow i::after{content:"";position:absolute;right:0;top:-3px;border:4px solid transparent;border-left:5px solid #CFC8B8;border-right:0}
+.co-shots{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:640px;margin:30px auto 0;padding:32px 32px 20px;background:linear-gradient(160deg,#EEF8F6 0%,#D6EEE8 100%);border-radius:16px}
+.co-shots img{width:100%;height:auto;display:block;border:0 !important;background:none !important;border-radius:22px !important;filter:drop-shadow(0 10px 24px rgba(20,90,80,.16))}
+.co-shots span{display:block;font-size:12px;color:#4F6B66;text-align:center;margin-top:12px}
+.co-opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 36px}
+@media(max-width:640px){.co-opts{grid-template-columns:1fr}}
+.co-opt-img{border:0;border-radius:10px;overflow:hidden;height:300px;margin:2px 0 14px;background:linear-gradient(160deg,#EEF8F6 0%,#D6EEE8 100%);padding:18px 18px 0;box-sizing:border-box}
+.co-opt-img img{width:100%;height:auto;display:block;border:0 !important;border-radius:10px 10px 0 0 !important;box-shadow:0 6px 20px rgba(20,90,80,.14)}
+.guide-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.guide-chips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#F2EFE8;color:var(--ink-2)}
+.ait-text p.guide-after{margin:0;font-size:14px;color:var(--ink)}
+.la-k{font-size:12px;font-weight:700;color:#9A7200;margin-bottom:8px}
+.la-shots{display:grid;grid-template-columns:repeat(6,1fr);column-gap:14px;row-gap:12px;align-items:end;margin:28px 0 0;padding:28px 22px 22px;border-radius:16px;background:#F2EFE8}
+.la-shots img.ls{width:100%;height:auto;display:block;background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important;grid-row:1}
+.lc{grid-row:2;align-self:start;border-top:1.5px solid #D9D3C4;padding-top:9px;text-align:center;line-height:1.35}
+.lc b{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.lc span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.lc-1{grid-column:1/2}.lc-2{grid-column:2/4}.lc-3{grid-column:4/7}
+@media(max-width:700px){.la-shots{grid-template-columns:repeat(3,1fr);padding:22px 16px}
+.ls-1{grid-row:1 !important;grid-column:1}.lc-1{grid-row:2;grid-column:1/4}
+.ls-2a{grid-row:3 !important;grid-column:1}.ls-2b{grid-row:3 !important;grid-column:2}.lc-2{grid-row:4;grid-column:1/4}
+.ls-3a{grid-row:5 !important;grid-column:1}.ls-3b{grid-row:5 !important;grid-column:2}.ls-3c{grid-row:5 !important;grid-column:3}.lc-3{grid-row:6;grid-column:1/4}
+.lc{text-align:left;margin-bottom:10px}}
+.dec-flow + p{margin-top:28px !important}
+.ab-ph{aspect-ratio:4/5;margin-bottom:16px;padding:14px;font-size:12.5px}
+.stat-line{display:flex;align-items:baseline;gap:14px;margin:22px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sl-n{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.sl-t b{display:block;font-size:15px;font-weight:700;color:var(--ink)}
+.sl-t span{display:block;font-size:14px;color:var(--ink-2);margin-top:2px}
+.stat-line.in-card{margin:0;padding:0;border:0}
+.journey-map.j4 .jm-step{display:flex;flex-direction:column}
+.jm-int{margin-top:auto;padding-top:12px;min-height:34px}
+.jm-int span{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.3;padding:3px 9px;border-radius:99px;border:1px dashed #B9B3A6;color:var(--ink-2);background:transparent}
+.jm-key{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-3)}
+.jm-key span{display:inline-flex;align-items:center;gap:7px}
+.jm-key span::before{content:"";width:18px;height:10px;border-radius:99px;display:block}
+.k-shop::before{background:#E7E4DC}.k-int::before{border:1px dashed #B9B3A6}
+.ai-tool{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;margin:28px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:24px}
+@media(max-width:760px){.ai-tool{grid-template-columns:1fr}}
+.ait-text h4{font-size:18px;font-weight:700;margin:6px 0 8px}
+.ait-text p{font-size:14.5px;color:var(--ink-2);margin:0 0 14px}
+.ait-n{font-size:14px;color:var(--ink-2)}.ait-n b{font-size:22px;color:var(--ink);margin-right:4px;letter-spacing:-.02em}
+.ait-demo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ait-img{position:relative;aspect-ratio:1;border-radius:10px;background:#F2EFE8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ait-img i{width:46%;aspect-ratio:1;border-radius:50%;background:#E2DCCF;display:block}
+.ait-tag{position:absolute;left:8px;right:8px;bottom:8px;font-size:11px;font-weight:700;line-height:1.25;padding:6px 7px;border-radius:6px;text-align:center}
+.t-sale{background:#D93A3A;color:#fff}.t-hol{background:#2B2A63;color:#F6D77A}
+.ait-cap{font-size:12px;color:var(--ink-3);text-align:center;margin-top:7px}
+.s-rel{background:#FFEEDB;color:#94551A}.s-det{background:#EFEAE4;color:#5E5246}
+
+.sys-pages.p4{grid-template-columns:repeat(4,1fr);gap:14px}
+.sys-pages.p4 .sp{display:flex;flex-direction:column}
+.sys-pages.p4 .mini-page{flex:1}
+.mp-shared{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.mp-l{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin-bottom:-1px}
+.mini-page .mp-shared span:first-child,.mini-page .mp-mid span:first-child{padding:7px 8px !important}
+@media(min-width:961px){.sys-pages.p4 .mp-mid{min-height:var(--mid-h,152px)}.sys-pages.p4 .mp-shared{margin-top:0}}
+.mp-mid{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+@media(max-width:960px){.sys-pages.p4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sys-pages.p4{grid-template-columns:1fr}}
+.s-store{background:#FFE8F0;color:#A1295A}.s-cat{background:#EEF2E3;color:#4D6420}.s-prom{background:#E8EAFB;color:#3B44A0}.s-trust{background:#ECEDEF;color:#4A4F5A}.s-faq{background:#F4F1E8;color:#6E6040}.s-app{background:#E3F1FF;color:#1F5B9A}.s-feat{background:#FBF1C7;color:#7A6200}
+.mini-page span{font-size:11.5px !important;padding:7px 8px !important}
+.mini-page span:first-child{padding:16px 8px !important}
+
+.sys{margin:24px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:22px 24px 24px}
+.sys-lib{padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.sys-lib .t-label{margin-bottom:10px}
+.lib-row+.lib-row{margin-top:14px}
+@media(min-width:700px){.lib-row{display:grid;grid-template-columns:76px 1fr;align-items:center}.lib-row .t-label{margin-bottom:0}}
+.lib-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lib-chips span,.mini-page span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px}
+.s-hero{background:#E9EEF8;color:#2E4A86}.s-prod{background:#FFF0DD;color:#8A5300}.s-car{background:#E6F4EA;color:#24683A}.s-rev{background:#F3E8FB;color:#6B3A92}.s-off{background:#FDE7E7;color:#A23434}.s-city{background:#E5F3F6;color:#1F6573}
+.sys-pages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:18px}
+@media(max-width:760px){.sys-pages{grid-template-columns:1fr}}
+.sp-from{font-size:12px;color:var(--ink-3);margin-bottom:2px}
+.sp h4{font-size:16px;font-weight:700;margin-bottom:10px}
+.mini-page{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}
+.mini-page span{display:block;text-align:center;padding:9px 10px}
+.mini-page span:first-child{padding:18px 10px}
+
+.cm-ph{aspect-ratio:4/3;margin:-6px -8px 16px;padding:12px;font-size:12.5px;border-radius:10px}
+
+.mini-steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px;padding:14px 0;border-bottom:1px dashed var(--line);position:sticky;top:65px;z-index:20;background:var(--paper)}
+@media(max-width:560px){.mini-steps{top:58px;gap:4px 12px}}
+.ms{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#B8BBC2}
+.ms i{width:8px;height:8px;border-radius:50%;background:#DCDCD6;display:block}
+.ms.done{color:var(--ink-3)}.ms.done i{background:var(--ink-3)}
+.ms.on{color:var(--ink)}.ms.on i{background:#D9A920;box-shadow:0 0 0 3px #FBEFC4}
+.jm-step h4 a{border-bottom:1px solid var(--line)}
+.jm-step h4 a:hover{border-color:var(--ink)}
+
+.res-strip .src{font-size:12px;color:var(--ink-2);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);line-height:1.4}
+.hero-ph{aspect-ratio:2/1;border-radius:16px}
+.jm-phases.g2{grid-template-columns:1fr 1fr}
+.journey-map.j4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.journey-map.j4{grid-template-columns:1fr}.jm-int{min-height:0;padding-top:8px}.jm-int:empty{display:none}}
+.c-n{background:var(--soft) !important;color:var(--ink-2) !important}
+.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 0}
+@media(max-width:760px){.comm{grid-template-columns:1fr}}
+.cm{background:var(--soft);border-radius:14px;padding:20px 22px}
+.cm h4{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:2px 0 4px}
+.cm p{font-size:14px !important;color:var(--ink-2) !important;margin:0 !important}
+.two-wins{display:grid;grid-template-columns:1fr 1fr;margin:8px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tw{padding:20px 22px 22px 0}
+.tw+.tw{padding-left:22px;border-left:1px solid var(--line)}
+.tw-n{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1;margin:8px 0 8px}
+.tw p{font-size:14px !important;color:var(--ink-2) !important;margin:0 !important;max-width:none}
+@media(max-width:700px){.two-wins{grid-template-columns:1fr}.tw+.tw{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+.fig-pair.even{grid-template-columns:1fr 1fr}
+.fig-pair.even .ph{min-height:260px}
+@media(max-width:700px){.fig-pair.even{grid-template-columns:1fr}}
+.result-line{font-size:15px !important;color:var(--ink-2) !important;margin:18px 0 0 !important}
+.result-line strong{color:var(--ink)}
+.la-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 0}
+@media(max-width:760px){.la-cards{grid-template-columns:1fr}}
+.la{border:1px solid var(--line);border-radius:14px;background:#fff;padding:20px 22px;display:flex;flex-direction:column}
+.la h4{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.la p{font-size:14px !important;color:var(--ink-2) !important;margin:0 0 16px !important}
+.la-res{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:14px}
+.la-n{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.la-n.muted{color:var(--ink-3)}
+.la-l{display:block;font-size:12px;color:var(--ink-3);margin-top:4px}
+.res3.even3{grid-template-columns:1fr 1fr 1.4fr}
+
+.r3-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:520px){.r3-pair{grid-template-columns:1fr}}
+.res3{display:grid;grid-template-columns:1fr 1fr 2fr;margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.r3{padding:22px 22px 24px 0}
+.r3+.r3{padding-left:22px;border-left:1px solid var(--line)}
+.r3-n{font-size:38px;font-weight:700;letter-spacing:-.025em;line-height:1;margin-top:8px}
+.r3-n.sm{font-size:28px;margin-top:20px}
+.r3-m{font-size:13.5px;font-weight:600;color:var(--ink);margin:6px 0 6px}
+.r3 p{font-size:14px !important;color:var(--ink-2) !important;margin:0 !important;max-width:none}
+@media(max-width:760px){.res3{grid-template-columns:1fr}
+  .res3.even3,.res3.r2c{grid-template-columns:1fr}
+  .res3 .r3{min-width:0}.r3+.r3{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.phases{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.phases{grid-template-columns:1fr}}
+.phase{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
+.phase.now{border:1.5px solid var(--ink)}
+.ph-k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.phase.now .ph-k{color:#9A7200}
+.phase h4{font-size:16px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.phase p{font-size:13.5px !important;color:var(--ink-2) !important;margin:0 !important;max-width:none}
+.learn-one{background:var(--soft);border-radius:16px;padding:26px 30px;max-width:none}
+.learn-one p{max-width:820px !important}
+.learn-one p{font-size:19px !important;line-height:1.55 !important;font-weight:600;letter-spacing:-.01em;color:var(--ink) !important;margin:0 !important;max-width:none}
+
+.nm-name.metal{gap:6px !important;flex-wrap:wrap}
+.nm-name.metal span{font-size:15px;font-weight:700;padding:3px 11px;border-radius:99px;letter-spacing:0}
+.nm-opt .was{color:var(--ink-3);text-decoration:line-through;white-space:nowrap}
+
+.nm-tags{display:flex;gap:6px;margin-bottom:10px}
+.nm-tags .nm-tag{margin-bottom:0}
+.nm-tag.rec{background:var(--ink);color:#fff}
+.nm-tag.ship{background:#FBEFC4;color:#8A6400}
+.nm-opt.shipped{border:1.5px solid #E8C766}
+.nm-opt.shipped .nm-name{color:var(--ink)}
+
+.nm-intro{margin-top:26px !important}
+.nm-group{margin-top:22px}
+.nm-group .t-label{margin-bottom:10px}
+.nm-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.nm-opts{grid-template-columns:1fr}}
+.nm-opt{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;position:relative;min-height:86px;display:flex;flex-direction:column;justify-content:center}
+.nm-opt.pick{border:1.5px solid var(--ink)}
+.nm-opt .nm-name{font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px;color:var(--ink-2)}
+.nm-opt.pick .nm-name{color:var(--ink)}
+.nm-opt .wl{height:.95em;width:auto;transform:translateY(.12em)}
+.nm-opt p{font-size:13.5px !important;color:var(--ink-2) !important;margin:6px 0 0 !important}
+.nm-tag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 9px;border-radius:99px;margin-bottom:10px}
+.nm-tag.dark{background:#FBEFC4;color:#8A6400}
+.dec-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.df{padding:18px 18px 20px 0;position:relative}
+.df+.df{padding-left:18px;border-left:1px solid var(--line)}
+.df-k{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.df p{font-size:14px !important;color:var(--ink-2) !important;margin:0 !important;line-height:1.5}
+.df.final .df-k{color:#8A6400}
+.df .tb,.df .ts,.df .tg{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin:0 2px 6px 0}
+.tb{background:#F6E3D3;color:#8A4B1E}.ts{background:#E4E8F0;color:#4A5568}.tg{background:#FBEFC4;color:#8A6400}
+@media(max-width:760px){.dec-flow{grid-template-columns:1fr}.df+.df{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+
+.name-funnel{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.name-funnel>div{padding:18px 20px 20px 0}
+.name-funnel>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.nf-n{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.nf-l{font-size:13.5px;color:var(--ink-3);margin-top:6px}
+.nf-cap{font-size:13px !important;color:var(--ink-3) !important;margin-top:10px !important}
+@media(max-width:600px){.name-funnel{grid-template-columns:1fr}.name-funnel>div+div{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+.name-result{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:700px){.name-result{grid-template-columns:1fr}}
+.nr{background:var(--soft);border-radius:14px;padding:20px 22px}
+.nr-v{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:4px 0 6px}
+.nr p{font-size:13.5px !important;color:var(--ink-2);margin:0 !important}
+.tiers-v{display:flex;gap:8px;flex-wrap:wrap}
+.tiers-v span{font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px;letter-spacing:0}
+.tb{background:#F6E3D3;color:#8A4B1E}.ts{background:#E4E8F0;color:#4A5568}.tg{background:#FBEFC4;color:#8A6400}
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+@media(max-width:700px){.shot-grid{grid-template-columns:1fr}}
+.shot-grid figure{margin:0}
+.shot-grid h4{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:14px 0 2px}
+.shot-grid figcaption{margin-top:0}
+
+.jm-title{margin:44px 0 0 !important}
+.jm-ch{flex-direction:column;align-items:flex-start;gap:5px !important}
+.jm-ch span{font-size:11.5px !important;font-weight:600 !important;padding:3px 9px !important;line-height:1.3}
+.c-email{background:#EAF2FF !important;color:#1F5FD0 !important}
+.c-push{background:#F1EBFF !important;color:#6B3FD0 !important}
+.c-app{background:#FFF2DD !important;color:#9A5B00 !important}
+.jm-legend{display:flex;gap:14px;margin-top:22px;font-size:12px;color:var(--ink-3)}
+.jm-legend span{background:none !important;padding:0 0 0 14px;position:relative;font-weight:600}
+.jm-legend span::before{content:"";position:absolute;left:0;top:4px;width:9px;height:9px;border-radius:3px}
+.jm-legend .c-email::before{background:#BFD6FF}.jm-legend .c-push::before{background:#D9C9FF}.jm-legend .c-app::before{background:#FFDDA6}
+.jm-legend span{color:var(--ink-3) !important}
+
+.jm-phases{display:grid;grid-template-columns:1fr 1fr 4fr;margin:30px 0 0}
+.jm-phases .phs{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:0 0 12px}
+.jm-phases + .journey-map{margin-top:0}
+.journey-map .jm-step.ph-start::after{content:"";position:absolute;left:-12px;top:-30px;bottom:0;border-left:1px dashed #CFCFC8}
+.jm-ph{display:none}
+@media(max-width:900px){.jm-phases{display:none}.journey-map .jm-step.ph-start::after{display:none}.jm-ph{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 6px}.jm-step.ph-start{margin-top:14px;padding-top:14px !important;border-top:1px dashed #CFCFC8}.jm-step.ph-start .jm-dot{top:20px !important}.jm-step.launch.ph-start .jm-dot{top:17px !important}}
+
+.jm-step.launch .jm-dot{width:15px !important;height:15px !important;top:-3px !important;left:-3px !important;background:#D9A920 !important;box-shadow:0 0 0 4px #FBEFC4}
+.jm-step.launch .jm-when{color:#9A7200}
+@media(max-width:900px){.jm-step.launch .jm-dot{left:-31px !important;top:3px !important}}
+
+.journey-map::before{background:#DCDCD6 !important;height:1px !important;top:4px !important}
+.jm-dot{width:9px !important;height:9px !important;border:none !important;background:var(--ink) !important;top:0 !important}
+.jm-step{padding-top:22px !important}
+@media(max-width:900px){.journey-map::before{width:1px !important;height:auto !important;top:0 !important;left:4px !important}.jm-step{padding-top:0 !important}.jm-dot{left:-28px !important;top:6px !important}}
+.answer-block{margin:40px 0 8px;padding:26px 28px 28px;border-radius:16px;background:#F6F3EA;border:1px solid #ECE6D3;color:var(--ink)}
+.ab-head{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
+.ab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:760px){.ab-grid{grid-template-columns:1fr;gap:20px}.answer-block{padding:22px}}
+.ab-k{font-size:12px;font-weight:700;color:#9A7200;margin-bottom:8px}
+.ab h4{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.25;margin-bottom:6px;color:var(--ink)}
+.ab p{font-size:14.5px !important;color:var(--ink-2) !important;margin:0 !important;line-height:1.5}
+
+.fig-pair{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:28px 0 10px;align-items:start}
+.fig-pair figure{margin:0}
+.fig-pair figure.crop img{aspect-ratio:0.892;object-fit:cover;object-position:center top}
+@media(max-width:700px){.fig-pair{grid-template-columns:1fr}.fig-pair figure.crop img{aspect-ratio:auto}}
+
+.journey-map.compact .jm-step h4{margin-bottom:10px}
+.principles-row{display:grid;grid-template-columns:repeat(3,1fr);margin:34px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principles-row>div{padding:16px 18px 18px 0}
+.principles-row>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.pr-k{font-size:16px;font-weight:700;margin-bottom:4px}
+.principles-row p{font-size:14px !important;color:var(--ink-2);margin:0 !important}
+@media(max-width:700px){.principles-row{grid-template-columns:1fr}.principles-row>div+div{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+.tradeoff-line{font-size:14px !important;color:var(--ink-3) !important;margin-top:4px !important}
+.tradeoff-line strong{color:var(--ink-2)}
+
+.statement .st-sub{margin-top:10px !important;font-size:16px !important;font-weight:500 !important;color:var(--ink-2) !important;letter-spacing:0 !important}
+.case-section{scroll-margin-top:72px}
+.goal-map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:760px){.goal-map{grid-template-columns:1fr}}
+.goal-map a{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:14px;background:var(--soft);transition:background .15s}
+.goal-map a:hover{background:#ECECE7}
+.gm-n{font-size:12px;font-weight:800;color:var(--ink-3)}
+.gm-t{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.gm-l{font-size:14px;color:var(--ink-2)}
+.journey-map{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:30px 0 8px;position:relative}
+.journey-map::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--ink)}
+.jm-step{position:relative;padding:28px 14px 0 0}
+.jm-dot{position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.jm-when{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.jm-step h4{font-size:15px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.jm-step p{font-size:13px;color:var(--ink-2);margin:0 0 10px;max-width:none;line-height:1.45}
+.jm-ch{display:flex;flex-wrap:wrap;gap:4px}
+.jm-ch span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#EAF2FF;color:#1F5FD0}
+.jm-ch span:nth-child(2){background:#F1EBFF;color:#6B3FD0}
+.jm-ch span:nth-child(3){background:#FFF2DD;color:#9A5B00}
+.jm-cap{font-size:12.5px !important;color:var(--ink-3) !important;margin-bottom:8px !important}
+@media(max-width:900px){.journey-map{grid-template-columns:1fr;gap:22px;padding-left:28px}.journey-map::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.jm-step{padding:0}.jm-dot{left:-28px;top:2px}}
+.ba-vis{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin:26px 0}
+@media(max-width:760px){.ba-vis{grid-template-columns:1fr}}
+.bav{border-radius:14px;padding:22px 24px;border:1px solid var(--line);background:#fff}
+.bav.after{background:#FFFBEF;border-color:#F2DFA6}
+.bav-big{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:4px 0 4px}
+.bav p{font-size:14px;color:var(--ink-2);margin:0 0 14px;max-width:none}
+.surf{display:flex;flex-wrap:wrap;gap:6px}
+.surf span{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.bav.before .surf span{background:var(--soft)}
+.bav.after .surf span{border-color:#E8C766;background:#FFF3C9;color:#7A5600}
+.bav.after .surf span.out{border-style:dashed;background:#fff}
+.goal-results{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.goal-results>div{padding:22px 22px 24px 0}
+.goal-results>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.gr-n{font-size:38px;font-weight:700;letter-spacing:-.025em;line-height:1;margin:6px 0 8px}
+.goal-results p{font-size:14px;color:var(--ink-2);margin:0;max-width:none}
+@media(max-width:760px){.goal-results{grid-template-columns:1fr}.goal-results>div+div{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+
+.loss-chart{margin:28px 0 0;max-width:680px;padding:24px 26px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.loss-chart .bar-row{grid-template-columns:110px 1fr}
+.loss-chart figcaption{margin-top:16px;font-size:12.5px}
+.bt.split{display:flex}
+.seg{height:100%}
+.seg.covered{background:#F5B7B9;border-radius:8px 0 0 8px}
+.seg.loss{background:#E5484D;border-radius:0 8px 8px 0;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
+
+.econ-chart .t-label{margin-bottom:18px}
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:12px}
+.bl{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.bt{height:30px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bf{height:100%;border-radius:8px}
+.bf.fee{background:var(--ink)}
+.bf.cost{background:#E5484D}
+.bv{font-size:17px;font-weight:800;text-align:right}
+.bv.cost{color:#C4282D}
+.bar-note{margin:20px 0 0 !important;font-size:15px !important;color:var(--ink-2)}
+.bar-note strong{color:#C4282D}
+.conf-note{font-size:12.5px !important;color:var(--ink-3) !important;margin-top:12px !important}
+
+.econ{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0 0;align-items:stretch}
+@media(max-width:760px){.econ{grid-template-columns:1fr}.econ-cards{grid-template-rows:auto}}
+.econ-cards{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.ec{border:1px solid var(--line);border-radius:14px;background:#fff;padding:20px 22px}
+.ec .t-label{margin-bottom:8px}
+.ec-big{font-size:22px;font-weight:700;letter-spacing:-.015em;margin-bottom:2px}
+.ec p{font-size:14px;color:var(--ink-2);margin:0}
+.ec.cost{border-color:#F3C7C8;background:#FFF8F8}
+.perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.perks li{font-size:14.5px;font-weight:600;padding-left:16px;position:relative;line-height:1.4}
+.perks li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:#E5484D}
+@media(max-width:480px){.perks{grid-template-columns:1fr}}
+.econ-chart{margin:0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:center}
+.econ-chart svg{width:100%;height:auto;display:block;font-family:inherit}
+.econ-chart figcaption{margin-top:6px;font-size:12px}
+.facts-strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts-strip>div{padding:18px 20px 20px 0}
+.facts-strip>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts-strip .n{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.facts-strip .l{font-size:13px;color:var(--ink-3);margin-top:6px;line-height:1.4}
+@media(max-width:700px){.facts-strip{grid-template-columns:1fr}.facts-strip>div+div{padding-left:0;border-left:none;border-top:1px solid var(--line)}}
+
+.logo-title{display:flex;align-items:baseline;gap:.28em;flex-wrap:wrap}
+.weee-logo{height:.86em;width:auto;align-self:baseline;transform:translateY(.06em)}
+
+.lead{margin-top:18px;font-size:19px;line-height:1.55;color:var(--ink-2);max-width:760px}
+.lead strong{color:var(--ink)}
+.meta-strip{display:grid;grid-template-columns:.9fr 1.2fr 1.5fr .7fr;gap:24px;margin-top:32px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-strip .mk{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.meta-strip .mv{font-size:14.5px;font-weight:600;line-height:1.4}
+@media(max-width:760px){.meta-strip{grid-template-columns:1fr 1fr;gap:16px 20px}}
+.hero-img{margin:40px 0 0}
+.hero-img img{width:100%;aspect-ratio:2048/920;object-fit:cover;border-radius:16px;border:none}
+.sub-head{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:48px 0 14px}
+.dec-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.dec-cards{grid-template-columns:1fr}}
+.dc{background:var(--soft);border-radius:14px;padding:22px 22px 24px}
+.dc .dn{font-size:13px;font-weight:800;color:var(--ink-3);margin-bottom:28px}
+.dc h4{font-size:19px;font-weight:700;letter-spacing:-.015em;margin-bottom:6px;line-height:1.3}
+.dc p{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.res-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.res-strip>div{padding:20px 20px 22px 0}
+.res-strip>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.res-strip .n{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.res-strip .l{font-size:13px;color:var(--ink-3);margin-top:8px;line-height:1.4}
+@media(max-width:760px){.res-strip{grid-template-columns:1fr 1fr}.res-strip>div:nth-child(3){padding-left:0;border-left:none}.res-strip>div:nth-child(n+3){border-top:1px solid var(--line)}.res-strip .n{font-size:28px}}
+
+.bg{margin-top:30px;border-top:1px solid var(--line)}
+.bg-row{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.bg-row .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding-top:5px}
+.bg-row p{font-size:16px;color:var(--ink-2);margin:0;max-width:720px}
+.meta{display:grid;grid-template-columns:1fr 1.6fr 1.6fr 1fr;gap:24px}
+.meta .mk{font-size:12.5px;color:var(--ink-3);margin-bottom:2px}
+.meta .mv{font-size:15px;font-weight:600;line-height:1.45}
+@media(max-width:760px){.meta{grid-template-columns:1fr 1fr;gap:16px 20px}}
+.decs{list-style:none;counter-reset:d;display:flex;flex-direction:column;gap:10px;max-width:720px}
+.decs li{counter-increment:d;position:relative;padding-left:30px;font-size:15.5px;color:var(--ink-2);line-height:1.5}
+.decs li::before{content:counter(d,decimal-leading-zero);position:absolute;left:0;top:2px;font-size:12px;font-weight:800;color:var(--ink-3)}
+.decs li strong{color:var(--ink)}
+@media(max-width:560px){.bg-row{grid-template-columns:1fr;gap:4px}}
+
+.tldr{margin-top:28px;padding:20px 24px;border-left:3px solid var(--ink);background:#fff;border-radius:0 12px 12px 0;max-width:780px}
+.tldr p{font-size:15.5px;color:var(--ink-2);margin:0}
+.tldr p strong{color:var(--ink)}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.options.o2{grid-template-columns:repeat(2,1fr);max-width:760px}
+@media(max-width:760px){.options,.options.o2{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff;opacity:.8}
+.opt.chosen{border:1.5px solid var(--ink);opacity:1}
+.opt-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:99px;padding:2px 9px;margin-bottom:10px}
+.opt.chosen .opt-tag{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.opt p{font-size:13.5px;color:var(--ink-2);margin:0;max-width:none}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+@media(max-width:700px){.tiers{grid-template-columns:1fr}}
+.tier{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff;border-top:4px solid #C98A55}
+.tier:nth-child(2){border-top-color:#9AA3AE}
+.tier:nth-child(3){border-top-color:#D9A920}
+.tier .tn{font-size:18px;font-weight:800}
+.tier .tr{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-bottom:8px}
+.tier p{font-size:13.5px;color:var(--ink-2);margin:0;max-width:none}
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.journey>div{padding:18px 20px;position:relative}
+.journey>div+div{border-left:1px solid var(--line)}
+.journey .j-n{font-size:12px;font-weight:800;color:var(--ink-3);margin-bottom:8px}
+.journey h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.journey p{font-size:13px;color:var(--ink-2);margin:0;max-width:none}
+@media(max-width:760px){.journey{grid-template-columns:1fr 1fr}.journey>div:nth-child(3){border-left:none}.journey>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.steps>div{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+.steps>div:last-child{border:1.5px solid var(--ink)}
+.steps .s-n{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.steps h4{font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.35}
+.steps p{font-size:13.5px;color:var(--ink-2);margin:0;max-width:none}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.chips-row span{font-size:13px;font-weight:600;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:#fff}
+.math{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:28px 0 0;padding:22px 24px;background:var(--soft);border-radius:12px}
+.math .mn{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.math .ml{font-size:12px;color:var(--ink-3);max-width:150px;line-height:1.4;margin-top:2px}
+.math .op{font-size:22px;color:var(--ink-3);padding-top:2px}
+@media(max-width:560px){.math .op{display:none}.math{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+
+/* ---------- about ---------- */
+.about{padding:76px 0 90px}
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:32px}}
+.about .photo .ph{height:360px}
+.about h1{font-weight:700;font-size:36px;letter-spacing:-.025em;margin-bottom:22px}
+.about .bio p{color:var(--ink-2);margin-bottom:16px;font-size:16px}
+.about h2{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:40px 0 16px}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.principles{grid-template-columns:1fr}}
+.principles div{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+.principles h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.principles p{font-size:13.5px;color:var(--ink-2)}
+.timeline{border-top:1px solid var(--line)}
+.timeline div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.timeline .y{color:var(--ink-3)}
+.timeline b{display:block;font-weight:700}
+.timeline span{color:var(--ink-2)}
+@media(max-width:560px){.timeline div{grid-template-columns:1fr;gap:2px}}
+.facts{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+.fact{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.fact .k{font-size:11.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;font-weight:700}
+.fact .v{font-size:14px;font-weight:600}
+
+/* ---------- resume ---------- */
+.resume-page{padding:76px 0 100px;max-width:720px}
+.resume-page h1{font-weight:700;font-size:36px;letter-spacing:-.025em;margin-bottom:12px}
+.resume-page > p{color:var(--ink-2);margin-bottom:26px;font-size:16.5px}
+.pdf-frame{margin-top:32px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:8.5/11;max-height:1000px}
+.pdf-frame object{width:100%;height:100%;display:block}
+.pdf-fallback{padding:24px;font-size:14px;color:var(--ink-2)}
+.pdf-fallback a{text-decoration:underline}
+.r-h{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:44px 0 12px}
+.resume-page .timeline{margin-top:0}
+.skills{border-top:1px solid var(--line)}
+.skills div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.skills .y{color:var(--ink-3)}
+.skills p{color:var(--ink-2)}
+@media(max-width:560px){.skills div{grid-template-columns:1fr;gap:2px}.pdf-frame{display:none}}
+
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--ink-3)}
+.foot-in{max-width:var(--maxw);margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:560px){.foot-in{padding:0 18px}}
+footer a{color:var(--ink-2)}
+footer a:hover{color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .row .pic{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="#home" class="logo">Yunqing <em>Yi</em></a>
+    <div class="nav-links">
+      <a href="#home" data-nav="home">Work</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#resume" class="resume-link">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<div class="page" id="page-home">
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="status"><i></i>Open to Product Designer roles · Bay Area</div>
+      <div class="intro"><span>Hi, I'm <b>Yunqing Yi</b></span> <span class="say">yoon-ching yee</span></div>
+      <h1>Creating <em>less friction</em>,<br>unlocking <em>new possibilities</em>.</h1>
+      <p class="sub">Product designer, 6+ years in e-commerce and operations tools. Most recently design owner for loyalty, growth, checkout and a drivers app at a leading U.S. multicultural grocery platform. I make decisions with data, test what we ship, and build my own tools with AI.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#work-list">See my work</a>
+        <a class="btn ghost" href="mailto:yunqingyi20@gmail.com">Email me</a>
+      </div>
+
+    </section>
+
+    <section class="work" id="work-list">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <span>Weee! · 2022 – 2026</span>
+      </div>
+      <div class="rows">
+        <a class="row" href="#case-rewards">
+          <div class="txt">
+            <div class="tagline">Monetization</div>
+            <h3>New loyalty program</h3>
+            <div class="result">+20% ARPU · zero complaints at launch</div>
+            <span class="more-link">View project →</span>
+          </div>
+          <div class="pic"><img src="assets/images/rewards-cover.webp" alt="Weee! Rewards status screens for Bronze, Silver and Gold" loading="lazy"></div>
+        </a>
+        <a class="row" href="#case-growth">
+          <div class="txt">
+            <div class="tagline">Experimentation</div>
+            <h3>Multicultural new-user growth</h3>
+            <div class="result">+45% new buyers · +4.26% sign-ups</div>
+            <span class="more-link">View project →</span>
+          </div>
+          <div class="pic"><img src="assets/images/growth-card.webp" alt="Community landing page and a lock-screen Live Activity with a $10 coupon" loading="lazy"></div>
+        </a>
+        <a class="row" href="#case-checkout">
+          <div class="txt">
+            <div class="tagline">Conversion</div>
+            <h3>Combined checkout</h3>
+            <div class="result">+1.4% revenue per order</div>
+            <span class="more-link">View project →</span>
+          </div>
+          <div class="pic"><img src="assets/images/checkout-card.webp" alt="Cart with several sellers and the Select carts for checkout step" loading="lazy"></div>
+        </a>
+        <a class="row" href="#case-driver">
+          <div class="txt">
+            <div class="tagline">Design Systems</div>
+            <h3>Drivers app refresh</h3>
+            <div class="result">−15% failed deliveries · ~$225K saved a year</div>
+            <span class="more-link">View project →</span>
+          </div>
+          <div class="pic"><img src="assets/images/drivers-card.webp" alt="Drivers app: Start a delivery, post-trip map and in-zone task screens" loading="lazy"></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="more">
+      <div class="section-head">
+        <h2>Building &amp; exploring</h2>
+      </div>
+      <div class="tiles">
+        <div class="tile">
+          <button type="button" class="media tool-open" data-tool-open aria-label="Open the self-serve ad tool and try it">
+            <img src="assets/images/growth-ad-tool.webp" alt="The self-serve ad tool: upload an image or video, pick a promo code, position and colors" loading="lazy">
+            <span class="tool-try"><i>▶</i> Try it live</span>
+          </button>
+          <div class="tk">Built with AI</div>
+          <h4>Self-serve ad tool</h4>
+          <p>A tool I built with AI coding tools so marketers can add offers to ad images and videos themselves. Saves half a day or more per request. Try it with a sample ad.</p>
+        </div>
+        <div class="tile">
+          <div class="media torch-media">
+            <video class="torch-vid" src="assets/images/torch-relay.mp4" poster="assets/images/torch-relay-poster.jpg" muted loop playsinline preload="metadata" aria-label="Torch relay app: tap to light the torch, the flame grows, then a thank-you certificate for the torchbearer"></video>
+          </div>
+          <div class="tk">Motion</div>
+          <h4>Virtual torch relay app</h4>
+          <p>A provincial games torch relay, moved into an app after COVID. Interaction, animation and brand.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= CASE: REWARDS ================= -->
+<div class="page" id="page-case-rewards">
+  <div class="wrap">
+    <section class="case-hero">
+      <a class="back" href="#home">← All work</a>
+      <h1 class="logo-title" aria-label="Weee! Rewards"><svg class="weee-logo" viewBox="0 0 629 184" aria-hidden="true" focusable="false"><path d="M465.052 74.3848C481.305 74.3848 497.594 83.86 497.594 104.63C497.594 138.949 460.686 148.93 460.578 148.959C460.578 148.959 466.123 156.391 477.661 156.391C491.721 156.391 504.105 149.254 510.617 139.605C518.456 128.004 517.889 119.172 525.928 119.164C530.829 119.168 533.953 123.013 533.953 130.025C533.953 148.093 510.531 183.207 470.665 183.207C454.912 183.207 436.206 176.537 424.443 162.298C413.596 173.835 397.411 183.207 376.822 183.207C361.07 183.207 342.363 176.537 330.601 162.298C319.753 173.835 303.569 183.207 282.979 183.207C257.865 183.207 225.237 166.265 225.236 128.796C225.236 101.287 242.371 74.3849 277.331 74.3848C293.585 74.3848 309.873 83.8599 309.873 104.63C309.873 138.999 272.857 148.959 272.857 148.959C272.857 148.959 278.402 156.391 289.94 156.391C302.567 156.391 313.811 150.622 320.703 142.48C319.667 138.271 319.097 133.715 319.097 128.796C319.097 101.287 336.231 74.3848 371.191 74.3848C387.445 74.3848 403.733 83.8599 403.733 104.63C403.733 138.973 366.772 148.944 366.718 148.959C366.718 148.959 372.263 156.391 383.801 156.391C396.427 156.391 407.672 150.622 414.563 142.48C413.527 138.271 412.957 133.715 412.957 128.796C412.957 101.287 430.092 74.3848 465.052 74.3848ZM559.481 139.224C571.578 139.224 581.384 149.058 581.384 161.189C581.384 173.321 571.578 183.155 559.481 183.155C547.386 183.155 537.58 173.32 537.58 161.189C537.58 149.058 547.386 139.224 559.481 139.224ZM132.033 0C148.494 0.000195309 152.104 14.1877 153.762 32.5498C156.042 57.5988 148.338 136.712 154.332 136.712C157.769 136.712 167.96 115.769 178.635 88.0352C190.553 57.062 203.818 16.8209 208.292 12.2646C214.251 6.20163 225.53 0.0175781 237.362 0.0175781C252.251 0.0176315 254.341 7.13706 254.341 15.2441C254.341 29.8993 237.656 62.5533 221.54 95.4668C199.345 140.818 173.124 183.138 129.942 183.138C93.2557 183.137 109.129 140.107 109.129 140.107C109.14 140.03 114.602 103.041 112.809 103.036C106.919 103.036 86.8993 183.137 36.2559 183.138C22.3859 183.138 15.7004 176.191 13.8867 155.058C11.9695 132.521 19.3797 46.1849 10.4502 36.8115C5.35474 31.4761 1.08751e-05 27.7686 0 19.4883C0 11.2079 16.3921 0.0175781 31.6094 0.0175781C38.0349 0.0176016 48.8128 0.69312 53.0791 13.5811C56.62 24.2173 58.4683 58.2226 58.8828 77.9707C59.0383 85.0394 59.021 129.347 63.4941 129.35H63.6152C67.018 128.778 85.3788 90.0095 90.1807 79.252C94.9825 68.4943 104.604 41.3151 105.727 25.1875C105.727 25.1875 103.878 22.2773 103.878 18.2412C103.878 4.85061 125.141 0 132.033 0ZM603.096 0.0341797C617.726 0.0342723 628.4 10.6708 628.4 19.54C628.4 36.066 614.444 43.9307 599.797 75.3887C593.648 88.5887 586.98 102.621 584.89 113.673C582.644 124.967 577.584 128.761 570.848 128.761C558.273 128.761 547.788 116.583 547.788 101.321C547.788 63.8519 571.089 0.0177078 603.078 0.0175781L603.096 0.0341797ZM278.005 95.6221C274.205 94.808 263.098 98.7579 259.938 113.534C258.158 121.832 260.75 125.625 263.894 126.301C272.253 128.102 281.771 116.582 283.947 106.414C285.26 100.317 282.807 96.6614 278.005 95.6221ZM371.848 95.6221C368.047 94.8081 356.941 98.758 353.78 113.534C352.001 121.832 354.593 125.625 357.736 126.301C366.096 128.102 375.614 116.583 377.79 106.414C379.103 100.317 376.649 96.6614 371.848 95.6221ZM465.69 95.6221C461.89 94.8082 450.784 98.7582 447.623 113.534C445.844 121.832 448.435 125.625 451.579 126.301C459.939 128.102 469.456 116.583 471.633 106.414C472.945 100.317 470.492 96.6614 465.69 95.6221Z" fill="currentColor"/></svg> Rewards</h1>
+      <p class="lead">Weee!, the leading U.S. online grocery platform for Asian and Hispanic food, had a paid VIP membership that cost more than it earned. I led the design of <strong>Weee! Rewards</strong>, the free, tiered loyalty program that replaced it.</p>
+
+      <div class="meta-strip">
+        <div><div class="mk">Role</div><div class="mv">Design owner</div></div>
+        <div><div class="mk">Team</div><div class="mv">PM, engineers, customer support</div></div>
+        <div><div class="mk">Scope</div><div class="mv">Program branding<br>Member transition experience</div></div>
+        <div><div class="mk">Launched</div><div class="mv">Feb 2023</div></div>
+      </div>
+
+      <figure class="hero-img"><img src="assets/images/rewards-cover.webp" alt="Weee! Rewards status screens for the Bronze, Silver and Gold tiers"></figure>
+
+      <div class="sub-head">Key decisions</div>
+      <div class="dec-cards">
+        <div class="dc"><div class="dn">01</div><h4>Planning the switch from paid to free</h4><p>Honored VIP members' loyalty, and introduced the new program as an upgrade, not a loss.</p></div>
+        <div class="dc"><div class="dn">02</div><h4>Leading the program and tier naming</h4><p>Naming seemed easy, so everyone overlooked it. I took the lead, since every visual and message depended on it.</p></div>
+        <div class="dc"><div class="dn">03</div><h4>Making tier benefits easy to see</h4><p>Each tier's value is clear at a glance, with just enough detail to motivate an upgrade.</p></div>
+      </div>
+
+      <div class="sub-head">Results</div>
+      <div class="res-strip">
+        <div><div class="n">0</div><div class="l">Complaints at launch</div></div>
+        <div><div class="n">+5%</div><div class="l">New-user conversion</div></div>
+        <div><div class="n">+20%</div><div class="l">ARPU</div></div>
+        <div><div class="n">+1.3 ppt</div><div class="l">Company net margin (contributed)</div></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">01 · Context</div>
+      <h2>Our best customers' favorite perk was losing money</h2>
+      <p>VIP members paid a flat monthly fee, but their perks cost Weee! about 50% more than that. Making the perks richer didn't change how they shopped.</p>
+
+      <figure class="loss-chart">
+        <div class="bars">
+          <div class="bar-row"><div class="bl">Fee paid</div><div class="bt"><div class="bf fee" style="width:62%"></div></div></div>
+          <div class="bar-row"><div class="bl">Cost of perks</div><div class="bt split"><div class="seg covered" style="width:62%"></div><div class="seg loss" style="width:33%">Loss</div></div></div>
+        </div>
+        <figcaption>Per member, per month. Rounded for confidentiality.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">02 · The real problem</div>
+      <h2>A better program on paper isn't enough</h2>
+      <div class="tension">
+        <div class="t-card">
+          <div class="t-label">The easy assumption</div>
+          <p>The new program is free, open to everyone, and rewards spending. It should sell itself.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-label">What I noticed</div>
+          <p>To someone who <strong>paid</strong> for VIP, "free for everyone" can sound like "what you bought was worthless."</p>
+        </div>
+      </div>
+      <div class="statement">
+        <p>How do you take away something people paid for, and have them see it as an upgrade?</p>
+        <p class="st-sub">And do it while reaching more customers, at a lower cost.</p>
+      </div>
+    </section>
+
+    <section class="case-section" id="rw-d1">
+      <div class="kicker">03 · Planning the switch</div>
+      <h2>Mapping every moment of the switch</h2>
+      <p>I started preparing members before launch, so the change felt expected, not sudden. From the first heads-up to their first tier change months later, I mapped every moment and designed what each one needed, from emails to in-app screens.</p>
+
+      <div class="answer-block">
+        <div class="ab-head">Why it felt like an upgrade, not a loss</div>
+        <div class="ab-grid">
+          <div class="ab"><div class="ab-k">No surprises</div><h4>Never caught off guard</h4><p>VIP stayed active until each membership ended, with refunds for unused time.</p></div>
+          <div class="ab"><div class="ab-k">Fair start</div><h4>Recognized from day one</h4><p>Members were placed by their last 90 days of spending, so loyal shoppers started at a high tier.</p></div>
+          <div class="ab"><div class="ab-k">Consistent answer</div><h4>Never left wondering</h4><p>"What about my VIP?" got the same answer in the email, in the app and from support.</p></div>
+        </div>
+      </div>
+
+      <div class="fig-pair even r-pair">
+        <figure>
+          <img src="assets/images/rewards-transition-email.webp" alt="Launch email introducing Weee! Rewards: how the three tiers work, the benefits unlocked at Bronze, and a section on what happens to the current VIP status" loading="lazy">
+          <figcaption>Launch email: what you've unlocked first, then "what happens to my VIP?"</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/rewards-transition-inapp.webp" alt="In-app intro screen: Introducing Weee! Rewards, a See my dashboard button, and the list of exclusive benefits" loading="lazy">
+          <figcaption>In-app intro: the new program and its benefits, one tap from the dashboard.</figcaption>
+        </figure>
+      </div>
+
+      <div class="sub-head jm-title">The member journey I designed</div>
+      <div class="jm-phases"><span class="phs">Awareness</span><span class="phs">Activation</span><span class="phs">Retention</span></div>
+      <div class="journey-map compact">
+        <div class="jm-step"><div class="jm-ph">Awareness</div><div class="jm-dot"></div><div class="jm-when">Before launch</div><h4>Heads-up</h4><div class="jm-ch"><span class="c-email">Heads-up email</span></div></div>
+        <div class="jm-step launch ph-start"><div class="jm-ph">Activation</div><div class="jm-dot"></div><div class="jm-when">Launch</div><h4>Welcome</h4><div class="jm-ch"><span class="c-email">Welcome email</span><span class="c-push">Welcome push</span><span class="c-app">Welcome pop-up</span><span class="c-app">Rewards dashboard</span></div></div>
+        <div class="jm-step ph-start"><div class="jm-ph">Retention</div><div class="jm-dot"></div><div class="jm-when">Near next tier</div><h4>Level-up nudge</h4><div class="jm-ch"><span class="c-app">Progress bar</span><span class="c-email">Level-up email</span></div></div>
+        <div class="jm-step"><div class="jm-dot"></div><div class="jm-when">Before renewal</div><h4>Status reminder</h4><div class="jm-ch"><span class="c-email">Status email</span><span class="c-push">Status push</span></div></div>
+        <div class="jm-step"><div class="jm-dot"></div><div class="jm-when">Tier changes</div><h4>Tier update</h4><div class="jm-ch"><span class="c-email">Tier update email</span></div></div>
+        <div class="jm-step"><div class="jm-dot"></div><div class="jm-when">Ongoing</div><h4>Personal offers</h4><div class="jm-ch"><span class="c-email">Offer email</span><span class="c-app">In-app offer</span></div></div>
+      </div>
+      <div class="jm-legend"><span class="c-email">Email</span><span class="c-push">Push</span><span class="c-app">In-app</span></div>
+    </section>
+
+    <section class="case-section" id="rw-d2">
+      <div class="kicker">04 · Leading the naming</div>
+      <h2>Giving the program a name worth belonging to</h2>
+      <p>Naming seemed easy, so everyone overlooked it while the team focused on program setup and cost. A week before design delivery, there was still no name. I saw that the whole experience depended on it, so I took the lead.</p>
+      <div class="tension">
+        <div class="t-card">
+          <div class="t-label">Why it mattered</div>
+          <p>Every color, badge and message depended on the name. A clear name also helps members feel part of something.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-label">What made it hard</div>
+          <p>It had to work in every language we serve, and not clash with the tier system in the app's community feature.</p>
+        </div>
+      </div>
+
+      <p class="nm-intro">I narrowed 11 program names and 8 tier systems down to three of each, and brought leadership one page with my recommendation.</p>
+
+      <div class="nm-group">
+        <div class="t-label">Program name</div>
+        <div class="nm-opts">
+          <div class="nm-opt pick"><div class="nm-tags"><span class="nm-tag rec">Recommended</span><span class="nm-tag ship">Shipped</span></div><div class="nm-name"><svg class="wl" viewBox="0 0 629 184" aria-hidden="true"><path d="M465.052 74.3848C481.305 74.3848 497.594 83.86 497.594 104.63C497.594 138.949 460.686 148.93 460.578 148.959C460.578 148.959 466.123 156.391 477.661 156.391C491.721 156.391 504.105 149.254 510.617 139.605C518.456 128.004 517.889 119.172 525.928 119.164C530.829 119.168 533.953 123.013 533.953 130.025C533.953 148.093 510.531 183.207 470.665 183.207C454.912 183.207 436.206 176.537 424.443 162.298C413.596 173.835 397.411 183.207 376.822 183.207C361.07 183.207 342.363 176.537 330.601 162.298C319.753 173.835 303.569 183.207 282.979 183.207C257.865 183.207 225.237 166.265 225.236 128.796C225.236 101.287 242.371 74.3849 277.331 74.3848C293.585 74.3848 309.873 83.8599 309.873 104.63C309.873 138.999 272.857 148.959 272.857 148.959C272.857 148.959 278.402 156.391 289.94 156.391C302.567 156.391 313.811 150.622 320.703 142.48C319.667 138.271 319.097 133.715 319.097 128.796C319.097 101.287 336.231 74.3848 371.191 74.3848C387.445 74.3848 403.733 83.8599 403.733 104.63C403.733 138.973 366.772 148.944 366.718 148.959C366.718 148.959 372.263 156.391 383.801 156.391C396.427 156.391 407.672 150.622 414.563 142.48C413.527 138.271 412.957 133.715 412.957 128.796C412.957 101.287 430.092 74.3848 465.052 74.3848ZM559.481 139.224C571.578 139.224 581.384 149.058 581.384 161.189C581.384 173.321 571.578 183.155 559.481 183.155C547.386 183.155 537.58 173.32 537.58 161.189C537.58 149.058 547.386 139.224 559.481 139.224ZM132.033 0C148.494 0.000195309 152.104 14.1877 153.762 32.5498C156.042 57.5988 148.338 136.712 154.332 136.712C157.769 136.712 167.96 115.769 178.635 88.0352C190.553 57.062 203.818 16.8209 208.292 12.2646C214.251 6.20163 225.53 0.0175781 237.362 0.0175781C252.251 0.0176315 254.341 7.13706 254.341 15.2441C254.341 29.8993 237.656 62.5533 221.54 95.4668C199.345 140.818 173.124 183.138 129.942 183.138C93.2557 183.137 109.129 140.107 109.129 140.107C109.14 140.03 114.602 103.041 112.809 103.036C106.919 103.036 86.8993 183.137 36.2559 183.138C22.3859 183.138 15.7004 176.191 13.8867 155.058C11.9695 132.521 19.3797 46.1849 10.4502 36.8115C5.35474 31.4761 1.08751e-05 27.7686 0 19.4883C0 11.2079 16.3921 0.0175781 31.6094 0.0175781C38.0349 0.0176016 48.8128 0.69312 53.0791 13.5811C56.62 24.2173 58.4683 58.2226 58.8828 77.9707C59.0383 85.0394 59.021 129.347 63.4941 129.35H63.6152C67.018 128.778 85.3788 90.0095 90.1807 79.252C94.9825 68.4943 104.604 41.3151 105.727 25.1875C105.727 25.1875 103.878 22.2773 103.878 18.2412C103.878 4.85061 125.141 0 132.033 0ZM603.096 0.0341797C617.726 0.0342723 628.4 10.6708 628.4 19.54C628.4 36.066 614.444 43.9307 599.797 75.3887C593.648 88.5887 586.98 102.621 584.89 113.673C582.644 124.967 577.584 128.761 570.848 128.761C558.273 128.761 547.788 116.583 547.788 101.321C547.788 63.8519 571.089 0.0177078 603.078 0.0175781L603.096 0.0341797ZM278.005 95.6221C274.205 94.808 263.098 98.7579 259.938 113.534C258.158 121.832 260.75 125.625 263.894 126.301C272.253 128.102 281.771 116.582 283.947 106.414C285.26 100.317 282.807 96.6614 278.005 95.6221ZM371.848 95.6221C368.047 94.8081 356.941 98.758 353.78 113.534C352.001 121.832 354.593 125.625 357.736 126.301C366.096 128.102 375.614 116.583 377.79 106.414C379.103 100.317 376.649 96.6614 371.848 95.6221ZM465.69 95.6221C461.89 94.8082 450.784 98.7582 447.623 113.534C445.844 121.832 448.435 125.625 451.579 126.301C459.939 128.102 469.456 116.583 471.633 106.414C472.945 100.317 470.492 96.6614 465.69 95.6221Z" fill="currentColor"/></svg> Rewards</div><p>Straightforward, universal, and it sounds rewarding.</p></div>
+          <div class="nm-opt"><div class="nm-name"><svg class="wl" viewBox="0 0 629 184" aria-hidden="true"><path d="M465.052 74.3848C481.305 74.3848 497.594 83.86 497.594 104.63C497.594 138.949 460.686 148.93 460.578 148.959C460.578 148.959 466.123 156.391 477.661 156.391C491.721 156.391 504.105 149.254 510.617 139.605C518.456 128.004 517.889 119.172 525.928 119.164C530.829 119.168 533.953 123.013 533.953 130.025C533.953 148.093 510.531 183.207 470.665 183.207C454.912 183.207 436.206 176.537 424.443 162.298C413.596 173.835 397.411 183.207 376.822 183.207C361.07 183.207 342.363 176.537 330.601 162.298C319.753 173.835 303.569 183.207 282.979 183.207C257.865 183.207 225.237 166.265 225.236 128.796C225.236 101.287 242.371 74.3849 277.331 74.3848C293.585 74.3848 309.873 83.8599 309.873 104.63C309.873 138.999 272.857 148.959 272.857 148.959C272.857 148.959 278.402 156.391 289.94 156.391C302.567 156.391 313.811 150.622 320.703 142.48C319.667 138.271 319.097 133.715 319.097 128.796C319.097 101.287 336.231 74.3848 371.191 74.3848C387.445 74.3848 403.733 83.8599 403.733 104.63C403.733 138.973 366.772 148.944 366.718 148.959C366.718 148.959 372.263 156.391 383.801 156.391C396.427 156.391 407.672 150.622 414.563 142.48C413.527 138.271 412.957 133.715 412.957 128.796C412.957 101.287 430.092 74.3848 465.052 74.3848ZM559.481 139.224C571.578 139.224 581.384 149.058 581.384 161.189C581.384 173.321 571.578 183.155 559.481 183.155C547.386 183.155 537.58 173.32 537.58 161.189C537.58 149.058 547.386 139.224 559.481 139.224ZM132.033 0C148.494 0.000195309 152.104 14.1877 153.762 32.5498C156.042 57.5988 148.338 136.712 154.332 136.712C157.769 136.712 167.96 115.769 178.635 88.0352C190.553 57.062 203.818 16.8209 208.292 12.2646C214.251 6.20163 225.53 0.0175781 237.362 0.0175781C252.251 0.0176315 254.341 7.13706 254.341 15.2441C254.341 29.8993 237.656 62.5533 221.54 95.4668C199.345 140.818 173.124 183.138 129.942 183.138C93.2557 183.137 109.129 140.107 109.129 140.107C109.14 140.03 114.602 103.041 112.809 103.036C106.919 103.036 86.8993 183.137 36.2559 183.138C22.3859 183.138 15.7004 176.191 13.8867 155.058C11.9695 132.521 19.3797 46.1849 10.4502 36.8115C5.35474 31.4761 1.08751e-05 27.7686 0 19.4883C0 11.2079 16.3921 0.0175781 31.6094 0.0175781C38.0349 0.0176016 48.8128 0.69312 53.0791 13.5811C56.62 24.2173 58.4683 58.2226 58.8828 77.9707C59.0383 85.0394 59.021 129.347 63.4941 129.35H63.6152C67.018 128.778 85.3788 90.0095 90.1807 79.252C94.9825 68.4943 104.604 41.3151 105.727 25.1875C105.727 25.1875 103.878 22.2773 103.878 18.2412C103.878 4.85061 125.141 0 132.033 0ZM603.096 0.0341797C617.726 0.0342723 628.4 10.6708 628.4 19.54C628.4 36.066 614.444 43.9307 599.797 75.3887C593.648 88.5887 586.98 102.621 584.89 113.673C582.644 124.967 577.584 128.761 570.848 128.761C558.273 128.761 547.788 116.583 547.788 101.321C547.788 63.8519 571.089 0.0177078 603.078 0.0175781L603.096 0.0341797ZM278.005 95.6221C274.205 94.808 263.098 98.7579 259.938 113.534C258.158 121.832 260.75 125.625 263.894 126.301C272.253 128.102 281.771 116.582 283.947 106.414C285.26 100.317 282.807 96.6614 278.005 95.6221ZM371.848 95.6221C368.047 94.8081 356.941 98.758 353.78 113.534C352.001 121.832 354.593 125.625 357.736 126.301C366.096 128.102 375.614 116.583 377.79 106.414C379.103 100.317 376.649 96.6614 371.848 95.6221ZM465.69 95.6221C461.89 94.8082 450.784 98.7582 447.623 113.534C445.844 121.832 448.435 125.625 451.579 126.301C459.939 128.102 469.456 116.583 471.633 106.414C472.945 100.317 470.492 96.6614 465.69 95.6221Z" fill="currentColor"/></svg> Taste Rewards</div></div>
+          <div class="nm-opt"><div class="nm-name"><svg class="wl" viewBox="0 0 629 184" aria-hidden="true"><path d="M465.052 74.3848C481.305 74.3848 497.594 83.86 497.594 104.63C497.594 138.949 460.686 148.93 460.578 148.959C460.578 148.959 466.123 156.391 477.661 156.391C491.721 156.391 504.105 149.254 510.617 139.605C518.456 128.004 517.889 119.172 525.928 119.164C530.829 119.168 533.953 123.013 533.953 130.025C533.953 148.093 510.531 183.207 470.665 183.207C454.912 183.207 436.206 176.537 424.443 162.298C413.596 173.835 397.411 183.207 376.822 183.207C361.07 183.207 342.363 176.537 330.601 162.298C319.753 173.835 303.569 183.207 282.979 183.207C257.865 183.207 225.237 166.265 225.236 128.796C225.236 101.287 242.371 74.3849 277.331 74.3848C293.585 74.3848 309.873 83.8599 309.873 104.63C309.873 138.999 272.857 148.959 272.857 148.959C272.857 148.959 278.402 156.391 289.94 156.391C302.567 156.391 313.811 150.622 320.703 142.48C319.667 138.271 319.097 133.715 319.097 128.796C319.097 101.287 336.231 74.3848 371.191 74.3848C387.445 74.3848 403.733 83.8599 403.733 104.63C403.733 138.973 366.772 148.944 366.718 148.959C366.718 148.959 372.263 156.391 383.801 156.391C396.427 156.391 407.672 150.622 414.563 142.48C413.527 138.271 412.957 133.715 412.957 128.796C412.957 101.287 430.092 74.3848 465.052 74.3848ZM559.481 139.224C571.578 139.224 581.384 149.058 581.384 161.189C581.384 173.321 571.578 183.155 559.481 183.155C547.386 183.155 537.58 173.32 537.58 161.189C537.58 149.058 547.386 139.224 559.481 139.224ZM132.033 0C148.494 0.000195309 152.104 14.1877 153.762 32.5498C156.042 57.5988 148.338 136.712 154.332 136.712C157.769 136.712 167.96 115.769 178.635 88.0352C190.553 57.062 203.818 16.8209 208.292 12.2646C214.251 6.20163 225.53 0.0175781 237.362 0.0175781C252.251 0.0176315 254.341 7.13706 254.341 15.2441C254.341 29.8993 237.656 62.5533 221.54 95.4668C199.345 140.818 173.124 183.138 129.942 183.138C93.2557 183.137 109.129 140.107 109.129 140.107C109.14 140.03 114.602 103.041 112.809 103.036C106.919 103.036 86.8993 183.137 36.2559 183.138C22.3859 183.138 15.7004 176.191 13.8867 155.058C11.9695 132.521 19.3797 46.1849 10.4502 36.8115C5.35474 31.4761 1.08751e-05 27.7686 0 19.4883C0 11.2079 16.3921 0.0175781 31.6094 0.0175781C38.0349 0.0176016 48.8128 0.69312 53.0791 13.5811C56.62 24.2173 58.4683 58.2226 58.8828 77.9707C59.0383 85.0394 59.021 129.347 63.4941 129.35H63.6152C67.018 128.778 85.3788 90.0095 90.1807 79.252C94.9825 68.4943 104.604 41.3151 105.727 25.1875C105.727 25.1875 103.878 22.2773 103.878 18.2412C103.878 4.85061 125.141 0 132.033 0ZM603.096 0.0341797C617.726 0.0342723 628.4 10.6708 628.4 19.54C628.4 36.066 614.444 43.9307 599.797 75.3887C593.648 88.5887 586.98 102.621 584.89 113.673C582.644 124.967 577.584 128.761 570.848 128.761C558.273 128.761 547.788 116.583 547.788 101.321C547.788 63.8519 571.089 0.0177078 603.078 0.0175781L603.096 0.0341797ZM278.005 95.6221C274.205 94.808 263.098 98.7579 259.938 113.534C258.158 121.832 260.75 125.625 263.894 126.301C272.253 128.102 281.771 116.582 283.947 106.414C285.26 100.317 282.807 96.6614 278.005 95.6221ZM371.848 95.6221C368.047 94.8081 356.941 98.758 353.78 113.534C352.001 121.832 354.593 125.625 357.736 126.301C366.096 128.102 375.614 116.583 377.79 106.414C379.103 100.317 376.649 96.6614 371.848 95.6221ZM465.69 95.6221C461.89 94.8082 450.784 98.7582 447.623 113.534C445.844 121.832 448.435 125.625 451.579 126.301C459.939 128.102 469.456 116.583 471.633 106.414C472.945 100.317 470.492 96.6614 465.69 95.6221Z" fill="currentColor"/></svg> Taste Explorer</div></div>
+        </div>
+      </div>
+      <div class="nm-group">
+        <div class="t-label">Tier names</div>
+        <div class="nm-opts">
+          <div class="nm-opt pick"><div class="nm-tags"><span class="nm-tag rec">Recommended</span></div><div class="nm-name">Level 1 · 2 · 3</div><p>Straightforward, numbers are universal, and easy to add more levels later.</p></div>
+          <div class="nm-opt"><div class="nm-name">Member · Pro · Explorer</div></div>
+          <div class="nm-opt shipped"><div class="nm-tags"><span class="nm-tag ship">Shipped</span></div><div class="nm-name">Bronze · Silver · Gold</div><p>Adapted from the option <span class="was">Silver · Gold · Diamond</span></p></div>
+        </div>
+      </div>
+
+      <div class="sub-head">How we decided the tier names</div>
+      <div class="dec-flow">
+        <div class="df"><div class="df-k">Leadership's view</div><p>Bronze, Silver and Gold feel more natural for a tier program.</p></div>
+        <div class="df"><div class="df-k">The risk I raised</div><p>Possible confusion with the tier names in the app's community feature.</p></div>
+        <div class="df"><div class="df-k">What I found</div><p>Few community users, and those tiers only appear on community profiles, never next to Rewards.</p></div>
+        <div class="df final"><div class="df-k">Decision</div><p><span class="tb">Bronze</span> <span class="ts">Silver</span> <span class="tg">Gold</span><br>Metals also show at a glance which tier is highest; numbers don't.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" id="rw-d3">
+      <div class="kicker">05 · Making benefits easy to see</div>
+      <h2>Showing status everywhere it matters</h2>
+      <p>VIP status was hard to see: only on its dashboard and at checkout. With the new name and look, I put tier labels and tags wherever a tier changes what members get, in the app and in their inbox, so members felt a sense of status while they shopped.</p>
+
+      <div class="ba-vis">
+        <div class="bav before">
+          <div class="t-label">Before · VIP</div>
+          <div class="bav-big">Hard to see</div>
+          <p>Status showed on the VIP dashboard, and at checkout when free delivery applied.</p>
+          <div class="surf"><span class="on">VIP dashboard</span><span class="on">Checkout</span></div>
+        </div>
+        <div class="bav after">
+          <div class="t-label">After · Weee! Rewards</div>
+          <div class="bav-big">Everywhere it matters</div>
+          <p>Tier labels and tags wherever a tier changes what you get.</p>
+          <div class="surf"><span class="on">Profile</span><span class="on">Rewards dashboard</span><span class="on">Lightning deals</span><span class="on">Product pages</span><span class="on">Points loading</span><span class="on">Restaurants</span><span class="on">Order sharing</span><span class="on">Checkout</span><span class="on out">Email</span><span class="on out">Push</span></div>
+        </div>
+      </div>
+
+      <div class="sub-head">Clear at a glance, with a reason to level up</div>
+      <div class="shot-grid">
+        <figure><img src="assets/images/rewards-progress-bar.webp" alt="Gold tier status screen with a progress bar for the 90-day window, the amount reached and the date status runs until" loading="lazy"><h4>Always know what's next</h4><figcaption>The 90-day window becomes a bar, a number and a date.</figcaption></figure>
+        <figure><img src="assets/images/rewards-benefit-ladder.webp" alt="Bronze, Silver and Gold status screens side by side, each listing that tier's benefits" loading="lazy"><h4>See every benefit at once</h4><figcaption>One ladder for all tiers, with the next tier's benefits in view.</figcaption></figure>
+        <figure><img src="assets/images/rewards-pdp-discount.webp" alt="Lightning deals at three tiers, where higher tiers show an extra discount tag" loading="lazy"><h4>Savings right where you shop</h4><figcaption>The tier's extra discount sits under the price on deals.</figcaption></figure>
+        <figure><img src="assets/images/rewards-upgrade-nudge.webp" alt="Silver and Gold tier update emails confirming the new tier and its benefits" loading="lazy"><h4>Celebrated when you level up</h4><figcaption>A tier update email: what you unlocked and for how long.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">06 · Results</div>
+      <h2>Fair for members, good for the business</h2>
+      <div class="res3">
+        <div class="r3">
+          <div class="t-label">For loyal members</div>
+          <div class="r3-n">0</div><div class="r3-m">complaints at launch</div>
+          <p>Members heard about the change first, and got the same answer everywhere.</p>
+        </div>
+        <div class="r3">
+          <div class="t-label">For more customers</div>
+          <div class="r3-n">+5%</div><div class="r3-m">new-user conversion</div>
+          <p>Every new user starts with benefits right away, for free.</p>
+        </div>
+        <div class="r3">
+          <div class="t-label">For the business</div>
+          <div class="r3-pair">
+            <div><div class="r3-n">+20%</div><div class="r3-m">ARPU</div><p>A lower free-delivery minimum at Gold gives shoppers a reason to spend a bit more.</p></div>
+            <div><div class="r3-n">+1.3 ppt</div><div class="r3-m">company net margin (contributed)</div><p>Rewards now grow with spending, instead of costing more than members paid.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-head">Growing the program in phases</div>
+      <div class="phases">
+        <div class="phase now"><div class="ph-k">Launch</div><h4>Weee! Rewards</h4><p>Three tiers and the switch from VIP.</p></div>
+        <div class="phase"><div class="ph-k">Follow-up</div><h4>Rewards day events</h4><p>A Gold points-back day, grown into holiday events.</p></div>
+        <div class="phase"><div class="ph-k">Follow-up</div><h4>Free Delivery Thursday</h4><p>A lower free-delivery minimum for Bronze and Silver.</p></div>
+        <div class="phase"><div class="ph-k">Follow-up</div><h4>Level-up fast track</h4><p>Load points to become Gold right away.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">07 · Reflection</div>
+      <h2>What I took away</h2>
+      <div class="learn-one">
+        <p>Perceived value matters as much as real value. A planned switch with a consistent answer, a name worth belonging to, and status members could see turned a hard change into an upgrade members welcomed.</p>
+      </div>
+    </section>
+
+    <div class="case-cta">
+      <h3>Want the full story?</h3>
+      <p>Ask me how we turned a hard change into an upgrade, and how the program grew in later phases.</p>
+      <a class="btn primary" href="mailto:yunqingyi20@gmail.com">Let's talk</a>
+    </div>
+    <div class="case-next"><a href="#home">← All work</a><a href="#case-growth">Next: Growth →</a></div>
+  </div>
+</div>
+
+<!-- ================= CASE: GROWTH ================= -->
+<div class="page" id="page-case-growth">
+  <div class="wrap">
+    <section class="case-hero">
+      <a class="back" href="#home">← All work</a>
+      <h1>One journey, many cultures</h1>
+      <p class="lead">Weee! is the leading U.S. online grocery platform for Asian and Hispanic food, serving Chinese, Vietnamese, Korean, Japanese, Filipino, Indian and Hispanic communities, each with its own tastes and language. I led the design of the <strong>new-user journey</strong> for all of them, from the first ad to the first order.</p>
+
+      <div class="meta-strip">
+        <div><div class="mk">Role</div><div class="mv">Design owner</div></div>
+        <div><div class="mk">Team</div><div class="mv">PM, marketing, engineers</div></div>
+        <div><div class="mk">Scope</div><div class="mv">Multicultural ads and pages<br>Onboarding<br>Activation</div></div>
+        <div><div class="mk">Timeline</div><div class="mv">2025</div></div>
+      </div>
+
+      <figure class="hero-img"><img src="assets/images/growth-hero.webp" alt="New-user journey: community landing page, sign-up, zip code step and a lock-screen Live Activity"></figure>
+
+      <div class="sub-head">Key decisions</div>
+      <div class="dec-cards">
+        <div class="dc"><div class="dn">01</div><h4>Designing for each culture</h4><p>Ad tests showed what each community responds to. I designed for each one, then built an AI tool so marketing could make more on their own.</p></div>
+        <div class="dc"><div class="dn">02</div><h4>Building a mix-and-match page system</h4><p>Shared page sections combine into the right page for wherever a shopper comes from.</p></div>
+        <div class="dc"><div class="dn">03</div><h4>Bringing Live Activities to shopping</h4><p>New-user coupons and unfinished steps stay on the lock screen, where people look every day.</p></div>
+      </div>
+
+      <div class="sub-head">Results</div>
+      <div class="res-strip">
+        <div><div class="n">+10%</div><div class="l">Non-brand organic traffic</div><div class="src">SEO page templates</div></div>
+        <div><div class="n">+4.26%</div><div class="l">New registrations</div><div class="src">Sign-up redesign, A/B test</div></div>
+        <div><div class="n">Up to 3x</div><div class="l">Same-day buyers</div><div class="src">Live Activities, coupon nudge</div></div>
+        <div><div class="n">+45%</div><div class="l">New buyers over the full test</div><div class="src">Live Activities, onboarding nudge</div></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">01 · Context</div>
+      <h2>Many communities, one path to the first order</h2>
+      <p>Every new shopper takes the same four steps, and each step could lose them.</p>
+      <div class="jm-phases g2"><span class="phs">Acquisition</span><span class="phs">Activation</span></div>
+      <div class="journey-map compact j4">
+        <div class="jm-step"><div class="jm-ph">Acquisition</div><div class="jm-dot"></div><div class="jm-when">Step 1</div><h4><a href="#gr-s1">See an ad or search</a></h4><div class="jm-ch"><span class="c-n">Community ads</span><span class="c-n">SEO pages</span></div><div class="jm-int"><span>AI ad tool</span></div></div>
+        <div class="jm-step"><div class="jm-dot"></div><div class="jm-when">Step 2</div><h4><a href="#gr-s2">Land on a page</a></h4><div class="jm-ch"><span class="c-n">Community landing pages</span></div><div class="jm-int"><span>Page section system</span></div></div>
+        <div class="jm-step ph-start"><div class="jm-ph">Activation</div><div class="jm-dot"></div><div class="jm-when">Step 3</div><h4><a href="#gr-s3">Sign up</a></h4><div class="jm-ch"><span class="c-n">Sign-up fixes</span></div><div class="jm-int"></div></div>
+        <div class="jm-step"><div class="jm-dot"></div><div class="jm-when">Step 4</div><h4><a href="#gr-s4">Place a first order</a></h4><div class="jm-ch"><span class="c-n">Live Activities</span></div><div class="jm-int"><span>Live Activities visual guide</span></div></div>
+      </div>
+      <div class="jm-key"><span class="k-shop">For shoppers</span><span class="k-int">Internal tools for the team</span></div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">02 · The real problem</div>
+      <div class="tension">
+        <div class="t-card">
+          <div class="t-label">The easy assumption</div>
+          <p>One good ad brings new shoppers in, and the rest takes care of itself.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-label">What I noticed</div>
+          <p>Each community responds to different visuals and words, and even interested shoppers drop off at sign-up or never place a first order.</p>
+        </div>
+      </div>
+      <div class="statement">
+        <p>How do you speak to many communities at once, and turn a first visit into a first order?</p>
+        <p class="st-sub">And do it without a designer on every campaign.</p>
+      </div>
+    </section>
+
+    <section class="case-section" id="gr-s1">
+      <div class="mini-steps"><span class="ms on"><i></i>See an ad</span><span class="ms "><i></i>Land on a page</span><span class="ms "><i></i>Sign up</span><span class="ms "><i></i>First order</span></div>
+      <div class="kicker">03 · Designing for each culture</div>
+      <h2>It starts with an ad that speaks their language</h2>
+      <p>To learn fast and decide quickly, I used ad A/B tests to see what each community responds to. Creative made for each community beat one-size-fits-all ads, so I designed for each one.</p>
+      <div class="comm">
+        <div class="cm"><img class="cm-img" src="assets/images/growth-ad-filipino.webp" alt="Winning ad for Filipino shoppers: Cebuchon pork belly on the yellow sun from the Philippine flag" loading="lazy"><div class="t-label">Filipino shoppers</div><h4>Proud of their culture</h4><p>Responded to national colors and cultural symbols.</p></div>
+        <div class="cm"><img class="cm-img" src="assets/images/growth-ad-korean.webp" alt="Winning ad for Korean shoppers: a Shin Ramyun family pack on a plain white background" loading="lazy"><div class="t-label">Korean shoppers</div><h4>Clean and simple</h4><p>Preferred product-first ads with little else.</p></div>
+        <div class="cm"><img class="cm-img" src="assets/images/growth-ad-vietnamese.webp" alt="Winning ad for Vietnamese shoppers: Three Ladies Brand jasmine rice on a deep green background" loading="lazy"><div class="t-label">Vietnamese shoppers</div><h4>Drawn to authentic flavors</h4><p>Responded to authentic Vietnamese products and a sense of cultural connection.</p></div>
+      </div>
+
+      <div class="ai-tool">
+        <div class="ait-text">
+          <div class="t-label">Built with AI</div>
+          <h4>Then, letting marketing make their own</h4>
+          <p>Every sale and holiday needed new versions of the winning ads. I built an AI tool that adds styled text, like a discount or a holiday sale, to images and videos in batches, matching the original ad's style. No design request needed.</p>
+          <div class="stat-line in-card"><span class="sl-n">½ day+</span><div class="sl-t"><b>saved per request</b></div></div>
+        </div>
+        <div class="ait-demo">
+          <div class="ait-tile"><div class="ait-img"><i></i></div><div class="ait-cap">Original ad</div></div>
+          <div class="ait-tile"><div class="ait-img"><i></i><span class="ait-tag t-sale">$10 off</span></div><div class="ait-cap">A discount</div></div>
+          <div class="ait-tile"><div class="ait-img"><i></i><span class="ait-tag t-hol">Mid-Autumn Festival sale</span></div><div class="ait-cap">A holiday</div></div>
+        </div>
+      </div>
+      <figure class="img-slot ds-fig"><img src="assets/images/growth-ad-tool.webp" alt="The Media Overlay tool I built: upload an image or video, pick a promo code preset, position and colors, and export" loading="lazy"></figure>
+    </section>
+
+    <section class="case-section" id="gr-s2">
+      <div class="mini-steps"><span class="ms done"><i></i>See an ad</span><span class="ms on"><i></i>Land on a page</span><span class="ms "><i></i>Sign up</span><span class="ms "><i></i>First order</span></div>
+      <div class="kicker">04 · Building a mix-and-match page system</div>
+      <h2>Then, a page that feels made for them</h2>
+      <p>A tailored ad only works if the page after it feels the same. Shoppers arrived from many places, so I designed a set of page sections that mix and match: each entrance gets its own page, built from one shared system.</p>
+
+      <div class="sys">
+        <div class="sys-lib">
+          <div class="lib-row"><div class="t-label">Header</div><div class="lib-chips"><span class="s-hero">Hero</span><span class="s-off">New-user offer</span></div></div>
+          <div class="lib-row"><div class="t-label">Content</div><div class="lib-chips"><span class="s-store">Community storefronts</span><span class="s-feat">Featured product</span><span class="s-prod">Popular products</span><span class="s-rel">Related products</span><span class="s-cat">Category tiles</span><span class="s-rev">Photo reviews</span></div></div>
+          <div class="lib-row"><div class="t-label">Footer</div><div class="lib-chips"><span class="s-prom">Value proposition</span><span class="s-rev">Service reviews</span><span class="s-faq">FAQ</span><span class="s-app">App download</span></div></div>
+        </div>
+        <div class="sys-pages p4">
+          <div class="sp"><div class="sp-from">From a general ad</div><h4>General landing page</h4><div class="mini-page"><span class="s-off">Hero + new-user offer</span><div class="mp-mid"><span class="s-store">Community storefronts</span></div><div class="mp-shared"><span class="s-prom">Value proposition</span><span class="s-rev">Service reviews</span><span class="s-app">App download</span></div></div></div>
+          <div class="sp"><div class="sp-from">From a product ad</div><h4>Product page</h4><div class="mini-page"><span class="s-off">New-user offer</span><div class="mp-mid"><span class="s-feat">Featured product</span><span class="s-rev">Photo reviews</span><span class="s-rel">Related products</span></div><div class="mp-shared"><span class="s-faq">FAQ</span></div></div></div>
+          <div class="sp"><div class="sp-from">From a search in their language</div><h4>Community page</h4><div class="mini-page"><span class="s-off">Hero + new-user offer</span><div class="mp-mid"><span class="s-prod">Popular products</span><span class="s-feat">Featured product</span><span class="s-cat">Category tiles</span><span class="s-rev">Photo reviews</span></div><div class="mp-shared"><span class="s-prom">Value proposition</span><span class="s-rev">Service reviews</span><span class="s-app">App download</span></div></div></div>
+          <div class="sp"><div class="sp-from">From a &ldquo;grocery near me&rdquo; search</div><h4>Community + city page</h4><div class="mini-page"><span class="s-hero">Hero: community + city</span><div class="mp-mid"><span class="s-prod">Popular products</span><span class="s-rev">Photo reviews</span><span class="s-cat">Category tiles</span></div><div class="mp-shared"><span class="s-prom">Value proposition</span><span class="s-rev">Service reviews</span><span class="s-faq">FAQ</span></div></div></div>
+        </div>
+      </div>
+      <p class="result-line"><strong>Customized for each entrance, systemized behind the scenes:</strong> every new entrance or campaign reuses the same sections, in an order that fits it, instead of starting from scratch.</p>
+
+      <div class="stat-line"><span class="sl-n">+10%</span><div class="sl-t"><b>non-brand organic traffic</b><span>Product, community and city pages built from the system helped more people find Weee! on Google.</span></div></div>
+      <figure class="img-slot ds-fig"><img src="assets/images/growth-landing-pages.webp" alt="Landing page versions: the general sign-up page and a city page for Chinese groceries in Fremont, CA" loading="lazy"></figure>
+    </section>
+
+    <section class="case-section" id="gr-s3">
+      <div class="mini-steps"><span class="ms done"><i></i>See an ad</span><span class="ms done"><i></i>Land on a page</span><span class="ms on"><i></i>Sign up</span><span class="ms "><i></i>First order</span></div>
+      <div class="kicker">05 · Smoothing sign-up</div>
+      <h2>Then, a sign-up with less friction</h2>
+      <p>Interested shoppers still dropped off at sign-up. I followed the funnel step by step, and the zip code was the biggest gap, so that is where I started.</p>
+      <div class="answer-block">
+        <div class="ab-head">How sign-up felt after</div>
+        <div class="ab-grid">
+          <div class="ab"><img class="ab-img g-img" src="assets/images/growth-signup-language.webp" alt="Welcome screen with the language already set, Fresh and hard to find groceries, delivered, and a Shop now button" loading="lazy"><div class="ab-k">Smart defaults</div><h4>Feeling at home right away</h4><p>Language and storefront set from the ad or link people came from.</p></div>
+          <div class="ab"><img class="ab-img g-img" src="assets/images/growth-signup-options.webp" alt="Sign-up options: Continue with Google first, then email or phone, Facebook, Apple and WeChat, above the $20 off offer" loading="lazy"><div class="ab-k">Familiar options first</div><h4>Signing up the familiar way</h4><p>Buttons ordered by what people use most: Google first, our top sign-up in the data, then Apple on iOS, WeChat in Chinese and Kakao in Korean.</p></div>
+          <div class="ab"><img class="ab-img g-img" src="assets/images/growth-signup-zip.webp" alt="Sign-up step asking Where are we delivering to?, with the zip code filled in and the city shown" loading="lazy"><div class="ab-k">Zip code first</div><h4>Never wasting time</h4><p>We check delivery early and fill in the zip code, before people invest time.</p></div>
+        </div>
+      </div>
+      <div class="stat-line"><span class="sl-n">+4.26%</span><div class="sl-t"><b>new registrations</b><span>A/B test at 95% significance, with a refresh on the newest design system.</span></div></div>
+    </section>
+
+    <section class="case-section" id="gr-s4">
+      <div class="mini-steps"><span class="ms done"><i></i>See an ad</span><span class="ms done"><i></i>Land on a page</span><span class="ms done"><i></i>Sign up</span><span class="ms on"><i></i>First order</span></div>
+      <div class="kicker">06 · Bringing Live Activities to shopping</div>
+      <h2>Finally, keeping the first order in view</h2>
+      <p>Many new users signed up, got a welcome coupon, and never came back. I saw a way to keep that coupon in view.</p>
+      <div class="sub-head">How I found the opportunity</div>
+      <div class="dec-flow">
+        <div class="df"><div class="df-k">What I noticed</div><p>A major shopping app showing a coupon countdown on the lock screen.</p></div>
+        <div class="df"><div class="df-k">The blocker</div><p>Apple's guidelines don't allow ads or promotions in Live Activities.</p></div>
+        <div class="df"><div class="df-k">The angle</div><p>Our new-user coupons expire, and time-sensitive updates are allowed.</p></div>
+        <div class="df final"><div class="df-k">The result</div><p>I pitched it on that basis, and the team agreed to test it.</p></div>
+      </div>
+      <p>I designed one Live Activity for each step toward a new shopper's first orders, and we A/B tested all three:</p>
+      <div class="la-cards">
+        <div class="la"><div class="la-k">1 · Signed up, not verified</div><h4>Finish setting up</h4><p>The $10 coupon is waiting, but email isn't verified yet. A countdown to claim it.</p><div class="la-m"><img src="assets/images/growth-la-1.webp" alt="Finish setting up: $10 off coupon with a countdown, Claim" loading="lazy"></div><div class="la-res"><div><span class="la-n">+80%</span><span class="la-l">on the day</span></div><div><span class="la-n">+45%</span><span class="la-l">whole test</span></div></div></div>
+        <div class="la"><div class="la-k">2 · Has the coupon, no order</div><h4>Don't miss your coupon</h4><p>A reminder to check out, with a version showing what's already in the cart.</p><div class="la-m"><img src="assets/images/growth-la-2a.webp" alt="Don't miss your coupon: coupon applied version and cart version" loading="lazy"><img src="assets/images/growth-la-2b.webp" alt="Don't miss your coupon: coupon applied version and cart version" loading="lazy"><span>Coupon applied · Item in cart</span></div><div class="la-res"><div><span class="la-n">+208%</span><span class="la-l">on the day</span></div><div><span class="la-n muted">~flat</span><span class="la-l">whole test</span></div></div></div>
+        <div class="la"><div class="la-k">3 · After the first order</div><h4>Your next coupon is waiting</h4><p>A nudge to claim and use the second coupon in the welcome package.</p><div class="la-m"><img src="assets/images/growth-la-3a.webp" alt="Your next coupon is waiting: claim, ready and check out versions" loading="lazy"><img src="assets/images/growth-la-3b.webp" alt="Your next coupon is waiting: claim, ready and check out versions" loading="lazy"><img src="assets/images/growth-la-3c.webp" alt="Your next coupon is waiting: claim, ready and check out versions" loading="lazy"><span>Claim · Ready · Check out</span></div><div class="la-res"><div><span class="la-n">+106%</span><span class="la-l">on the day</span></div><div><span class="la-n">+18%</span><span class="la-l">whole test</span></div></div></div>
+      </div>
+      <p class="result-line"><strong>Reading it honestly:</strong> the coupon reminder mostly moved first orders earlier. Finishing setup and the next coupon brought in buyers who wouldn't have ordered otherwise.</p>
+      <figure class="la-shots">
+        <img class="ls ls-1" src="assets/images/growth-la-1.webp" alt="Lock screen Live Activity. Finish setting up: $10 off coupon, expires in 12:30:30, Claim" loading="lazy">
+        <img class="ls ls-2a" src="assets/images/growth-la-2a.webp" alt="Lock screen Live Activity. Don't miss your coupon: Your $10 coupon has been applied, progress bar, Shop" loading="lazy">
+        <img class="ls ls-2b" src="assets/images/growth-la-2b.webp" alt="Lock screen Live Activity. Cart version: Check out to use your $10 coupon, with the item in the cart, Shop" loading="lazy">
+        <img class="ls ls-3a" src="assets/images/growth-la-3a.webp" alt="Lock screen Live Activity. Next coupon: Don't forget to claim your second $10 coupon, Claim" loading="lazy">
+        <img class="ls ls-3b" src="assets/images/growth-la-3b.webp" alt="Lock screen Live Activity. Next coupon: Your second $10 coupon is ready to be used, Shop" loading="lazy">
+        <img class="ls ls-3c" src="assets/images/growth-la-3c.webp" alt="Lock screen Live Activity. Next coupon: Check out to use your $10 coupon, Shop" loading="lazy">
+        <div class="lc lc-1"><b>1 · Finish setting up</b></div>
+        <div class="lc lc-2"><b>2 · Don't miss your coupon</b><span>Coupon applied · Item in cart</span></div>
+        <div class="lc lc-3"><b>3 · Your next coupon is waiting</b><span>Claim · Ready · Check out</span></div>
+      </figure>
+      <div class="ai-tool">
+        <div class="ait-text">
+          <div class="t-label">For the team</div>
+          <h4>A guide for the first Live Activity</h4>
+          <p>This was Weee!'s first Live Activity, so there were no rules yet. I made a design guide for the component and worked with engineers to agree on how and when to use it.</p>
+          <div class="guide-chips"><span>Light and dark</span><span>Logo color and size</span><span>One or two lines</span><span>With or without image</span><span>Step bar</span><span>Type sizes and colors</span></div>
+          <p class="guide-after">After the test, the team used it for other features, like adding items to an existing order.</p>
+        </div>
+        <img class="guide-img" src="assets/images/growth-la-guide.webp" alt="Live Activities design guide: compact and expanded states, light and dark versions, with the step bar" loading="lazy">
+      </div>
+</section>
+
+    <section class="case-section">
+      <div class="kicker">07 · Results</div>
+      <h2>More people found us, signed up and bought</h2>
+      <div class="res3 even3">
+        <div class="r3"><div class="t-label">Found us</div><div class="r3-n">+10%</div><div class="r3-m">non-brand organic traffic</div><p>SEO page templates for products, cities and cuisines reached people searching for their food.</p></div>
+        <div class="r3"><div class="t-label">Signed up</div><div class="r3-n">+4.26%</div><div class="r3-m">new registrations</div><p>The sign-up redesign removed friction where people dropped off (A/B test, 95% significance).</p></div>
+        <div class="r3"><div class="t-label">Bought</div><div class="r3-pair"><div><div class="r3-n">Up to 3x</div><div class="r3-m">same-day buyers, from the coupon nudge</div></div><div><div class="r3-n">+45%</div><div class="r3-m">new buyers over the full test, from the onboarding nudge</div></div></div><p>Live Activities kept the next step in view on the lock screen.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">08 · Reflection</div>
+      <h2>What I took away</h2>
+      <div class="learn-one">
+        <p>Customizing where it mattered, and systemizing the rest, made the work fast to repeat and turned it into steady growth.</p>
+      </div>
+    </section>
+
+    <div class="case-cta">
+      <h3>Want the full story?</h3>
+      <p>Ask me how I decided what to customize and what to systemize.</p>
+      <a class="btn primary" href="mailto:yunqingyi20@gmail.com">Let's talk</a>
+    </div>
+    <div class="case-next"><a href="#case-rewards">← Weee! Rewards</a><a href="#case-checkout">Next: Combined checkout →</a></div>
+  </div>
+</div>
+
+<!-- ================= CASE: CHECKOUT ================= -->
+<div class="page" id="page-case-checkout">
+  <div class="wrap">
+    <section class="case-hero">
+      <a class="back" href="#home">← All work</a>
+      <h1>Combined checkout</h1>
+      <p class="lead">Weee! sells its own groceries as a first-party seller, and also hosts third-party sellers on its platform. Each had its own cart, so shoppers checked out one cart at a time. I led the design of <strong>combined checkout</strong>: many checkouts became one.</p>
+
+      <div class="meta-strip">
+        <div><div class="mk">Role</div><div class="mv">Design owner</div></div>
+        <div><div class="mk">Team</div><div class="mv">PM, engineers</div></div>
+        <div><div class="mk">Scope</div><div class="mv">Checkout flow<br>Cart experience<br>Usability testing</div></div>
+        <div><div class="mk">Launched</div><div class="mv">2023</div></div>
+      </div>
+
+      <figure class="hero-img"><img src="assets/images/checkout-card.webp" alt="Cart with several sellers and the Select carts for checkout step"></figure>
+
+      <div class="sub-head">Key decisions</div>
+      <div class="dec-cards c2">
+        <div class="dc"><div class="dn">01</div><h4>Checking out the carts you choose, together</h4><p>Shoppers pick any carts they want, from Weee! or other sellers, and pay for them in one checkout.</p></div>
+        <div class="dc"><div class="dn">02</div><h4>Bringing in Save for Later</h4><p>Shoppers can set items aside for a later order, instead of removing them.</p></div>
+      </div>
+
+      <div class="sub-head">Results</div>
+      <div class="res-strip r2">
+        <div><div class="n">−67%</div><div class="l">Steps to check out 3 carts</div><div class="src">9 steps → 3, one checkout instead of three</div></div>
+        <div><div class="n">+1.4%</div><div class="l">Revenue per order</div><div class="src">Whole launch</div></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">01 · Context</div>
+      <h2>Three kinds of carts, three checkouts</h2>
+      <p>To buy from three carts, a shopper went through cart, select cart and checkout three separate times: <strong>9 steps</strong> for one shopping trip.</p>
+      <div class="carts-ba">
+        <div class="cba">
+          <div class="t-label">Before</div>
+          <div class="cb-rows">
+            <div class="cb-row"><span class="cart"><b>Local delivery</b>First-party · Weee! vans</span><i class="cb-line"></i><span class="cb-co">Checkout</span></div>
+            <div class="cb-row"><span class="cart"><b>Pantry+</b>First-party · Shipped</span><i class="cb-line"></i><span class="cb-co">Checkout</span></div>
+            <div class="cb-row"><span class="cart"><b>Other sellers</b>Third-party · Shipped</span><i class="cb-line"></i><span class="cb-co">Checkout</span></div>
+          </div>
+        </div>
+        <div class="cba after">
+          <div class="t-label">After</div>
+          <div class="cb-merge">
+            <div class="cb-rows">
+              <span class="cart"><b>Local delivery</b>First-party · Weee! vans</span>
+              <span class="cart"><b>Pantry+</b>First-party · Shipped</span>
+              <span class="cart"><b>Other sellers</b>Third-party · Shipped</span>
+            </div>
+            <i class="cb-brace"></i>
+            <span class="cb-co one">One checkout</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">02 · The real problem</div>
+      <div class="tension">
+        <div class="t-card"><div class="t-label">What we believed</div><p>Shoppers with several carts finished one checkout, then <strong>forgot, got interrupted, or didn't bother</strong> with the rest.</p></div>
+        <div class="t-card"><div class="t-label">The opportunity</div><p>Every cart left behind is an order lost. One checkout could bring them all in.</p></div>
+      </div>
+      <div class="statement">
+        <p>How do you let shoppers buy from every seller at once, and only what they mean to buy?</p>
+        <p class="st-sub">And keep what they aren't ready to buy yet.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">03 · Checking out every cart at once</div>
+      <h2>The first version: every cart selected by default</h2>
+      <p>Each cart on the cart page had a checkbox, and every one came already selected. Shoppers could uncheck any cart they didn't want, then check out the rest in one tap. We released it to <strong>50% of iOS users</strong> first.</p>
+      <div class="tension">
+        <div class="t-card"><div class="t-label">The good</div><p>Orders and order value went up.</p></div>
+        <div class="t-card"><div class="t-label">The new problem</div><p><strong>Cancellations and returns went up too.</strong></p></div>
+      </div>
+      <figure class="co-flowfig">
+        <img src="assets/images/checkout-v1.webp" alt="First version of the cart: Local delivery and Pantry+ carts, each with a checkbox already selected" loading="lazy">
+        <figcaption>V1: every cart selected by default. The checkbox could be unchecked, but didn't look optional.</figcaption>
+      </figure>
+      <div class="dive">
+        <div class="t-label">Instead of a quick fix, we dug into why</div>
+        <div class="dv-steps">
+          <div class="dvs"><div class="dvs-n">1 · The signal</div><p>Cancellations and returns rose after launch.</p></div>
+          <div class="dvs"><div class="dvs-n">2 · The pattern</div><p>Almost all of them were <strong>third-party orders</strong>.</p></div>
+          <div class="dvs root"><div class="dvs-n">3 · The root cause</div><p>Every cart was preselected. Unchecking one was possible, but <strong>easy to miss</strong>, so third-party carts shoppers had left on purpose were checked out by accident.</p></div>
+        </div>
+        <div class="dv-known"><span class="dk-l">Backed by what we already knew about unpaid third-party carts:</span><span class="dk">Higher shipping fees</span><span class="dk">Longer shipping times</span><span class="dk">Pricier items that take time to decide</span></div>
+      </div>
+      <div class="statement">
+        <p>How do you let shoppers check out several carts at once, and make every cart a clear choice?</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">04 · Making cart choice deliberate</div>
+      <h2>The final version: a clear step to choose carts</h2>
+      <p>V1 blended cart selection into the cart page as checkboxes, but they didn't look like something to act on. The final version brought selection back as its own layer, with multi-select: <strong>one step to choose any carts</strong>, instead of one round per cart.</p>
+      <div class="co-flows">
+        <div class="cf-row"><span class="cf-k">Before</span><div class="co-flow"><span>Cart</span><i></i><span>Select a cart</span><i></i><span>Checkout</span></div><span class="cf-note">Repeated for every cart</span></div>
+        <div class="cf-row"><span class="cf-k">V1</span><div class="co-flow"><span>Cart with preselected checkboxes</span><i></i><span>Checkout</span></div><span class="cf-note">Fast, but the choice was easy to miss</span></div>
+        <div class="cf-row final"><span class="cf-k">Final</span><div class="co-flow"><span>Cart</span><i></i><span class="on">Select carts</span><i></i><span>Checkout</span></div><span class="cf-note">Once, for any carts</span></div>
+      </div>
+      <div class="answer-block">
+        <div class="ab-head">How choosing felt after</div>
+        <div class="ab-grid">
+          <div class="ab"><div class="ab-k">Nothing preselected</div><h4>Never surprised</h4><p>Every cart starts unselected, every time, so nothing gets bought by accident.</p></div>
+          <div class="ab"><div class="ab-k">Every cart in view</div><h4>Nothing hidden below</h4><p>All carts sit on one screen, each with its items, total and shipping fee.</p></div>
+          <div class="ab"><div class="ab-k">Select all</div><h4>Still quick</h4><p>One tap at the top for shoppers who do want everything.</p></div>
+        </div>
+      </div>
+      <figure class="co-shots">
+        <div><img src="assets/images/checkout-v2-cart.webp" alt="Cart page with Local delivery and Pantry+ carts and one Checkout button" loading="lazy"><span>The cart</span></div>
+        <div><img src="assets/images/checkout-v2-select.webp" alt="Select carts for checkout: three carts, none selected, Select all carts (0/3), subtotal $0.00" loading="lazy"><span>Choose carts, nothing preselected</span></div>
+      </figure>
+      <p class="result-line"><strong>Cancellations and returns went back to their normal level.</strong> After V1 reached only 50% of iOS users, the final version rolled out to <strong>100% of users on every platform</strong>.</p>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">05 · Bringing in Save for Later</div>
+      <h2>Finally, a head start on the next order</h2>
+      <p>Save for Later keeps items shoppers aren't ready to buy right in their cart. Their next order starts from a cart that already has something in it, not an empty one: more convenient for shoppers, and more orders for the business.</p>
+      <div class="tension">
+        <div class="t-card"><div class="t-label">The problem</div><p>Inside each cart, shoppers needed a way to leave items out of this order, without losing them.</p></div>
+        <div class="t-card"><div class="t-label">The opportunity</div><p>Saved items remind shoppers to come back. Starting from a cart with items is easier than starting from zero.</p></div>
+      </div>
+      <div class="opt-frame">
+        <div class="of-head">I proposed Save for Later and designed it next to item checkboxes, as two options to test</div>
+        <div class="co-opts">
+          <div class="nm-opt pick"><div class="nm-tags"><span class="nm-tag">Option 1</span><span class="nm-tag ship">Shipped</span></div><div class="co-opt-img"><img src="assets/images/checkout-sfl.webp" alt="Cart with Remove and Save for later links under every item" loading="lazy"></div><div class="nm-name">Save for Later</div>
+            <ul class="pc"><li class="pro">Familiar from other shopping apps</li><li class="pro">Items wait in the cart for the next order</li><li class="con">Saved items sit in a separate list</li></ul></div>
+          <div class="nm-opt"><div class="nm-tags"><span class="nm-tag">Option 2</span></div><div class="co-opt-img"><img src="assets/images/checkout-item-check.webp" alt="Cart with a checkbox next to every item" loading="lazy"></div><div class="nm-name">Item checkboxes</div>
+            <ul class="pc"><li class="pro">Everything stays in one list</li><li class="pro">Quick to switch items on and off</li><li class="con">Not obvious that unchecked items stay in the cart after checkout</li></ul></div>
+        </div>
+        <div class="of-foot">
+          <div><div class="t-label">The user test I led</div><p>20–30 people on UserTesting. Most checked out smoothly with both options.</p></div>
+          <div class="of-why"><div class="t-label">Why Option 1</div><p>People described Save for Later as more natural, and it keeps items ready for the next order. The PM and the whole team agreed to build it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">06 · Results</div>
+      <h2>Easier to buy more, and only what they meant</h2>
+      <div class="res3 even3">
+        <div class="r3"><div class="t-label">Simpler</div><div class="r3-n">−67%</div><div class="r3-m">steps to check out 3 carts</div><p>One pass through checkout, instead of one for each cart.</p></div>
+        <div class="r3"><div class="t-label">Proven</div><div class="r3-n">50% → 100%</div><div class="r3-m">rollout, from iOS to every platform</div><p>Once cancellations and returns were back to normal, the final version went to every user.</p></div>
+        <div class="r3"><div class="t-label">Bigger orders</div><div class="r3-n">+1.4%</div><div class="r3-m">revenue per order</div><p>Across the whole launch: one checkout, the choose-carts step and Save for Later.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">07 · Reflection</div>
+      <h2>What I took away</h2>
+      <div class="learn-one">
+        <p>A good number can hide a bad experience. Bigger orders looked like success until cancellations and returns showed shoppers buying what they didn't mean to. Now I pair every growth number with a guardrail.</p>
+      </div>
+    </section>
+
+    <div class="case-cta">
+      <h3>Want the full story?</h3>
+      <p>Ask me how two numbers that rose together led us to fix the flow.</p>
+      <a class="btn primary" href="mailto:yunqingyi20@gmail.com">Let's talk</a>
+    </div>
+    <div class="case-next"><a href="#case-growth">← Growth</a><a href="#case-driver">Next: Drivers app →</a></div>
+  </div>
+</div>
+
+<!-- ================= CASE: DRIVER ================= -->
+<div class="page" id="page-case-driver">
+  <div class="wrap">
+    <section class="case-hero">
+      <a class="back" href="#home">← All work</a>
+      <h1>Drivers app</h1>
+      <p class="lead">Weee! delivers groceries with its own drivers, who use the drivers app all day: in the car, on the sidewalk, between stops. As the team's <strong>first and only designer</strong>, I <strong>adapted the shopping app's design system</strong> to refresh every screen, and led <strong>major feature updates to the delivery flow</strong>, where a mistake costs the most.</p>
+
+      <div class="meta-strip">
+        <div><div class="mk">Role</div><div class="mv">Design owner</div></div>
+        <div><div class="mk">Team</div><div class="mv">PM, engineers</div></div>
+        <div><div class="mk">Scope</div><div class="mv">Design system<br>Delivery experience<br>Onboarding</div></div>
+        <div><div class="mk">Timeline</div><div class="mv">2025 – 2026</div></div>
+      </div>
+
+      <figure class="hero-img"><img src="assets/images/drivers-hero.webp" alt="Drivers app: in-zone tasks map view with delivery flow screens behind"></figure>
+
+      <div class="sub-head">Key decisions</div>
+      <div class="dec-cards c2">
+        <div class="dc"><div class="dn">01</div><h4>One design system for a work tool</h4><p>The shopping app's system, adapted for drivers, so every part of the app works the same way.</p></div>
+        <div class="dc"><div class="dn">02</div><h4>Clear instructions at the drop-off</h4><p>The details drivers need to get each delivery right, shown right when they need them.</p></div>
+      </div>
+
+      <div class="sub-head">Results</div>
+      <div class="res-strip r2">
+        <div><div class="n">−15%</div><div class="l">Failed deliveries</div><div class="src">Delivery instruction features</div></div>
+        <div><div class="n">~$225K</div><div class="l">Saved a year</div><div class="src">About $90 lost per failed delivery</div></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">01 · Context</div>
+      <h2>An app drivers rely on, built without a designer</h2>
+      <p>Drivers use one app for their whole shift, from their schedule to every delivery. It had never had a designer, and we didn't yet know where to focus. So the work came in two steps:</p>
+      <div class="two-step">
+        <div class="stp"><h4>A professional foundation</h4><p>Audit the whole app, then give it one consistent design and a clear structure.</p></div>
+        <i class="stp-arrow"></i>
+        <div class="stp focus"><h4>Fewer failed deliveries</h4><p>Go deep on the one experience where mistakes cost the most.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">02 · One design system for a work tool</div>
+      <h2>First, an audit and a fresh foundation</h2>
+      <p>With no designer before me, I audited the whole app and changed as much as I could, balancing engineering effort, timeline and the driver experience. The work had two parts.</p>
+
+      <div class="sub-head">Part 1 · Visual design system</div>
+      <p>Instead of building a new system, I reused the shopping app's components and tuned them for a work tool: a calmer, more professional blue as the main color, consistent buttons and pop-ups, and new pieces like a progress bar where drivers needed them.</p>
+      <figure class="img-slot ds-fig"><img src="assets/images/drivers-design-system.webp" alt="Drivers app screens built on the new design system: check-in, pre-trip and post-trip steps, in-zone tasks, income and profile" loading="lazy"></figure>
+
+      <div class="sub-head">Part 2 · App structure</div>
+      <p>Before, the home screen had no tabs, everything sat behind a hamburger menu, and there was no consistent way back. I mapped the whole app, grouped related functions, and gave each type of driver the tabs and menu their job needs most.</p>
+      <div class="sitemap">
+        <div class="tree-scroll"><div class="tree">
+          <ul><li><div class="sm-node root"><b>Drivers app</b></div>
+            <ul>
+              <li><div class="sm-node"><b>Onboarding</b></div>
+                <ul><li><div class="sm-node leaf">Sign in</div></li><li><div class="sm-node leaf">Apply to drive</div></li></ul></li>
+              <li><div class="sm-node"><b>Profile menu</b><span>Tailored to each of 4 driver types</span></div></li>
+              <li><div class="sm-node"><b>Support</b><span>Help any time</span></div></li>
+              <li><div class="sm-node"><b>Bottom menu bar</b><span>For W2 drivers</span></div>
+                <ul>
+                  <li><div class="sm-node leaf">Earning</div></li>
+                  <li><div class="sm-node leaf home"><b>My sessions</b><span>Home</span></div>
+                    <ul><li><div class="sm-node leaf flow"><span class="fl-t">Delivery flow</span><span>Pre-trip</span><span>In-zone</span><span>Post-trip</span></div></li></ul></li>
+                  <li><div class="sm-node leaf">Performance</div></li>
+                </ul></li>
+            </ul></li></ul>
+        </div></div>
+        <p class="tree-hint">← Swipe to see the full map →</p>
+      </div>
+      <figure class="co-shots dr-ba">
+        <div><img src="assets/images/drivers-home-before.webp" alt="Old home screen: a hamburger menu, one pickup card and a light blue button, with no tabs" loading="lazy"><span>Before: no tabs, no clear main action</span></div>
+        <div><img src="assets/images/drivers-home-after.webp" alt="New My sessions home screen: today's route, estimated earnings, one Start session button, and a bottom menu bar with Earning, My sessions and Performance" loading="lazy"><span>After: tabs, one clear main action</span></div>
+      </figure>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">03 · Clear instructions at the drop-off</div>
+      <h2>Then, getting every delivery right</h2>
+      <p>With the foundation in place, we focused on the most costly problem in the delivery flow: failed deliveries. Fixing it was a win on three sides.</p>
+      <div class="win3">
+        <div class="w3"><div class="t-label">Customers</div><p>Groceries arrive on time, and the first time.</p></div>
+        <div class="w3"><div class="t-label">Drivers</div><p>A clear, consistent way to handle every drop-off.</p></div>
+        <div class="w3"><div class="t-label">Business</div><p>Each failure cost about <strong>$90</strong>, about <strong>$1.5M a year</strong> in all.</p></div>
+      </div>
+      <div class="statement">
+        <p>How do you help drivers get every delivery right the first time?</p>
+      </div>
+      <p>My PM delivered orders himself and interviewed drivers to find their pain points. I turned them into updates to the in-zone part of the flow, where each drop-off happens. Three made the biggest difference:</p>
+      <div class="answer-block">
+        <div class="ab-head">How the drop-off felt after</div>
+        <div class="ab-grid">
+          <div class="ab"><img class="ab-img" src="assets/images/drivers-instructions-step.webp" alt="Delivery Instructions step with building access code, access note and order note, and a Confirm button" loading="lazy"><div class="ab-k">Instructions as a step</div><h4>Never missing a note</h4><p>Delivery instructions became their own step, so drivers read them before every drop-off.</p></div>
+          <div class="ab"><img class="ab-img" src="assets/images/drivers-past-photo.webp" alt="Take photo screen showing the previous delivery photo for this stop: packages left at an apartment door" loading="lazy"><div class="ab-k">Past delivery photo</div><h4>Knowing where to go</h4><p>A photo from an earlier successful delivery to the same address shows where to leave the order.</p></div>
+          <div class="ab"><img class="ab-img" src="assets/images/drivers-before-fail.webp" alt="Contact customer step: drivers must text or call the customer before they can continue" loading="lazy"><div class="ab-k">Try before failing</div><h4>Every option tried</h4><p>Before marking a delivery failed, drivers call or text the customer and see tips, like asking the leasing office for access.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">04 · Results</div>
+      <h2>Fewer failed deliveries, real money saved</h2>
+      <div class="res3 r2c">
+        <div class="r3"><div class="t-label">Foundation</div><div class="r3-n sm">One design system</div><div class="r3-m">and a clear structure across the app</div><p>Built on the shopping app's components, with tabs and menus for each driver type.</p></div>
+        <div class="r3"><div class="t-label">Right the first time</div><div class="r3-pair"><div><div class="r3-n">−15%</div><div class="r3-m">failed deliveries</div></div><div><div class="r3-n">~$225K</div><div class="r3-m">saved a year</div></div></div><p>Each failure cost about $90 in spoiled groceries, redelivery and credits. Driver feedback was positive too.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">05 · An AI experiment</div>
+      <h2>A Q&amp;A assistant for drivers that didn't ship</h2>
+      <div class="proto-card">
+        <div class="proto-tag">Prototype · not shipped</div>
+        <p>Drivers had a long delivery SOP and many questions on the road. I fed the SOP to AI to build a Q&amp;A assistant, so drivers could ask instead of searching. The answers weren't accurate enough to trust at a customer's door, so we didn't ship it.</p>
+        <div class="proto-k">What I learned</div>
+        <ul class="proto-list">
+          <li><b>The source matters most.</b> A messy document gives messy answers, no matter the model.</li>
+          <li><b>Limit what it answers.</b> It should say "I don't know" instead of guessing.</li>
+          <li><b>Keep a person in the loop.</b> Ops needs to review answers before drivers rely on them.</li>
+        </ul>
+        <button type="button" class="btn proto-btn" data-tool-open data-tool-src="tools/driver-sop-assistant.html" data-tool-title="Driver SOP assistant · prototype">Try the prototype ↗</button>
+        <p class="proto-note">Internal details removed.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="kicker">06 · Reflection</div>
+      <h2>What I took away</h2>
+      <div class="learn-one">
+        <p>Designing a work tool means designing the work, not just the screens. A consistent foundation made the app easier to use, but the biggest wins came from improving the delivery process itself.</p>
+      </div>
+    </section>
+
+    <div class="case-cta">
+      <h3>Want the full story?</h3>
+      <p>Ask me about designing for people who use your product on the move, and what I'd do differently with the AI assistant.</p>
+      <a class="btn primary" href="mailto:yunqingyi20@gmail.com">Let's talk</a>
+    </div>
+    <div class="case-next"><a href="#case-checkout">← Combined checkout</a><a href="#home">All work →</a></div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="page" id="page-about">
+  <div class="wrap">
+    <section class="about">
+      <div class="about-grid no-photo">
+        <div>
+          <h1 class="st-h1">Hi, I'm Yunqing.<img class="st st-star" src="assets/images/about-st-star.webp" alt="" aria-hidden="true"></h1>
+          <div class="bio">
+            <p>I'm a product designer in the Bay Area. Most recently, I designed loyalty, growth, checkout and the drivers app at Weee!, an online grocery for Asian and Hispanic families.</p>
+          </div>
+
+          <h2>How I work</h2>
+          <div class="principles">
+            <div><h4>Start from the business problem</h4><p>I make sure I understand the number we're trying to move, and what it costs if we get it wrong.</p></div>
+            <div><h4>Test, then read results honestly</h4><p>A/B tests, user tests and funnel data. I always pair a growth metric with a guardrail metric.</p></div>
+            <div><h4>Design systems, not just screens</h4><p>Templates, design systems and tools let my work scale without me in the loop.</p></div>
+            <div><h4>Design for real context</h4><p>Different languages, cultures and abilities, and people who use the product on the move.</p></div>
+          </div>
+
+          <div class="bio bio-2">
+            <p>I like problems where the business and the user seem to want different things, and finding the answer that works for both.</p>
+            <img class="st st-hug" src="assets/images/about-st-hug.webp" alt="" aria-hidden="true">
+            <p>Off the clock, you'll find me on a badminton court or a tennis court (very much a beginner), or at home with video games and two corgis. When a new restaurant or boba shop opens, or Trader Joe's drops a new tote bag, I'm probably already in line. I speak Chinese and English, taught myself Japanese, and Duolingo and I are working on Korean, one day at a time.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= RESUME ================= -->
+<div class="page" id="page-resume">
+  <div class="wrap">
+    <section class="resume-page">
+      <h1>Resume</h1>
+      <p>Product designer with 6+ years designing consumer e-commerce and operations products from end to end. I specialize in data-informed design, experimentation and design systems, and I build internal tools with AI.</p>
+      <div class="cta-row" style="margin-top:0">
+        <a class="btn primary" href="assets/Yunqing-Yi-Resume.pdf" download>Download PDF</a>
+        <a class="btn ghost" href="assets/Yunqing-Yi-Resume.pdf" target="_blank" rel="noopener">Open in new tab</a>
+      </div>
+
+      <div class="pdf-frame">
+        <object data="assets/Yunqing-Yi-Resume.pdf#view=FitH" type="application/pdf" aria-label="Yunqing Yi resume">
+          <p class="pdf-fallback">Your browser can't show the PDF here. <a href="assets/Yunqing-Yi-Resume.pdf" target="_blank" rel="noopener">Open the resume</a>.</p>
+        </object>
+      </div>
+
+      <h2 class="r-h">Experience</h2>
+      <div class="timeline">
+        <div><span class="y">2022 – 2026</span><p><b>Product Designer, Weee!</b><span>Design owner across loyalty, growth, core shopping and the drivers app</span></p></div>
+        <div><span class="y">2021 – 2022</span><p><b>Product Designer, Solux City</b><span>Design studio serving government agencies and research institutions</span></p></div>
+        <div><span class="y">2019 – 2021</span><p><b>UX/UI Designer, Ohioathome Healthcare Agency</b><span>Owned digital tools, co-designing with caregivers</span></p></div>
+      </div>
+
+      <h2 class="r-h">Education</h2>
+      <div class="timeline">
+        <div><span class="y">2017 – 2019</span><p><b>M.F.A. Design</b><span>California College of the Arts</span></p></div>
+        <div><span class="y">2012 – 2016</span><p><b>B.S. Industrial Design</b><span>The Ohio State University</span></p></div>
+      </div>
+
+      <h2 class="r-h">Skills</h2>
+      <div class="skills">
+        <div><span class="y">Product</span><p>Growth Strategy · Experimentation · Funnel Analysis</p></div>
+        <div><span class="y">Design</span><p>Interaction Design · Design Systems · AI-Assisted Prototyping · Accessibility</p></div>
+        <div><span class="y">Research</span><p>User Interviews · Usability Testing · Co-design</p></div>
+        <div><span class="y">Tools</span><p>Figma · Adobe CC · Framer · Canva · Tableau</p></div>
+        <div><span class="y">AI tools</span><p>Claude Design · Google Stitch · Cursor · Antigravity · Recraft</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <span>© 2026 Yunqing Yi · Open to new roles</span>
+    <span>
+      <a href="mailto:yunqingyi20@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/yunqingyi/" rel="noopener" target="_blank">LinkedIn</a> ·
+      <a href="assets/Yunqing-Yi-Resume.pdf" download>Resume</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+// hash-based routing
+const pages = ['home','about','resume','case-rewards','case-growth','case-checkout','case-driver'];
+function route(){
+  const h = location.hash.replace('#','');
+  // in-page anchors on the home page (e.g. #work-list)
+  if (h && !pages.includes(h) && document.getElementById(h)) {
+    const el = document.getElementById(h);
+    const pg = el.closest('.page');
+    show(pg ? pg.id.replace('page-','') : 'home'); el.scrollIntoView(); return;
+  }
+  show(pages.includes(h) ? h : 'home');
+  window.scrollTo(0, 0);
+}
+function show(target){
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + target));
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === target || (a.dataset.nav === 'home' && target.startsWith('case'))));
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+<script>
+(function(){function centerTrees(){document.querySelectorAll('.tree-scroll').forEach(function(sc){if(sc.scrollWidth<=sc.clientWidth+2||!sc.offsetParent)return;var h=sc.querySelector('.sm-node.home');if(!h)return;var r=h.getBoundingClientRect(),b=sc.getBoundingClientRect();sc.scrollLeft+=(r.left+r.width/2)-(b.left+b.width/2);});}
+function later(){setTimeout(centerTrees,60);setTimeout(centerTrees,400);}
+window.addEventListener('load',later);window.addEventListener('hashchange',later);window.addEventListener('resize',later);document.addEventListener('click',function(e){if(e.target.closest('a'))later();});})();
+</script>
+
+<div class="tool-modal" id="tool-modal" role="dialog" aria-modal="true" aria-label="Media Overlay tool demo" hidden>
+  <div class="tm-bar">
+    <span class="tm-title">Media Overlay tool · live demo</span>
+    <a class="tm-link" href="tools/media-overlay-tool.html" target="_blank" rel="noopener">Open in new tab ↗</a>
+    <button type="button" class="tm-close" data-tool-close aria-label="Close">✕</button>
+  </div>
+  <iframe class="tm-frame" title="Media Overlay tool" data-src="tools/media-overlay-tool.html"></iframe>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('tool-modal'),f=m.querySelector('iframe'),last=null;
+  function open(e){last=e&&e.currentTarget;var src=(last&&last.dataset.toolSrc)||f.dataset.src,tt=(last&&last.dataset.toolTitle)||'Media Overlay tool · live demo';if(f.getAttribute('src')!==src)f.setAttribute('src',src);m.querySelector('.tm-title').textContent=tt;m.querySelector('.tm-link').setAttribute('href',src);m.setAttribute('aria-label',tt);m.hidden=false;document.documentElement.classList.add('tm-lock');m.querySelector('.tm-close').focus();}
+  function close(){m.hidden=true;document.documentElement.classList.remove('tm-lock');if(last)last.focus();}
+  document.querySelectorAll('[data-tool-open]').forEach(function(b){b.addEventListener('click',open);});
+  m.querySelectorAll('[data-tool-close]').forEach(function(b){b.addEventListener('click',close);});
+  m.addEventListener('click',function(e){if(e.target===m)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});
+  window.addEventListener('message',function(e){if(e.data==='tool-close'&&!m.hidden)close();});
+})();
+</script>
+<script>
+(function(){var v=document.querySelector('.torch-vid');if(!v)return;
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)return;
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);}
+else{v.autoplay=true;v.play();}})();
+</script>
+</body>
+</html>

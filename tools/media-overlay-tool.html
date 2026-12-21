@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Overlay Converter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Poppins:wght@600;900&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-page:      #f4f3ef;
+    --bg-panel:     #ffffff;
+    --bg-secondary: #f7f6f3;
+    --bg-info:      #eaf2ff;
+    --bg-success:   #eaf5ea;
+    --bg-warning:   #fff8e6;
+    --bg-danger:    #fff0f0;
+
+    --text-primary:   #1a1a18;
+    --text-secondary: #5a5a56;
+    --text-tertiary:  #9a9a94;
+    --text-info:      #1860c4;
+    --text-success:   #1b6b1b;
+    --text-warning:   #855a00;
+    --text-danger:    #b91c1c;
+
+    --border-light:   #e4e3dd;
+    --border-medium:  #cccbc4;
+    --border-info:    #aec8f0;
+    --border-warning: #f0d898;
+    --border-success: #b0d9b0;
+    --border-danger:  #f5c0c0;
+
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    background: var(--bg-page);
+    padding: 2rem 1.5rem 4rem;
+    color: var(--text-primary);
+  }
+
+  .header { text-align: center; margin-bottom: 2.5rem; }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; padding: 3px 12px; border-radius: 20px;
+    background: var(--bg-info); color: var(--text-info);
+    margin-bottom: 12px; letter-spacing: 0.8px; border: 0.5px solid var(--border-info);
+  }
+
+  .header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .header p  { font-size: 14px; color: var(--text-secondary); margin-top: 6px; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 650px) {
+    .layout { grid-template-columns: 1fr; }
+    .full-width { grid-column: span 1 !important; }
+  }
+
+  .full-width { grid-column: span 2; }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  .panel-title {
+    font-size: 11px; font-weight: 600; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 1.2px;
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 7px;
+  }
+
+  .panel-title i { font-size: 15px; }
+
+  /* ── Dropzone ── */
+  .dropzone {
+    border: 1.5px dashed var(--border-medium); border-radius: var(--radius-md);
+    padding: 2rem 1rem; text-align: center; cursor: pointer;
+    transition: all 0.2s; background: var(--bg-secondary); position: relative;
+  }
+
+  .dropzone:hover, .dropzone.drag-over { border-color: var(--border-info); background: var(--bg-info); }
+
+  .dropzone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+
+  .dropzone .dz-icon { font-size: 30px; color: var(--text-tertiary); margin-bottom: 8px; display: block; }
+  .dropzone .dz-label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+  .dropzone .dz-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+  .filename-display {
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-tertiary);
+    margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; color: var(--text-secondary);
+    letter-spacing: 0.5px; margin: 1rem 0 5px; text-transform: uppercase;
+  }
+
+  /* ── Palette ── */
+  .palette-row {
+    display: flex; align-items: center; gap: 7px;
+    padding: 10px 12px; background: var(--bg-secondary);
+    border: 0.5px solid var(--border-light); border-radius: var(--radius-md);
+    min-height: 50px; flex-wrap: wrap;
+  }
+
+  .palette-swatch {
+    width: 28px; height: 28px; border-radius: 6px;
+    border: 0.5px solid rgba(0,0,0,0.12); flex-shrink: 0;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; position: relative;
+  }
+
+  .palette-swatch:hover { transform: scale(1.18); box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .palette-swatch.selected::after {
+    content: ''; position: absolute; inset: -3px; border-radius: 8px;
+    border: 2px solid var(--text-primary); pointer-events: none;
+  }
+
+  .palette-empty-msg { font-size: 12px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; }
+  .palette-count { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-tertiary); margin-left: auto; }
+
+  /* ── Spinner ── */
+  .analyzing {
+    display: none; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-tertiary);
+    font-family: 'DM Mono', monospace; padding: 6px 0;
+  }
+
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid var(--border-medium); border-top-color: var(--text-secondary);
+    border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Notices ── */
+  .notice {
+    display: none; align-items: flex-start; gap: 7px;
+    font-size: 12px; font-family: 'DM Mono', monospace;
+    margin-top: 0.6rem; padding: 8px 10px;
+    border-radius: var(--radius-md); line-height: 1.5;
+  }
+
+  .notice i { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .notice-success { background: var(--bg-success); border: 0.5px solid var(--border-success); color: var(--text-success); }
+  .notice-warning { background: var(--bg-warning); border: 0.5px solid var(--border-warning); color: var(--text-warning); }
+  .notice-info    { background: var(--bg-info);    border: 0.5px solid var(--border-info);    color: var(--text-info); }
+
+  /* ── Scheme pill ── */
+  .scheme-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-family: 'DM Mono', monospace;
+    padding: 3px 9px; border-radius: 20px;
+    border: 0.5px solid var(--border-light);
+    background: var(--bg-secondary); color: var(--text-secondary); margin-bottom: 6px;
+  }
+
+  .scheme-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; border: 0.5px solid rgba(0,0,0,0.15); }
+
+  /* ── Chips ── */
+  .preset-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+
+  .chip {
+    font-size: 12px; font-family: 'DM Mono', monospace;
+    padding: 5px 11px; border-radius: 20px;
+    border: 0.5px solid var(--border-medium);
+    background: var(--bg-secondary); cursor: pointer;
+    color: var(--text-secondary); transition: all 0.15s; white-space: nowrap; user-select: none;
+  }
+
+  .chip:hover { background: var(--bg-info); border-color: var(--border-info); color: var(--text-info); }
+  .chip.active { background: var(--bg-info); border-color: var(--border-info); color: var(--text-info); font-weight: 500; }
+
+  /* ── Inputs ── */
+  .input-row { display: flex; gap: 8px; align-items: center; margin-bottom: 0.75rem; }
+
+  .code-prefix {
+    font-size: 12px; color: var(--text-tertiary); white-space: nowrap;
+    font-family: 'DM Mono', monospace; background: var(--bg-secondary);
+    border: 0.5px solid var(--border-light); border-radius: var(--radius-md); padding: 7px 10px;
+  }
+
+  input[type="text"] {
+    flex: 1; padding: 8px 10px; font-size: 13px; font-family: 'DM Mono', monospace;
+    background: var(--bg-secondary); border: 0.5px solid var(--border-medium);
+    border-radius: var(--radius-md); color: var(--text-primary); outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input[type="text"]:focus { border-color: var(--border-info); box-shadow: 0 0 0 3px rgba(24,96,196,0.08); }
+
+  /* ── Position grid ── */
+  .position-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 0.75rem; }
+
+  .pos-btn {
+    aspect-ratio: 1; border: 0.5px solid var(--border-light);
+    background: var(--bg-secondary); border-radius: var(--radius-md);
+    cursor: pointer; color: var(--text-tertiary); transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center; font-size: 0;
+  }
+
+  .pos-btn i { font-size: 17px; }
+  .pos-btn:hover { background: var(--bg-info); border-color: var(--border-info); color: var(--text-info); }
+  .pos-btn.active { background: var(--bg-info); border-color: var(--border-info); color: var(--text-info); }
+
+  /* ── Select ── */
+  select {
+    flex: 1; padding: 8px 10px; font-size: 12px; font-family: 'DM Mono', monospace;
+    background: var(--bg-secondary); border: 0.5px solid var(--border-medium);
+    border-radius: var(--radius-md); color: var(--text-primary); outline: none; cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a9a94' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px;
+  }
+
+  /* ── Colour buttons ── */
+  .color-pair { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+  .color-item { display: flex; align-items: center; gap: 6px; }
+  .color-item-label { font-size: 11px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; }
+
+  .color-btn {
+    width: 34px; height: 34px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-medium); cursor: pointer;
+    position: relative; overflow: hidden; flex-shrink: 0;
+  }
+
+  .color-btn input[type="color"] { position: absolute; inset: -6px; opacity: 0; cursor: pointer; width: 150%; height: 150%; }
+  .color-swatch { position: absolute; inset: 0; pointer-events: none; border-radius: var(--radius-md); }
+
+  /* ── Sliders ── */
+  .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+
+  input[type="range"] {
+    flex: 1; -webkit-appearance: none; height: 4px;
+    background: var(--border-medium); border-radius: 2px; outline: none; cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--text-primary); border: 2px solid white;
+    box-shadow: 0 0 0 1px var(--border-medium); cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--text-primary); border: 2px solid white; cursor: pointer;
+  }
+
+  .slider-val { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text-secondary); min-width: 38px; text-align: right; }
+
+  /* ── Canvas / Preview ── */
+  .canvas-wrap {
+    background: #111; border-radius: var(--radius-md); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 240px; position: relative;
+  }
+
+  canvas { max-width: 100%; max-height: 420px; display: none; }
+
+  .canvas-empty { color: #555; font-size: 13px; text-align: center; padding: 3rem; line-height: 1.6; }
+  .canvas-empty i { font-size: 36px; margin-bottom: 10px; display: block; color: #444; }
+
+  /* ── Scrubber ── */
+  .scrubber-row {
+    display: none; align-items: center; gap: 10px; margin-top: 0.75rem;
+    padding: 10px 14px; background: var(--bg-secondary);
+    border: 0.5px solid var(--border-light); border-radius: var(--radius-md);
+  }
+
+  .scrubber-row input[type="range"] { flex: 1; }
+  .scrubber-time { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text-tertiary); white-space: nowrap; min-width: 70px; text-align: right; }
+  .scrubber-icon { font-size: 14px; color: var(--text-tertiary); cursor: pointer; flex-shrink: 0; }
+  .scrubber-icon:hover { color: var(--text-primary); }
+
+  /* ── Progress ── */
+  .progress-wrap {
+    display: none; margin-top: 1rem;
+    background: var(--bg-secondary); border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md); padding: 14px 16px;
+  }
+
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .progress-label { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text-secondary); }
+  .progress-pct { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text-info); font-weight: 500; }
+
+  .progress-bar-bg { height: 6px; background: var(--border-light); border-radius: 3px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--text-info); border-radius: 3px; transition: width 0.15s ease; width: 0%; }
+  .progress-sub { font-size: 11px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; margin-top: 6px; }
+
+  /* ── Output video ── */
+  .output-wrap {
+    display: none; margin-top: 1rem;
+    background: #111; border-radius: var(--radius-md); overflow: hidden;
+    align-items: center; justify-content: center;
+  }
+
+  #video-output { display: none; max-width: 100%; max-height: 420px; }
+
+  /* ── Action row ── */
+  .action-row { display: flex; gap: 8px; margin-top: 1rem; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 16px; font-size: 13px; font-family: 'Syne', sans-serif; font-weight: 500;
+    border-radius: var(--radius-md); border: 0.5px solid var(--border-medium);
+    background: var(--bg-panel); color: var(--text-primary); cursor: pointer; transition: all 0.15s;
+  }
+
+  .btn:hover { background: var(--bg-secondary); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+  .btn.primary { background: var(--text-primary); color: #fff; border-color: transparent; }
+  .btn.primary:hover { opacity: 0.82; }
+  .btn.danger { background: var(--bg-danger); color: var(--text-danger); border-color: var(--border-danger); }
+
+  /* ── Media badge ── */
+  .media-type-badge {
+    font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 9px;
+    border-radius: 20px; margin-left: auto; display: none;
+  }
+
+  .type-image { background: var(--bg-success); color: var(--text-success); border: 0.5px solid var(--border-success); }
+  .type-video { background: var(--bg-warning); color: var(--text-warning); border: 0.5px solid var(--border-warning); }
+
+  .format-row { display: flex; gap: 8px; margin-top: 0.75rem; align-items: center; }
+  .format-row select { flex: 1; }
+  .divider { border: none; border-top: 0.5px solid var(--border-light); margin: 1rem 0; }
+
+  /* ── Video info pill ── */
+  .video-info {
+    display: none; gap: 8px; flex-wrap: wrap; margin-top: 0.6rem;
+  }
+
+  .info-pill {
+    font-size: 11px; font-family: 'DM Mono', monospace;
+    padding: 3px 9px; border-radius: 20px;
+    background: var(--bg-secondary); border: 0.5px solid var(--border-light);
+    color: var(--text-secondary);
+  }
+
+  /* ── Batch panel ── */
+  .batch-panel { max-width: 920px; margin: 1.25rem auto 0; }
+
+  .batch-dropzone {
+    border: 1.5px dashed var(--border-medium); border-radius: var(--radius-md);
+    padding: 1.5rem 1rem; text-align: center; cursor: pointer;
+    transition: all 0.2s; background: var(--bg-secondary); position: relative;
+  }
+
+  .batch-dropzone:hover, .batch-dropzone.drag-over { border-color: var(--border-info); background: var(--bg-info); }
+
+  .batch-dropzone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+
+  .batch-dropzone .dz-icon { font-size: 24px; color: var(--text-tertiary); margin-bottom: 6px; display: block; }
+  .batch-dropzone .dz-label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+  .batch-dropzone .dz-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 3px; font-family: 'DM Mono', monospace; }
+
+  .batch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 10px; margin-top: 1rem;
+  }
+
+  .batch-card {
+    background: var(--bg-secondary); border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md); overflow: hidden; position: relative; transition: box-shadow 0.15s;
+  }
+
+  .batch-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+  .batch-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #111; }
+  .batch-card-body { padding: 8px 10px; }
+
+  .batch-card-name {
+    font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px;
+  }
+
+  .batch-card-status { font-size: 10px; font-family: 'DM Mono', monospace; display: flex; align-items: center; gap: 5px; }
+
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .status-pending    .status-dot { background: var(--border-medium); }
+  .status-done       .status-dot { background: #22c55e; }
+  .status-error      .status-dot { background: #ef4444; }
+  .status-processing .status-dot { background: var(--text-info); animation: pulse 0.8s ease-in-out infinite alternate; }
+
+  @keyframes pulse { from { opacity: 0.3; } to { opacity: 1; } }
+
+  .status-pending    { color: var(--text-tertiary); }
+  .status-done       { color: var(--text-success); }
+  .status-error      { color: var(--text-danger, #b91c1c); }
+  .status-processing { color: var(--text-info); }
+
+  .batch-card-remove {
+    position: absolute; top: 4px; right: 4px; width: 20px; height: 20px;
+    background: rgba(0,0,0,0.55); border: none; border-radius: 50%;
+    color: #fff; font-size: 11px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.15s; line-height: 1;
+  }
+
+  .batch-card:hover .batch-card-remove { opacity: 1; }
+
+  .batch-action-row {
+    display: flex; gap: 8px; margin-top: 1rem;
+    align-items: center; justify-content: space-between; flex-wrap: wrap;
+  }
+
+  .batch-count-label { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text-tertiary); }
+
+  .batch-overall-progress {
+    display: none; margin-top: 1rem;
+    background: var(--bg-secondary); border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md); padding: 12px 16px;
+  }
+
+  .batch-notice {
+    display: none; align-items: flex-start; gap: 7px; font-size: 12px;
+    font-family: 'DM Mono', monospace; padding: 8px 10px; border-radius: var(--radius-md);
+    background: var(--bg-info); border: 0.5px solid var(--border-info);
+    color: var(--text-info); margin-top: 0.75rem; line-height: 1.5;
+  }
+
+  .batch-notice i { font-size: 14px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">MEDIA OVERLAY TOOL</div>
+  <h1>Add Promo Code Overlays</h1>
+  <p>Images &amp; full videos — overlay colours auto-matched to your media palette</p>
+</div>
+
+<div class="layout">
+
+  <!-- ── Left: Upload ── -->
+  <div class="panel">
+    <div class="panel-title">
+      <i class="ti ti-upload"></i>
+      Upload Media
+      <span id="media-type-badge" class="media-type-badge"></span>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="file-input" accept="image/*,video/*">
+      <i class="ti ti-photo-video dz-icon"></i>
+      <div class="dz-label">Drop image or video here</div>
+      <div class="dz-sub">PNG · JPG · WEBP · GIF · MP4 · MOV · WEBM</div>
+    </div>
+    <div class="filename-display" id="filename-display"></div>
+    <button type="button" class="btn" id="sample-btn" style="margin-top:10px;width:100%;justify-content:center;" onclick="loadSample()">
+      <i class="ti ti-sparkles"></i> Try with a sample ad
+    </button>
+
+    <!-- Video metadata pills -->
+    <div class="video-info" id="video-info">
+      <span class="info-pill" id="info-duration"></span>
+      <span class="info-pill" id="info-dims"></span>
+      <span class="info-pill" id="info-fps">~30 fps</span>
+    </div>
+
+    <div class="section-label" style="margin-top:1rem;">Detected palette</div>
+
+    <div class="analyzing" id="analyzing">
+      <div class="spinner"></div>
+      Analysing colours…
+    </div>
+
+    <div class="palette-row" id="palette-row" style="flex-direction:column;align-items:flex-start;">
+      <span class="palette-empty-msg">Upload media to detect palette</span>
+    </div>
+
+    <div class="notice notice-success" id="auto-notice">
+      <i class="ti ti-sparkles"></i>
+      <span>Overlay colours auto-matched — click any swatch to override</span>
+    </div>
+
+    <div class="section-label">Export format</div>
+    <div class="format-row" id="fmt-image">
+      <select id="format-image">
+        <option value="jpeg" selected>JPEG (compressed)</option>
+        <option value="png">PNG (lossless)</option>
+        <option value="webp">WEBP (modern)</option>
+      </select>
+    </div>
+    <div class="format-row" id="fmt-video" style="display:none;">
+      <select id="format-video">
+        <option value="mp4" selected>MP4 (H.264 — recommended)</option>
+        <option value="webm">WEBM (VP8 — fallback)</option>
+      </select>
+    </div>
+
+    <div class="notice notice-info" id="video-encode-notice" style="margin-top:0.75rem;">
+      <i class="ti ti-info-circle"></i>
+      <span>MP4 uses WebCodecs (H.264) for native MP4 output. WEBM is the fallback via MediaRecorder. No upload or server needed.</span>
+    </div>
+  </div>
+
+  <!-- ── Right: Overlay settings ── -->
+  <div class="panel">
+    <div class="panel-title">
+      <i class="ti ti-text-size"></i>
+      Overlay Settings
+    </div>
+
+    <!-- ── Style mode tabs ── -->
+    <div class="section-label">Design style</div>
+    <div style="display:flex;gap:6px;margin-bottom:1rem;">
+      <div class="chip active" data-style="badge" onclick="setOverlayStyle(this)" style="display:flex;align-items:center;gap:5px;">
+        <i class="ti ti-badge" style="font-size:13px;"></i> Badge
+      </div>
+      <div class="chip" data-style="banner" onclick="setOverlayStyle(this)" style="display:flex;align-items:center;gap:5px;">
+        <i class="ti ti-layout-bottombar" style="font-size:13px;"></i> Banner bar
+      </div>
+    </div>
+
+    <div class="section-label">Quick presets</div>
+    <div class="preset-chips">
+      <div class="chip active" data-code="FACEBOOK10" onclick="selectPreset(this)">FACEBOOK10</div>
+      <div class="chip" data-code="GOOGLE10" onclick="selectPreset(this)">GOOGLE10</div>
+      <div class="chip" data-code="CUSTOM" onclick="selectPreset(this)">Custom…</div>
+    </div>
+
+    <div class="section-label">Promo code</div>
+    <div class="input-row">
+      <span class="code-prefix">USE CODE</span>
+      <input type="text" id="code-input" value="FACEBOOK10" placeholder="YOUR CODE" oninput="updatePreview()">
+    </div>
+
+    <!-- Banner-only: incentive text -->
+    <div id="banner-extra-fields" style="display:none;">
+      <div class="section-label">Incentive text</div>
+      <input type="text" id="incentive-input" value="to get $10 off your first order"
+             placeholder="e.g. to get $10 off your first order"
+             style="width:100%;margin-bottom:0.75rem;"
+             oninput="updatePreview()">
+      <div class="section-label" style="margin-top:0;">Banner position</div>
+      <div style="display:flex;gap:6px;margin-bottom:0.75rem;">
+        <div class="chip" data-bannerpos="top" onclick="setBannerPos(this)">Top</div>
+        <div class="chip active" data-bannerpos="bottom" onclick="setBannerPos(this)">Bottom</div>
+      </div>
+    </div>
+
+    <!-- Badge-only: position grid -->
+    <div id="badge-position-fields">
+      <div class="section-label">Position</div>
+      <div class="position-grid">
+        <button class="pos-btn" data-pos="top-left"   onclick="setPos(this)" title="Top left"><i class="ti ti-layout-align-top"></i></button>
+        <button class="pos-btn" data-pos="top-center" onclick="setPos(this)" title="Top center"><i class="ti ti-layout-align-top"></i></button>
+        <button class="pos-btn" data-pos="top-right"  onclick="setPos(this)" title="Top right"><i class="ti ti-layout-align-top"></i></button>
+        <button class="pos-btn" data-pos="mid-left"   onclick="setPos(this)" title="Middle left"><i class="ti ti-layout-align-middle"></i></button>
+        <button class="pos-btn" data-pos="mid-center" onclick="setPos(this)" title="Center"><i class="ti ti-layout-align-middle"></i></button>
+        <button class="pos-btn" data-pos="mid-right"  onclick="setPos(this)" title="Middle right"><i class="ti ti-layout-align-middle"></i></button>
+        <button class="pos-btn active" data-pos="bot-left"   onclick="setPos(this)" title="Bottom left"><i class="ti ti-layout-align-bottom"></i></button>
+        <button class="pos-btn" data-pos="bot-center" onclick="setPos(this)" title="Bottom center"><i class="ti ti-layout-align-bottom"></i></button>
+        <button class="pos-btn" data-pos="bot-right"  onclick="setPos(this)" title="Bottom right"><i class="ti ti-layout-align-bottom"></i></button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Colours</div>
+    <div id="scheme-pill-wrap"></div>
+
+    <div class="color-pair" style="flex-wrap:wrap;gap:8px;">
+      <div class="color-item">
+        <div class="color-btn" title="Text colour">
+          <div class="color-swatch" id="text-swatch" style="background:#1a3ed4;"></div>
+          <input type="color" id="text-color" value="#1a3ed4" oninput="syncSwatch('text-color','text-swatch');updatePreview()">
+        </div>
+        <span class="color-item-label">text</span>
+      </div>
+      <div class="color-item">
+        <div class="color-btn" title="Background colour">
+          <div class="color-swatch" id="bg-swatch" style="background:#ffffff;"></div>
+          <input type="color" id="bg-color" value="#ffffff" oninput="syncSwatch('bg-color','bg-swatch');updatePreview()">
+        </div>
+        <span class="color-item-label">background</span>
+      </div>
+      <div class="color-item" id="border-color-item">
+        <div class="color-btn" title="Border colour">
+          <div class="color-swatch" id="border-swatch" style="background:#1a3ed4;"></div>
+          <input type="color" id="border-color" value="#1a3ed4" oninput="syncSwatch('border-color','border-swatch');updatePreview()">
+        </div>
+        <span class="color-item-label">border</span>
+      </div>
+      <!-- highlight-color hidden input kept for compat but not shown -->
+      <input type="hidden" id="highlight-color" value="#ffffff">
+      <div style="display:none;" id="highlight-swatch"></div>
+      <div style="display:none;" id="highlight-color-item"></div>
+    </div>
+
+    <!-- Badge-only controls -->
+    <div id="badge-style-controls">
+      <div class="section-label" style="margin-top:0.75rem;">Border style</div>
+      <div style="display:flex;gap:6px;margin-bottom:0.75rem;flex-wrap:wrap;">
+        <div class="chip active" data-border="dashed" onclick="setBorderStyle(this)">Dashed</div>
+        <div class="chip" data-border="solid" onclick="setBorderStyle(this)">Solid</div>
+        <div class="chip" data-border="none" onclick="setBorderStyle(this)">None</div>
+      </div>
+
+      <div class="section-label">Corner radius</div>
+      <div class="slider-row">
+        <input type="range" id="corner-radius" min="0" max="60" value="18"
+               oninput="document.getElementById('corner-val').textContent=this.value+'px';updatePreview()">
+        <span class="slider-val" id="corner-val">18px</span>
+      </div>
+    </div>
+
+    <div class="section-label">Code font size <span id="font-size-note" style="font-weight:400;text-transform:none;font-family:'DM Mono',monospace;font-size:10px;color:var(--text-tertiary);">(badge only — banner auto-fits)</span></div>
+    <div class="slider-row">
+      <input type="range" id="font-size" min="70" max="150" value="100"
+             oninput="document.getElementById('font-size-val').textContent=this.value+'px';updatePreview()">
+      <span class="slider-val" id="font-size-val">100px</span>
+    </div>
+
+    <div class="section-label">Background opacity</div>
+    <div class="slider-row">
+      <input type="range" id="bg-opacity" min="0" max="100" value="100"
+             oninput="document.getElementById('opacity-val').textContent=this.value+'%';updatePreview()">
+      <span class="slider-val" id="opacity-val">100%</span>
+    </div>
+
+    <div class="section-label">Padding</div>
+    <div class="slider-row">
+      <input type="range" id="padding-size" min="8" max="80" value="28"
+             oninput="document.getElementById('padding-val').textContent=this.value+'px';updatePreview()">
+      <span class="slider-val" id="padding-val">28px</span>
+    </div>
+  </div>
+
+  <!-- ── Preview + output ── -->
+  <div class="panel full-width">
+    <div class="panel-title">
+      <i class="ti ti-eye"></i>
+      Preview
+    </div>
+
+    <!-- Still frame preview canvas -->
+    <div class="canvas-wrap" id="canvas-wrap">
+      <div class="canvas-empty" id="empty-state">
+        <i class="ti ti-photo-plus"></i>
+        Upload an image or video to see a live preview
+      </div>
+      <canvas id="preview-canvas"></canvas>
+      <!-- Hidden video element for frame grabbing -->
+      <video id="video-el" style="display:none;" preload="auto" muted playsinline crossorigin="anonymous"></video>
+    </div>
+
+    <!-- Video scrubber -->
+    <div class="scrubber-row" id="scrubber-row">
+      <i class="ti ti-player-skip-back scrubber-icon" onclick="nudge(-5)" title="−5s"></i>
+      <input type="range" id="scrubber" min="0" max="100" value="0" step="0.01"
+             oninput="seekTo(parseFloat(this.value))">
+      <i class="ti ti-player-skip-forward scrubber-icon" onclick="nudge(5)" title="+5s"></i>
+      <span class="scrubber-time" id="scrubber-time">0:00 / 0:00</span>
+    </div>
+
+    <!-- Progress bar (video encoding) -->
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-header">
+        <span class="progress-label" id="progress-label">Encoding video…</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
+      <div class="progress-sub" id="progress-sub">Starting…</div>
+    </div>
+
+    <!-- Output video player -->
+    <div class="output-wrap" id="output-wrap">
+      <video id="video-output" controls playsinline></video>
+    </div>
+
+    <div class="action-row">
+      <button class="btn" id="refresh-btn" onclick="updatePreview()" disabled>
+        <i class="ti ti-refresh"></i> Refresh
+      </button>
+      <button class="btn primary" id="process-btn" onclick="handleProcess()" disabled>
+        <i class="ti ti-wand"></i> <span id="process-label">Apply Overlay</span>
+      </button>
+      <button class="btn danger"  id="cancel-btn"   onclick="cancelEncode()"  style="display:none;">
+        <i class="ti ti-x"></i> Cancel
+      </button>
+      <button class="btn primary" id="download-btn" onclick="doDownload()" style="display:none;" disabled>
+        <i class="ti ti-download"></i> Download
+      </button>
+    </div>
+  </div>
+
+</div><!-- .layout -->
+
+<!-- ══════════════════════════════════════════
+     BATCH PANEL
+══════════════════════════════════════════ -->
+<div class="batch-panel panel">
+  <div class="panel-title">
+    <i class="ti ti-stack-2"></i>
+    Batch Apply
+    <span style="margin-left:auto;font-size:10px;font-family:'DM Mono',monospace;color:var(--text-tertiary);text-transform:none;letter-spacing:0;font-weight:400;">Images only · uses current overlay settings</span>
+  </div>
+
+  <div class="batch-dropzone" id="batch-dropzone">
+    <input type="file" id="batch-file-input" accept="image/*,video/*" multiple>
+    <i class="ti ti-photo-plus dz-icon"></i>
+    <div class="dz-label">Drop images or videos here, or click to select</div>
+    <div class="dz-sub">PNG · JPG · WEBP · GIF · MP4 · MOV · WEBM — any number of files</div>
+  </div>
+
+  <div class="batch-notice" id="batch-auto-notice">
+    <i class="ti ti-info-circle"></i>
+    <span>Each image gets its own auto colour-matched overlay. Override colours above first if you prefer a fixed style.</span>
+  </div>
+
+  <div style="display:flex;gap:16px;align-items:center;margin-top:0.75rem;flex-wrap:wrap;">
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);cursor:pointer;user-select:none;">
+      <input type="checkbox" id="batch-auto-color" checked style="accent-color:var(--text-primary);width:14px;height:14px;">
+      Auto colour-match each file
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);">
+      <span style="font-family:'DM Mono',monospace;font-size:11px;">Image format:</span>
+      <select id="batch-format" style="flex:unset;padding:5px 26px 5px 8px;font-size:12px;">
+        <option value="jpeg" selected>JPEG</option>
+        <option value="png">PNG</option>
+        <option value="webp">WEBP</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);">
+      <span style="font-family:'DM Mono',monospace;font-size:11px;">Video format:</span>
+      <select id="batch-video-format" style="flex:unset;padding:5px 26px 5px 8px;font-size:12px;">
+        <option value="mp4" selected>MP4 (H.264)</option>
+        <option value="webm">WEBM (fallback)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="batch-grid" id="batch-grid"></div>
+
+  <div class="batch-overall-progress" id="batch-overall-progress">
+    <div class="progress-header">
+      <span class="progress-label" id="batch-progress-label">Processing…</span>
+      <span class="progress-pct" id="batch-progress-pct">0%</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="batch-progress-bar"></div></div>
+    <div class="progress-sub" id="batch-progress-sub">Starting…</div>
+  </div>
+
+  <div class="batch-action-row">
+    <span class="batch-count-label" id="batch-count-label">No files added</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" id="batch-clear-btn" onclick="batchClear()" disabled>
+        <i class="ti ti-trash"></i> Clear all
+      </button>
+      <button class="btn danger" id="batch-cancel-btn" onclick="batchCancel()" style="display:none;">
+        <i class="ti ti-x"></i> Cancel
+      </button>
+      <button class="btn primary" id="batch-run-btn" onclick="batchRun()" disabled>
+        <i class="ti ti-bolt"></i> Process &amp; Download ZIP
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- JSZip for bundling outputs -->
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<!-- mp4-muxer: write real MP4 in-browser via WebCodecs -->
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════
+   GLOBALS
+═══════════════════════════════════════════════ */
+let mediaType     = 'image';
+let currentMedia  = null;   // HTMLImageElement or HTMLVideoElement
+let videoFile     = null;
+let videoDuration = 0;
+let overlayPos    = 'bot-left';
+let cancelFlag    = false;
+let outputUrl     = null;
+let recorder      = null;
+
+const previewCanvas = document.getElementById('preview-canvas');
+const pCtx          = previewCanvas.getContext('2d');
+const videoEl       = document.getElementById('video-el');
+
+/* ═══════════════════════════════════════════════
+   COLOUR ANALYSIS
+═══════════════════════════════════════════════ */
+function samplePixels(src) {
+  const o = document.createElement('canvas');
+  o.width = o.height = 100;
+  o.getContext('2d').drawImage(src, 0, 0, 100, 100);
+  return o.getContext('2d').getImageData(0, 0, 100, 100).data;
+}
+
+function lum(r, g, b) {
+  return [r,g,b].reduce((s,v,i)=>{
+    v/=255; return s+(v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4))*[0.2126,0.7152,0.0722][i];
+  },0);
+}
+
+function toHex(r,g,b){ return '#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''); }
+
+function toHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+  let h=0,s=0,l=(mx+mn)/2;
+  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);switch(mx){case r:h=((g-b)/d+(g<b?6:0))/6;break;case g:h=((b-r)/d+2)/6;break;case b:h=((r-g)/d+4)/6;break;}}
+  return [h*360,s*100,l*100];
+}
+
+function hexToRgb(hex){ return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]; }
+
+function dominantColors(pixels, quant=28){
+  const b={};
+  for(let i=0;i<pixels.length;i+=4){
+    if(pixels[i+3]<200) continue;
+    const r=Math.round(pixels[i]/quant)*quant,g=Math.round(pixels[i+1]/quant)*quant,bl=Math.round(pixels[i+2]/quant)*quant;
+    const k=`${r},${g},${bl}`;b[k]=b[k]||{r,g,b:bl,count:0};b[k].count++;
+  }
+  return Object.values(b).sort((a,c)=>c.count-a.count)
+    .filter((c,i,arr)=>{for(let j=0;j<i;j++)if(Math.abs(arr[j].r-c.r)+Math.abs(arr[j].g-c.g)+Math.abs(arr[j].b-c.b)<45)return false;return true;})
+    .slice(0,10).map(({r,g,b:bl,count})=>({r,g,b:bl,count,hex:toHex(r,g,bl),hsl:toHsl(r,g,bl),lum:lum(r,g,bl)}));
+}
+
+/* Sample only the top 20% rows (where text labels/logos tend to live) */
+function sampleTextZonePixels(src) {
+  const W=120, H=120;
+  const off=document.createElement('canvas'); off.width=W; off.height=H;
+  off.getContext('2d').drawImage(src,0,0,W,H);
+  /* top strip — upper 25% */
+  return off.getContext('2d').getImageData(0,0,W,Math.round(H*0.25)).data;
+}
+
+/* Pick best background colour: most dominant overall, with good coverage */
+function pickBgColor(colors) {
+  if (!colors.length) return {r:0,g:0,b:0,hex:'#000000'};
+  /* prefer the most frequent colour */
+  return colors[0];
+}
+
+/* Pick best text colour for overlay: most contrasting vs the bg colour,
+   chosen from the palette (prioritising saturated / high-contrast colours) */
+function pickTextColor(colors, bgColor) {
+  if (!colors.length) return bestText(bgColor.r, bgColor.g, bgColor.b);
+
+  /* Score each palette colour: high contrast + high saturation */
+  const bgLum = lum(bgColor.r, bgColor.g, bgColor.b);
+  const scored = colors
+    .filter(c => c.hex !== bgColor.hex)
+    .map(c => {
+      const cLum = c.lum;
+      const lighter = Math.max(bgLum, cLum), darker = Math.min(bgLum, cLum);
+      const contrast = (lighter + 0.05) / (darker + 0.05);
+      const satScore = c.hsl[1] / 100;
+      return { c, score: contrast * 1.5 + satScore };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  return scored.length ? scored[0].c.hex : bestText(bgColor.r, bgColor.g, bgColor.b);
+}
+
+function bestText(r,g,b){ return lum(r,g,b)>0.35?'#111111':'#ffffff'; }
+
+function pickPair(colors){
+  if(!colors.length) return {bg:'#000000',text:'#ffffff',name:'dark',color:'#000'};
+  const avg=colors.reduce((s,c)=>s+c.lum,0)/colors.length;
+  let bg,name;
+  if(avg>0.55){bg=colors.slice().sort((a,b)=>a.lum-b.lum)[0];name='dark on light';}
+  else if(avg<0.18){bg=colors.slice().sort((a,b)=>b.lum-a.lum)[0];name='light on dark';}
+  else{bg=colors.slice().sort((a,b)=>b.hsl[1]-a.hsl[1])[0];name='accent';}
+  return {bg:bg.hex,text:bestText(bg.r,bg.g,bg.b),name,color:bg.hex};
+}
+
+function analyzeAndApply(src){
+  document.getElementById('analyzing').style.display='flex';
+  document.getElementById('auto-notice').style.display='none';
+  document.getElementById('palette-row').innerHTML='';
+  setTimeout(()=>{
+    /* Overall colours → background */
+    const bgPx     = samplePixels(src);
+    const bgColors = dominantColors(bgPx);
+
+    /* Text-zone colours (top strip) → text */
+    const txtPx     = sampleTextZonePixels(src);
+    const txtColors = dominantColors(txtPx, 20); /* finer quant for text */
+
+    document.getElementById('analyzing').style.display='none';
+    const row=document.getElementById('palette-row');
+    row.innerHTML='';
+
+    if (!bgColors.length) {
+      row.innerHTML='<span class="palette-empty-msg">No colours detected</span>';
+      return;
+    }
+
+    /* ── Background swatches section ── */
+    const bgLabel = document.createElement('span');
+    bgLabel.style.cssText='font-size:10px;font-family:"DM Mono",monospace;color:var(--text-tertiary);width:100%;display:block;margin-bottom:4px;';
+    bgLabel.textContent = 'background';
+    row.appendChild(bgLabel);
+
+    const bgWrap = document.createElement('div');
+    bgWrap.style.cssText='display:flex;gap:6px;align-items:center;width:100%;margin-bottom:8px;flex-wrap:wrap;';
+    bgColors.slice(0,6).forEach(c=>{
+      const sw=document.createElement('div');
+      sw.className='palette-swatch'; sw.style.background=c.hex; sw.title=c.hex.toUpperCase();
+      sw.dataset.role='bg';
+      sw.onclick=()=>applyBgSwatch(c,sw); bgWrap.appendChild(sw);
+    });
+    row.appendChild(bgWrap);
+
+    /* ── Text swatches section ── */
+    const txtLabel = document.createElement('span');
+    txtLabel.style.cssText='font-size:10px;font-family:"DM Mono",monospace;color:var(--text-tertiary);width:100%;display:block;margin-bottom:4px;';
+    txtLabel.textContent = 'text';
+    row.appendChild(txtLabel);
+
+    const txtWrap = document.createElement('div');
+    txtWrap.style.cssText='display:flex;gap:6px;align-items:center;width:100%;flex-wrap:wrap;';
+    /* deduplicate against bg colours */
+    const shownTxt = txtColors.filter(c=>!bgColors.slice(0,3).some(b=>Math.abs(b.r-c.r)+Math.abs(b.g-c.g)+Math.abs(b.b-c.b)<40)).slice(0,6);
+    if (!shownTxt.length) shownTxt.push(...txtColors.slice(0,4));
+    shownTxt.forEach(c=>{
+      const sw=document.createElement('div');
+      sw.className='palette-swatch'; sw.style.background=c.hex; sw.title=c.hex.toUpperCase();
+      sw.dataset.role='text';
+      sw.onclick=()=>applyTextSwatch(c,sw); txtWrap.appendChild(sw);
+    });
+    row.appendChild(txtWrap);
+
+    /* ── Auto-pick ── */
+    // For banner mode: pick the most saturated overall colour as bg, use white text
+    const allColors  = bgColors;
+    const saturated  = allColors.slice().sort((a,b) => b.hsl[1] - a.hsl[1]);
+    const bannerBg   = saturated.length ? saturated[0] : pickBgColor(bgColors);
+    const bannerText = '#ffffff'; // white text on vivid bg
+
+    // For badge mode: standard contrast pick
+    const autoBg   = pickBgColor(bgColors);
+    const autoText = pickTextColor(txtColors.length ? txtColors : bgColors, autoBg);
+
+    // Apply based on current mode
+    if (overlayStyle === 'banner') {
+      setColors(bannerBg.hex, bannerText, bannerText, bannerText);
+    } else {
+      setColors(autoBg.hex, autoText, autoText, autoText);
+    }
+    document.getElementById('scheme-pill-wrap').innerHTML=`<div class="scheme-pill"><div class="scheme-dot" style="background:${autoBg.hex};"></div>auto-matched</div>`;
+    document.getElementById('auto-notice').style.display='flex';
+
+    /* Mark selected */
+    bgWrap.querySelectorAll('.palette-swatch').forEach(sw=>{
+      if(sw.title.toLowerCase()===autoBg.hex.toLowerCase()) sw.classList.add('selected');
+    });
+    txtWrap.querySelectorAll('.palette-swatch').forEach(sw=>{
+      if(sw.title.toLowerCase()===(typeof autoText==='string'?autoText:autoText.hex||'').toLowerCase()) sw.classList.add('selected');
+    });
+
+    updatePreview();
+  },80);
+}
+
+function applyBgSwatch(color, swEl) {
+  document.querySelectorAll('[data-role="bg"].palette-swatch').forEach(s=>s.classList.remove('selected'));
+  swEl.classList.add('selected');
+  const curText      = document.getElementById('text-color').value;
+  const curBorder    = document.getElementById('border-color').value;
+  const curHighlight = document.getElementById('highlight-color').value;
+  setColors(color.hex, curText, curBorder === document.getElementById('bg-color').value ? color.hex : curBorder, curHighlight);
+  document.getElementById('scheme-pill-wrap').innerHTML=`<div class="scheme-pill"><div class="scheme-dot" style="background:${color.hex};"></div>manual bg: ${color.hex.toUpperCase()}</div>`;
+  updatePreview();
+}
+
+function applyTextSwatch(color, swEl) {
+  document.querySelectorAll('[data-role="text"].palette-swatch').forEach(s=>s.classList.remove('selected'));
+  swEl.classList.add('selected');
+  const curBg        = document.getElementById('bg-color').value;
+  const curHighlight = document.getElementById('highlight-color').value;
+  setColors(curBg, color.hex, color.hex, curHighlight);
+  document.getElementById('scheme-pill-wrap').innerHTML=`<div class="scheme-pill"><div class="scheme-dot" style="background:${color.hex};"></div>manual text: ${color.hex.toUpperCase()}</div>`;
+  updatePreview();
+}
+
+/* applyBg replaced by applyBgSwatch + applyTextSwatch */
+
+function setColors(bg, text, border, highlight) {
+  document.getElementById('bg-color').value  = bg;
+  document.getElementById('text-color').value = text;
+  document.getElementById('bg-swatch').style.background   = bg;
+  document.getElementById('text-swatch').style.background = text;
+  if (border) {
+    document.getElementById('border-color').value = border;
+    document.getElementById('border-swatch').style.background = border;
+  }
+  if (highlight) {
+    document.getElementById('highlight-color').value = highlight;
+    document.getElementById('highlight-swatch').style.background = highlight;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   OVERLAY DRAWING — badge + banner modes
+═══════════════════════════════════════════════════════ */
+
+let borderStyle  = 'dashed';   // badge border
+let overlayStyle = 'badge';    // 'badge' | 'banner'
+let bannerPos    = 'bottom';   // 'top' | 'bottom'
+
+function setBorderStyle(el) {
+  document.querySelectorAll('[data-border]').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  borderStyle = el.dataset.border;
+  updatePreview();
+}
+
+function setOverlayStyle(el) {
+  document.querySelectorAll('[data-style]').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  overlayStyle = el.dataset.style;
+  const isBanner = overlayStyle === 'banner';
+  document.getElementById('banner-extra-fields').style.display    = isBanner ? '' : 'none';
+  document.getElementById('badge-position-fields').style.display  = isBanner ? 'none' : '';
+  document.getElementById('badge-style-controls').style.display   = isBanner ? 'none' : '';
+  document.getElementById('border-color-item').style.display      = isBanner ? 'none' : '';
+  document.getElementById('highlight-color-item').style.display   = isBanner ? '' : 'none';
+  updatePreview();
+}
+
+function setBannerPos(el) {
+  document.querySelectorAll('[data-bannerpos]').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  bannerPos = el.dataset.bannerpos;
+  updatePreview();
+}
+
+/* ── Route to the right draw function ── */
+function drawOverlay(ctx, w, h) {
+  if (overlayStyle === 'banner') drawBanner(ctx, w, h);
+  else                           drawBadge(ctx, w, h);
+}
+
+/* ── BADGE (original coupon pill) ── */
+function drawBadge(ctx, w, h) {
+  const code        = document.getElementById('code-input').value.trim() || 'YOUR CODE';
+  const codeFontSz  = parseInt(document.getElementById('font-size').value);
+  const textColor   = document.getElementById('text-color').value;
+  const bgColor     = document.getElementById('bg-color').value;
+  const borderColor = document.getElementById('border-color').value;
+  const bgOpacity   = parseInt(document.getElementById('bg-opacity').value) / 100;
+  const pad         = parseInt(document.getElementById('padding-size').value);
+  const cornerR     = parseInt(document.getElementById('corner-radius').value);
+  const margin      = Math.max(16, Math.round(Math.min(w, h) * 0.03));
+
+  const labelFontSz = Math.round(codeFontSz * 0.38);
+  const gapBetween  = Math.round(codeFontSz * 0.12);
+
+  ctx.textBaseline = 'top';
+  ctx.font = `600 ${labelFontSz}px 'Poppins', sans-serif`;
+  const labelW = ctx.measureText('USE CODE').width;
+  ctx.font = `900 ${codeFontSz}px 'Poppins', sans-serif`;
+  const codeW = ctx.measureText(code).width;
+
+  const boxW = Math.max(labelW, codeW) + pad * 2;
+  const boxH = labelFontSz * 1.2 + gapBetween + codeFontSz * 1.2 + pad * 2;
+
+  let x, y;
+  if (overlayPos.includes('left'))       x = margin;
+  else if (overlayPos.includes('right')) x = w - boxW - margin;
+  else                                   x = (w - boxW) / 2;
+  if (overlayPos.includes('top'))        y = margin;
+  else if (overlayPos.includes('bot'))   y = h - boxH - margin;
+  else                                   y = (h - boxH) / 2;
+
+  const [br, bg2, bb] = hexToRgb(bgColor);
+  const r = Math.min(cornerR, boxH / 2, boxW / 2);
+
+  ctx.fillStyle = `rgba(${br},${bg2},${bb},${bgOpacity})`;
+  roundRect(ctx, x, y, boxW, boxH, r); ctx.fill();
+
+  if (borderStyle !== 'none') {
+    const bw    = Math.max(2, Math.round(codeFontSz * 0.04));
+    const inset = bw * 1.8;
+    ctx.strokeStyle = borderColor; ctx.lineWidth = bw;
+    if (borderStyle === 'dashed') {
+      const dl = Math.round(codeFontSz * 0.18);
+      ctx.setLineDash([dl, dl * 0.7]);
+    } else { ctx.setLineDash([]); }
+    const ir = Math.max(0, r - inset);
+    roundRect(ctx, x + inset, y + inset, boxW - inset * 2, boxH - inset * 2, ir);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  const labelY = y + pad;
+  const labelX = x + boxW / 2;
+  ctx.fillStyle = textColor;
+  ctx.font = `600 ${labelFontSz}px 'Poppins', sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.letterSpacing = `${Math.round(labelFontSz * 0.18)}px`;
+  ctx.fillText('USE CODE', labelX, labelY);
+  ctx.letterSpacing = '0px';
+
+  const codeY = labelY + labelFontSz * 1.2 + gapBetween;
+  ctx.font = `900 ${codeFontSz}px 'Poppins', sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText(code, labelX, codeY);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+}
+
+/* ── BANNER BAR — auto-fits font to media width ── */
+function measureBannerWidth(ctx, prefix, code, suffix, fontSize) {
+  ctx.font = `500 ${fontSize}px 'Poppins', sans-serif`;
+  const pW = ctx.measureText(prefix).width;
+  const sW = suffix ? ctx.measureText(suffix).width : 0;
+  ctx.font = `800 ${fontSize}px 'Poppins', sans-serif`;
+  const cW = ctx.measureText(code).width;
+  return { total: pW + cW + sW, pW, cW, sW };
+}
+
+function drawBanner(ctx, w, h) {
+  const code      = document.getElementById('code-input').value.trim() || 'YOUR CODE';
+  const incentive = document.getElementById('incentive-input').value.trim();
+  const textColor = document.getElementById('text-color').value;
+  const bgColor   = document.getElementById('bg-color').value;
+  const bgOpacity = parseInt(document.getElementById('bg-opacity').value) / 100;
+  const pad       = parseInt(document.getElementById('padding-size').value);
+
+  const prefix = 'Use ';
+  const suffix = incentive ? ' ' + incentive : '';
+
+  // ── Auto-fit: binary-search the largest font that fits within (w - pad*2) ──
+  const maxW     = w - pad * 2;
+  let   lo = 10, hi = Math.round(w * 0.18); // cap at ~18% of width
+  let   fitted = lo;
+
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const { total } = measureBannerWidth(ctx, prefix, code, suffix, mid);
+    if (total <= maxW) { fitted = mid; lo = mid + 1; }
+    else               { hi = mid - 1; }
+  }
+
+  const fontSize = fitted;
+  const { total: totalW, pW: prefixW, cW: codeW } = measureBannerWidth(ctx, prefix, code, suffix, fontSize);
+
+  const barH   = Math.round(fontSize * 1.7) + pad * 2;
+  const startX = (w - totalW) / 2;
+  const y      = bannerPos === 'top' ? 0 : h - barH;
+  const midY   = y + barH / 2;
+
+  // Background bar
+  const [br, bg2, bb] = hexToRgb(bgColor);
+  ctx.fillStyle    = `rgba(${br},${bg2},${bb},${bgOpacity})`;
+  ctx.fillRect(0, y, w, barH);
+
+  ctx.fillStyle    = textColor;
+  ctx.textAlign    = 'left';
+  ctx.textBaseline = 'middle';
+
+  // "Use "
+  ctx.font = `500 ${fontSize}px 'Poppins', sans-serif`;
+  ctx.fillText(prefix, startX, midY);
+
+  // CODE — bold
+  ctx.font = `800 ${fontSize}px 'Poppins', sans-serif`;
+  ctx.fillText(code, startX + prefixW, midY);
+
+  // incentive
+  if (suffix) {
+    ctx.font = `500 ${fontSize}px 'Poppins', sans-serif`;
+    ctx.fillText(suffix, startX + prefixW + codeW, midY);
+  }
+
+  ctx.textAlign    = 'left';
+  ctx.textBaseline = 'top';
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);       ctx.quadraticCurveTo(x + w, y,     x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);   ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);       ctx.quadraticCurveTo(x,     y + h, x,     y + h - r);
+  ctx.lineTo(x, y + r);           ctx.quadraticCurveTo(x,     y,     x + r, y);
+  ctx.closePath();
+}
+
+/* ═══════════════════════════════════════════════
+   IMAGE PREVIEW
+═══════════════════════════════════════════════ */
+function updatePreview(){
+  if (!currentMedia) return;
+  const w = currentMedia.videoWidth || currentMedia.naturalWidth || currentMedia.width;
+  const h = currentMedia.videoHeight || currentMedia.naturalHeight || currentMedia.height;
+  if (!w || !h) return;
+  previewCanvas.width = w; previewCanvas.height = h;
+  pCtx.drawImage(currentMedia, 0, 0, w, h);
+  drawOverlay(pCtx, w, h);
+}
+
+/* ═══════════════════════════════════════════════
+   FILE HANDLING
+═══════════════════════════════════════════════ */
+const dropzone = document.getElementById('dropzone');
+dropzone.addEventListener('dragover', e=>{ e.preventDefault(); dropzone.classList.add('drag-over'); });
+dropzone.addEventListener('dragleave', ()=> dropzone.classList.remove('drag-over'));
+dropzone.addEventListener('drop', e=>{ e.preventDefault(); dropzone.classList.remove('drag-over'); if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+document.getElementById('file-input').addEventListener('change', e=>{ if(e.target.files[0]) handleFile(e.target.files[0]); });
+
+function handleFile(file){
+  resetOutput();
+  const url = URL.createObjectURL(file);
+  document.getElementById('filename-display').textContent = file.name;
+  const badge = document.getElementById('media-type-badge');
+
+  if (file.type.startsWith('image/')){
+    mediaType = 'image'; videoFile = null;
+    badge.textContent='IMAGE'; badge.className='media-type-badge type-image'; badge.style.display='inline-block';
+    document.getElementById('fmt-image').style.display='flex';
+    document.getElementById('fmt-video').style.display='none';
+    document.getElementById('scrubber-row').style.display='none';
+    document.getElementById('video-info').style.display='none';
+    document.getElementById('video-encode-notice').style.display='none';
+    document.getElementById('process-label').textContent='Apply & Download';
+
+    const img = new Image();
+    img.onload = ()=>{ currentMedia=img; enableControls(); analyzeAndApply(img); };
+    img.src = url;
+
+  } else if (file.type.startsWith('video/')){
+    mediaType = 'video'; videoFile = file;
+    badge.textContent='VIDEO'; badge.className='media-type-badge type-video'; badge.style.display='inline-block';
+    document.getElementById('fmt-image').style.display='none';
+    document.getElementById('fmt-video').style.display='flex';
+    document.getElementById('video-encode-notice').style.display='flex';
+    document.getElementById('process-label').textContent='Burn Overlay to Video';
+
+    videoEl.src = url;
+
+    videoEl.addEventListener('loadedmetadata', ()=>{
+      videoDuration = videoEl.duration;
+      const scrubber = document.getElementById('scrubber');
+      scrubber.max = videoDuration;
+      scrubber.value = 0;
+      // Show video info
+      document.getElementById('info-duration').textContent = fmtTime(videoDuration);
+      document.getElementById('info-dims').textContent = videoEl.videoWidth+'×'+videoEl.videoHeight;
+      document.getElementById('video-info').style.display='flex';
+      videoEl.currentTime = Math.min(0.5, videoDuration * 0.05);
+    }, { once: true });
+
+    videoEl.addEventListener('seeked', ()=>{
+      currentMedia = videoEl;
+      enableControls();
+      analyzeAndApply(videoEl);
+      document.getElementById('scrubber-row').style.display='flex';
+      updateScrubberTime(videoEl.currentTime);
+    }, { once: true });
+
+    videoEl.load();
+  }
+}
+
+function enableControls(){
+  document.getElementById('process-btn').disabled = false;
+  document.getElementById('refresh-btn').disabled = false;
+  document.getElementById('empty-state').style.display = 'none';
+  previewCanvas.style.display = 'block';
+}
+
+function resetOutput(){
+  if (outputUrl){ URL.revokeObjectURL(outputUrl); outputUrl = null; }
+  document.getElementById('output-wrap').style.display = 'none';
+  document.getElementById('video-output').style.display = 'none';
+  document.getElementById('video-output').src = '';
+  document.getElementById('download-btn').style.display = 'none';
+  document.getElementById('download-btn').disabled = true;
+  document.getElementById('progress-wrap').style.display = 'none';
+}
+
+/* ═══════════════════════════════════════════════
+   SCRUBBER
+═══════════════════════════════════════════════ */
+function seekTo(t){
+  videoEl.currentTime = t;
+  videoEl.addEventListener('seeked', ()=>{ currentMedia=videoEl; updatePreview(); updateScrubberTime(t); }, { once:true });
+}
+
+function nudge(delta){
+  const s = document.getElementById('scrubber');
+  const t = Math.max(0, Math.min(videoDuration, parseFloat(s.value) + delta));
+  s.value = t; seekTo(t);
+}
+
+function updateScrubberTime(t){
+  document.getElementById('scrubber').value = t;
+  document.getElementById('scrubber-time').textContent = fmtTime(t)+' / '+fmtTime(videoDuration);
+}
+
+function fmtTime(t){
+  const m=Math.floor(t/60), s=Math.floor(t%60);
+  return m+':'+ s.toString().padStart(2,'0');
+}
+
+/* ═══════════════════════════════════════════════
+   PROCESS BUTTON
+═══════════════════════════════════════════════ */
+function handleProcess(){
+  if (mediaType === 'image') downloadImage();
+  else encodeVideo();
+}
+
+/* ═══════════════════════════════════════════════
+   IMAGE DOWNLOAD
+═══════════════════════════════════════════════ */
+function downloadImage(){
+  const fmt = document.getElementById('format-image').value;
+  const mime = fmt==='png'?'image/png':fmt==='webp'?'image/webp':'image/jpeg';
+  const q = fmt==='jpeg'?0.92:undefined;
+  const code = (document.getElementById('code-input').value.trim()||'overlay').replace(/\s+/g,'-');
+  const a = document.createElement('a');
+  a.download = `promo-${code.toLowerCase()}.${fmt}`;
+  a.href = previewCanvas.toDataURL(mime, q);
+  a.click();
+}
+
+/* ═══════════════════════════════════════════════════════
+   VIDEO ENCODING
+   • MP4 path  : WebCodecs (VideoEncoder) + mp4-muxer
+   • WEBM path : captureStream + MediaRecorder (fallback)
+═══════════════════════════════════════════════════════ */
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function setProgress(pct, label, sub){
+  document.getElementById('progress-bar').style.width = pct+'%';
+  document.getElementById('progress-pct').textContent  = pct+'%';
+  if (label) document.getElementById('progress-label').textContent = label;
+  if (sub)   document.getElementById('progress-sub').textContent   = sub;
+}
+
+// Seek video and wait for the seeked event
+function seekVideoTo(t){
+  return new Promise(resolve=>{
+    if (Math.abs(videoEl.currentTime - t) < 0.001){ resolve(); return; }
+    videoEl.addEventListener('seeked', resolve, { once:true });
+    videoEl.currentTime = t;
+  });
+}
+
+async function detectFPS(v){
+  try {
+    if (typeof v.getVideoPlaybackQuality === 'function'){
+      const q1 = v.getVideoPlaybackQuality();
+      await seekVideoTo(Math.min(1, videoDuration));
+      const q2 = v.getVideoPlaybackQuality();
+      const frames = q2.totalVideoFrames - q1.totalVideoFrames;
+      if (frames > 0) return Math.min(frames, 60);
+    }
+  } catch(e){}
+  return 30;
+}
+
+async function encodeVideo(){
+  if (!videoFile){ alert('No video loaded.'); return; }
+
+  const fmt = document.getElementById('format-video').value;
+
+  cancelFlag = false;
+  document.getElementById('process-btn').style.display = 'none';
+  document.getElementById('cancel-btn').style.display  = '';
+  document.getElementById('progress-wrap').style.display = 'block';
+  document.getElementById('output-wrap').style.display = 'none';
+  document.getElementById('download-btn').style.display = 'none';
+
+  setProgress(0, 'Setting up…', 'Detecting frame rate');
+
+  const vw  = videoEl.videoWidth;
+  const vh  = videoEl.videoHeight;
+  const fps = await detectFPS(videoEl) || 30;
+  document.getElementById('info-fps').textContent = Math.round(fps)+' fps';
+
+  if (fmt === 'mp4' && window.VideoEncoder && window.Mp4Muxer) {
+    await encodeMp4(vw, vh, fps);
+  } else {
+    if (fmt === 'mp4') {
+      setProgress(0, 'Note', 'WebCodecs unavailable — falling back to WEBM');
+      await sleep(1200);
+    }
+    await encodeWebm(vw, vh, fps);
+  }
+}
+
+/* ── MP4 via WebCodecs + mp4-muxer ── */
+async function encodeMp4(vw, vh, fps){
+  const { Muxer, ArrayBufferTarget } = window.Mp4Muxer;
+
+  // Ensure even dimensions (H.264 requirement)
+  const encW = vw % 2 === 0 ? vw : vw - 1;
+  const encH = vh % 2 === 0 ? vh : vh - 1;
+
+  const target = new ArrayBufferTarget();
+  const muxer  = new Muxer({
+    target,
+    video: { codec: 'avc', width: encW, height: encH },
+    fastStart: 'in-memory',
+  });
+
+  let encoderError = null;
+  const encoder = new VideoEncoder({
+    output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+    error:  (e) => { encoderError = e; },
+  });
+
+  encoder.configure({
+    codec:       'avc1.42001f',   // H.264 Baseline 3.1
+    width:        encW,
+    height:       encH,
+    bitrate:      6_000_000,
+    framerate:    fps,
+    latencyMode: 'quality',
+  });
+
+  const encCanvas = document.createElement('canvas');
+  encCanvas.width  = encW;
+  encCanvas.height = encH;
+  const encCtx = encCanvas.getContext('2d');
+
+  const frameInterval = 1 / fps;
+  const totalFrames   = Math.ceil(videoDuration * fps);
+  let   frameCount    = 0;
+  let   currentTime   = 0;
+
+  setProgress(2, 'Encoding MP4…', `Frame 0 of ~${totalFrames}`);
+  await seekVideoTo(0);
+
+  while (currentTime <= videoDuration && !cancelFlag) {
+    await seekVideoTo(currentTime);
+    if (encoderError) break;
+
+    encCtx.drawImage(videoEl, 0, 0, encW, encH);
+    drawOverlay(encCtx, encW, encH);
+
+    const timestamp = Math.round(currentTime * 1_000_000); // microseconds
+    const frame = new VideoFrame(encCanvas, { timestamp, duration: Math.round(frameInterval * 1_000_000) });
+    const keyFrame = frameCount % Math.round(fps * 2) === 0; // keyframe every ~2s
+    encoder.encode(frame, { keyFrame });
+    frame.close();
+
+    frameCount++;
+    const pct = Math.min(98, Math.round((currentTime / videoDuration) * 98));
+    setProgress(pct, 'Encoding MP4…', `Frame ${frameCount} of ~${totalFrames} · ${fmtTime(currentTime)}`);
+    currentTime += frameInterval;
+
+    if (frameCount % 15 === 0) await sleep(0);
+  }
+
+  if (cancelFlag) {
+    encoder.close();
+    finishCancel();
+    return;
+  }
+
+  setProgress(98, 'Finalising MP4…', 'Flushing encoder');
+  await encoder.flush();
+  encoder.close();
+  muxer.finalize();
+
+  const { buffer } = target;
+  const blob = new Blob([buffer], { type: 'video/mp4' });
+  finishOutput(blob, 'mp4');
+}
+
+/* ── WEBM via captureStream + MediaRecorder (fallback) ── */
+async function encodeWebm(vw, vh, fps){
+  if (!window.MediaRecorder){ alert('MediaRecorder not supported. Try Chrome or Edge.'); finishCancel(); return; }
+
+  const mimeTypes = ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  const mimeType  = mimeTypes.find(m => MediaRecorder.isTypeSupported(m)) || 'video/webm';
+
+  const encCanvas  = document.createElement('canvas');
+  encCanvas.width  = vw; encCanvas.height = vh;
+  const encCtx     = encCanvas.getContext('2d');
+  const stream     = encCanvas.captureStream(0);
+  const videoTrack = stream.getVideoTracks()[0];
+
+  const chunks = [];
+  recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6_000_000 });
+  recorder.ondataavailable = e => { if (e.data?.size > 0) chunks.push(e.data); };
+  recorder.onstop = () => {
+    if (cancelFlag) return;
+    finishOutput(new Blob(chunks, { type: mimeType }), 'webm');
+  };
+  recorder.start();
+
+  const frameInterval = 1 / fps;
+  const totalFrames   = Math.ceil(videoDuration * fps);
+  let   currentTime   = 0;
+  let   frameCount    = 0;
+
+  setProgress(2, 'Encoding WEBM…', `Frame 0 of ~${totalFrames}`);
+  await seekVideoTo(0);
+
+  while (currentTime <= videoDuration && !cancelFlag) {
+    await seekVideoTo(currentTime);
+    encCtx.drawImage(videoEl, 0, 0, vw, vh);
+    drawOverlay(encCtx, vw, vh);
+    videoTrack.requestFrame();
+
+    frameCount++;
+    const pct = Math.min(98, Math.round((currentTime / videoDuration) * 98));
+    setProgress(pct, 'Encoding WEBM…', `Frame ${frameCount} of ~${totalFrames} · ${fmtTime(currentTime)}`);
+    currentTime += frameInterval;
+
+    if (frameCount % 10 === 0) await sleep(0);
+  }
+
+  if (cancelFlag) { recorder.stop(); finishCancel(); return; }
+  setProgress(98, 'Finalising…', 'Stopping recorder');
+  recorder.stop();
+}
+
+function finishOutput(blob, ext) {
+  if (outputUrl) URL.revokeObjectURL(outputUrl);
+  outputUrl = URL.createObjectURL(blob);
+  const vo  = document.getElementById('video-output');
+  vo.src    = outputUrl;
+  vo.style.display = 'block';
+  document.getElementById('output-wrap').style.display = 'flex';
+  document.getElementById('download-btn').style.display  = '';
+  document.getElementById('download-btn').disabled = false;
+  document.getElementById('download-btn').dataset.ext = ext;
+  setProgress(100, 'Done!', `${ext.toUpperCase()} ready to download`);
+  document.getElementById('process-btn').style.display = '';
+  document.getElementById('cancel-btn').style.display  = 'none';
+}
+
+function finishCancel() {
+  document.getElementById('cancel-btn').style.display  = 'none';
+  document.getElementById('process-btn').style.display = '';
+  document.getElementById('progress-wrap').style.display = 'none';
+}
+
+function cancelEncode(){
+  cancelFlag = true;
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+  finishCancel();
+}
+
+function doDownload(){
+  if (!outputUrl) return;
+  const code = (document.getElementById('code-input').value.trim()||'overlay').replace(/\s+/g,'-');
+  const ext  = document.getElementById('download-btn').dataset.ext || 'mp4';
+  const a    = document.createElement('a');
+  a.href     = outputUrl;
+  a.download = `promo-${code.toLowerCase()}.${ext}`;
+  a.click();
+}
+
+/* ═══════════════════════════════════════════════
+   UI HELPERS
+═══════════════════════════════════════════════ */
+function selectPreset(el){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  const code = el.dataset.code;
+  if (code !== 'CUSTOM'){ document.getElementById('code-input').value = code; updatePreview(); }
+  else document.getElementById('code-input').focus();
+}
+
+function setPos(el){
+  document.querySelectorAll('.pos-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  overlayPos = el.dataset.pos;
+  updatePreview();
+}
+
+function syncSwatch(inputId, swatchId){
+  document.getElementById(swatchId).style.background = document.getElementById(inputId).value;
+}
+
+/* ═══════════════════════════════════════════════
+   BATCH PROCESSING
+═══════════════════════════════════════════════ */
+let batchFiles   = [];   // { file, id, status, blobUrl }
+let batchRunning = false;
+let batchStop    = false;
+let batchIdSeq   = 0;
+
+// Wire up batch dropzone
+const batchDZ = document.getElementById('batch-dropzone');
+batchDZ.addEventListener('dragover',  e => { e.preventDefault(); batchDZ.classList.add('drag-over'); });
+batchDZ.addEventListener('dragleave', ()  => batchDZ.classList.remove('drag-over'));
+batchDZ.addEventListener('drop', e => {
+  e.preventDefault(); batchDZ.classList.remove('drag-over');
+  addBatchFiles([...e.dataTransfer.files]);
+});
+document.getElementById('batch-file-input').addEventListener('change', e => {
+  addBatchFiles([...e.target.files]);
+  e.target.value = ''; // reset so same files can be re-added
+});
+
+function addBatchFiles(files) {
+  const accepted = files.filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
+  if (!accepted.length) return;
+
+  accepted.forEach(file => {
+    const id = ++batchIdSeq;
+    const isVideo = file.type.startsWith('video/');
+    batchFiles.push({ file, id, status: 'pending', isVideo });
+    renderBatchCard(batchFiles[batchFiles.length - 1]);
+  });
+
+  updateBatchUI();
+  document.getElementById('batch-auto-notice').style.display = 'flex';
+}
+
+function renderBatchCard(entry) {
+  const grid = document.getElementById('batch-grid');
+  const card = document.createElement('div');
+  card.className = 'batch-card';
+  card.id = `batch-card-${entry.id}`;
+
+  if (entry.isVideo) {
+    // Video thumbnail: draw first frame onto a canvas
+    const thumbCanvas = document.createElement('canvas');
+    thumbCanvas.className = 'batch-thumb';
+    thumbCanvas.style.cssText = 'width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#111;';
+    card.appendChild(thumbCanvas);
+    const tmpVid = document.createElement('video');
+    tmpVid.muted = true; tmpVid.preload = 'metadata';
+    const url = URL.createObjectURL(entry.file);
+    tmpVid.src = url;
+    tmpVid.addEventListener('loadedmetadata', () => { tmpVid.currentTime = Math.min(0.5, tmpVid.duration * 0.05); }, { once: true });
+    tmpVid.addEventListener('seeked', () => {
+      thumbCanvas.width  = tmpVid.videoWidth;
+      thumbCanvas.height = tmpVid.videoHeight;
+      thumbCanvas.getContext('2d').drawImage(tmpVid, 0, 0);
+      // Overlay a video icon
+      const tc = thumbCanvas.getContext('2d');
+      tc.fillStyle = 'rgba(0,0,0,0.45)'; tc.fillRect(0,0,thumbCanvas.width,thumbCanvas.height);
+      tc.font = `bold ${Math.round(thumbCanvas.height*0.28)}px Arial`;
+      tc.textAlign = 'center'; tc.textBaseline = 'middle';
+      tc.fillStyle = 'rgba(255,255,255,0.9)';
+      tc.fillText('▶', thumbCanvas.width/2, thumbCanvas.height/2);
+      URL.revokeObjectURL(url);
+    }, { once: true });
+    tmpVid.load();
+  } else {
+    // Image thumbnail
+    const thumb = document.createElement('img');
+    thumb.className = 'batch-thumb';
+    thumb.src = URL.createObjectURL(entry.file);
+    thumb.onload = () => URL.revokeObjectURL(thumb.src);
+    card.appendChild(thumb);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'batch-card-body';
+
+  const name = document.createElement('div');
+  name.className = 'batch-card-name';
+  name.textContent = entry.file.name;
+  name.title = entry.file.name;
+  body.appendChild(name);
+
+  const status = document.createElement('div');
+  status.className = 'batch-card-status status-pending';
+  status.id = `batch-status-${entry.id}`;
+  status.innerHTML = '<div class="status-dot"></div><span>Pending</span>';
+  body.appendChild(status);
+
+  card.appendChild(body);
+
+  const removeBtn = document.createElement('button');
+  removeBtn.className = 'batch-card-remove';
+  removeBtn.innerHTML = '✕';
+  removeBtn.title = 'Remove';
+  removeBtn.onclick = () => removeBatchFile(entry.id);
+  card.appendChild(removeBtn);
+
+  grid.appendChild(card);
+}
+
+function removeBatchFile(id) {
+  if (batchRunning) return;
+  batchFiles = batchFiles.filter(e => e.id !== id);
+  const card = document.getElementById(`batch-card-${id}`);
+  if (card) card.remove();
+  updateBatchUI();
+  if (!batchFiles.length) document.getElementById('batch-auto-notice').style.display = 'none';
+}
+
+function updateBatchUI() {
+  const n = batchFiles.length;
+  const done = batchFiles.filter(e => e.status === 'done').length;
+  document.getElementById('batch-count-label').textContent =
+    n === 0 ? 'No files added' : `${n} file${n > 1 ? 's' : ''} · ${done} done`;
+  document.getElementById('batch-run-btn').disabled    = n === 0 || batchRunning;
+  document.getElementById('batch-clear-btn').disabled  = n === 0 || batchRunning;
+}
+
+function setBatchCardStatus(id, statusKey, text) {
+  const el = document.getElementById(`batch-status-${id}`);
+  if (!el) return;
+  el.className = `batch-card-status status-${statusKey}`;
+  el.innerHTML = `<div class="status-dot"></div><span>${text}</span>`;
+}
+
+async function batchRun() {
+  if (!batchFiles.length || batchRunning) return;
+
+  batchRunning = true;
+  batchStop    = false;
+
+  document.getElementById('batch-run-btn').style.display    = 'none';
+  document.getElementById('batch-cancel-btn').style.display = '';
+  document.getElementById('batch-clear-btn').disabled       = true;
+  document.getElementById('batch-overall-progress').style.display = 'block';
+
+  const zip      = new JSZip();
+  const imgFmt   = document.getElementById('batch-format').value;
+  const vidFmt   = document.getElementById('batch-video-format').value;
+  const imgMime  = imgFmt === 'png' ? 'image/png' : imgFmt === 'webp' ? 'image/webp' : 'image/jpeg';
+  const imgQuality = imgFmt === 'jpeg' ? 0.92 : undefined;
+  const autoColor  = document.getElementById('batch-auto-color').checked;
+  const total      = batchFiles.length;
+  let   done       = 0;
+
+  // Reset statuses
+  batchFiles.forEach(e => { e.status = 'pending'; setBatchCardStatus(e.id, 'pending', 'Pending'); });
+
+  for (const entry of batchFiles) {
+    if (batchStop) { setBatchCardStatus(entry.id, 'pending', 'Cancelled'); continue; }
+
+    setBatchCardStatus(entry.id, 'processing', 'Processing…');
+    setBatchProgress(Math.round((done / total) * 100), `Processing ${done + 1} of ${total}…`, entry.file.name);
+
+    try {
+      if (entry.isVideo) {
+        const blob    = await processOneBatchVideo(entry.file, vidFmt, autoColor,
+                          (f, t) => setBatchCardStatus(entry.id, 'processing', `${f} · ${t}`));
+        const ext     = vidFmt;
+        const outName = entry.file.name.replace(/\.[^.]+$/, '') + `_overlay.${ext}`;
+        const ab      = await blob.arrayBuffer();
+        zip.file(outName, ab);
+      } else {
+        const dataUrl = await processOneBatchImage(entry.file, autoColor, imgMime, imgQuality);
+        const base64  = dataUrl.split(',')[1];
+        const outName = entry.file.name.replace(/\.[^.]+$/, '') + `_overlay.${imgFmt}`;
+        zip.file(outName, base64, { base64: true });
+      }
+      entry.status = 'done';
+      setBatchCardStatus(entry.id, 'done', 'Done ✓');
+    } catch(err) {
+      entry.status = 'error';
+      setBatchCardStatus(entry.id, 'error', 'Error: ' + err.message.slice(0, 30));
+      console.error(entry.file.name, err);
+    }
+
+    done++;
+    updateBatchUI();
+  }
+
+  if (!batchStop) {
+    setBatchProgress(100, 'Generating ZIP…', 'Bundling files');
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const a    = document.createElement('a');
+    a.href     = URL.createObjectURL(blob);
+    const code = (document.getElementById('code-input').value.trim() || 'overlay').replace(/\s+/g, '-').toLowerCase();
+    a.download  = `batch-overlay-${code}.zip`;
+    a.click();
+    setBatchProgress(100, `Done — ${done} files processed`, 'ZIP downloaded');
+  } else {
+    setBatchProgress(0, 'Cancelled', '');
+    document.getElementById('batch-overall-progress').style.display = 'none';
+  }
+
+  batchRunning = false;
+  document.getElementById('batch-run-btn').style.display    = '';
+  document.getElementById('batch-cancel-btn').style.display = 'none';
+  document.getElementById('batch-clear-btn').disabled       = false;
+  updateBatchUI();
+}
+
+function batchCancel() {
+  batchStop = true;
+}
+
+function batchClear() {
+  if (batchRunning) return;
+  batchFiles = [];
+  document.getElementById('batch-grid').innerHTML = '';
+  document.getElementById('batch-overall-progress').style.display = 'none';
+  document.getElementById('batch-auto-notice').style.display = 'none';
+  updateBatchUI();
+}
+
+function setBatchProgress(pct, label, sub) {
+  document.getElementById('batch-progress-bar').style.width   = pct + '%';
+  document.getElementById('batch-progress-pct').textContent   = pct + '%';
+  if (label !== undefined) document.getElementById('batch-progress-label').textContent = label;
+  if (sub   !== undefined) document.getElementById('batch-progress-sub').textContent   = sub;
+}
+
+/* Process a single VIDEO file → returns a Blob (mp4 or webm) */
+async function processOneBatchVideo(file, fmt, autoColor, onProgress) {
+  return new Promise((resolve, reject) => {
+    const vid = document.createElement('video');
+    vid.muted = true; vid.preload = 'auto';
+    const url = URL.createObjectURL(file);
+    vid.src = url;
+
+    vid.addEventListener('loadedmetadata', async () => {
+      const vw  = vid.videoWidth;
+      const vh  = vid.videoHeight;
+      const dur = vid.duration;
+      const fps = 30;
+      const frameInterval = 1 / fps;
+      const totalFrames   = Math.ceil(dur * fps);
+
+      // Apply auto-colour from first frame
+      if (autoColor) {
+        vid.currentTime = Math.min(0.5, dur * 0.05);
+        await new Promise(res => vid.addEventListener('seeked', res, { once: true }));
+        const px        = samplePixels(vid);
+        const bgColors  = dominantColors(px);
+        const txtPx     = sampleTextZonePixels(vid);
+        const txtColors = dominantColors(txtPx, 20);
+        const autoBg    = pickBgColor(bgColors);
+        const autoText  = pickTextColor(txtColors.length ? txtColors : bgColors, autoBg);
+        setColors(autoBg.hex, autoText, autoText, autoText);
+      }
+
+      // Save colours to restore later
+      const savedBg     = document.getElementById('bg-color').value;
+      const savedText   = document.getElementById('text-color').value;
+      const savedBorder = document.getElementById('border-color').value;
+
+      const useMP4 = fmt === 'mp4' && window.VideoEncoder && window.Mp4Muxer;
+
+      const encW = vw % 2 === 0 ? vw : vw - 1;
+      const encH = vh % 2 === 0 ? vh : vh - 1;
+      const encCanvas = document.createElement('canvas');
+      encCanvas.width = encW; encCanvas.height = encH;
+      const encCtx = encCanvas.getContext('2d');
+
+      try {
+        let blob;
+
+        if (useMP4) {
+          // ── WebCodecs → MP4 ──
+          const { Muxer, ArrayBufferTarget } = window.Mp4Muxer;
+          const target = new ArrayBufferTarget();
+          const muxer  = new Muxer({ target, video: { codec: 'avc', width: encW, height: encH }, fastStart: 'in-memory' });
+
+          let encErr = null;
+          const encoder = new VideoEncoder({
+            output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+            error:  (e) => { encErr = e; },
+          });
+          encoder.configure({ codec: 'avc1.42001f', width: encW, height: encH, bitrate: 6_000_000, framerate: fps, latencyMode: 'quality' });
+
+          let t = 0, fc = 0;
+          while (t <= dur) {
+            await new Promise(res => { vid.addEventListener('seeked', res, { once: true }); vid.currentTime = t; });
+            if (encErr) throw encErr;
+            encCtx.drawImage(vid, 0, 0, encW, encH);
+            drawOverlay(encCtx, encW, encH);
+            const ts    = Math.round(t * 1_000_000);
+            const frame = new VideoFrame(encCanvas, { timestamp: ts, duration: Math.round(frameInterval * 1_000_000) });
+            encoder.encode(frame, { keyFrame: fc % Math.round(fps * 2) === 0 });
+            frame.close();
+            fc++; t += frameInterval;
+            if (onProgress) onProgress(`Frame ${fc}/${totalFrames}`, fmtTime(t));
+            if (fc % 15 === 0) await sleep(0);
+          }
+          await encoder.flush();
+          encoder.close();
+          muxer.finalize();
+          blob = new Blob([target.buffer], { type: 'video/mp4' });
+
+        } else {
+          // ── MediaRecorder → WEBM fallback ──
+          const mimeTypes = ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+          const mimeType  = mimeTypes.find(m => MediaRecorder.isTypeSupported(m)) || 'video/webm';
+          const stream    = encCanvas.captureStream(0);
+          const track     = stream.getVideoTracks()[0];
+          const chunks    = [];
+          const rec       = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6_000_000 });
+          rec.ondataavailable = e => { if (e.data?.size > 0) chunks.push(e.data); };
+
+          await new Promise(res => { rec.onstart = res; rec.start(); });
+
+          let t = 0, fc = 0;
+          while (t <= dur) {
+            await new Promise(res => { vid.addEventListener('seeked', res, { once: true }); vid.currentTime = t; });
+            encCtx.drawImage(vid, 0, 0, encW, encH);
+            drawOverlay(encCtx, encW, encH);
+            track.requestFrame();
+            fc++; t += frameInterval;
+            if (onProgress) onProgress(`Frame ${fc}/${totalFrames}`, fmtTime(t));
+            if (fc % 10 === 0) await sleep(0);
+          }
+          blob = await new Promise(res => { rec.onstop = () => res(new Blob(chunks, { type: mimeType })); rec.stop(); });
+        }
+
+        URL.revokeObjectURL(url);
+        resolve(blob);
+      } catch(e) {
+        URL.revokeObjectURL(url);
+        reject(e);
+      } finally {
+        // Restore colours
+        setColors(savedBg, savedText, savedBorder);
+      }
+    }, { once: true });
+
+    vid.addEventListener('error', () => { URL.revokeObjectURL(url); reject(new Error('Failed to load video')); }, { once: true });
+    vid.load();
+  });
+}
+
+/* Process a single image file: load → analyse (optional) → draw overlay → return dataURL */
+function processOneBatchImage(file, autoColor, mime, quality) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+
+      if (autoColor) {
+        // Auto colour-match for this specific image
+        const px       = samplePixels(img);
+        const bgColors = dominantColors(px);
+        const txtPx    = sampleTextZonePixels(img);
+        const txtColors = dominantColors(txtPx, 20);
+        const autoBg   = pickBgColor(bgColors);
+        const autoText = pickTextColor(txtColors.length ? txtColors : bgColors, autoBg);
+        // Temporarily override colour inputs, draw, then restore
+        const prevBg     = document.getElementById('bg-color').value;
+        const prevText   = document.getElementById('text-color').value;
+        const prevBorder = document.getElementById('border-color').value;
+        setColors(autoBg.hex, autoText, autoText, autoText);
+        drawOverlay(ctx, w, h);
+        setColors(prevBg, prevText, prevBorder);
+      } else {
+        drawOverlay(ctx, w, h);
+      }
+
+      resolve(c.toDataURL(mime, quality));
+    };
+
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Failed to load ' + file.name)); };
+    img.src = url;
+  });
+}
+</script>
+<script>
+/* Let the portfolio popup close with Esc even when focus is inside the tool */
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window)window.parent.postMessage('tool-close','*');});
+/* Portfolio demo: load a sample ad so visitors can try the tool without their own file */
+async function loadSample(){
+  const btn=document.getElementById('sample-btn');btn.disabled=true;
+  try{
+    const r=await fetch('../assets/images/growth-ad-korean.webp');
+    const b=await r.blob();
+    handleFile(new File([b],'sample-ad.webp',{type:b.type||'image/webp'}));
+    setTimeout(()=>document.getElementById('canvas-wrap').scrollIntoView({behavior:'smooth',block:'center'}),700);
+  }catch(e){console.log('sample load failed',e);}
+  finally{btn.disabled=false;}
+}
+</script>
+</body>
+</html>
