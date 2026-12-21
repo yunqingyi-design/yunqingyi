@@ -213,6 +213,13 @@ figure img{width:100%;height:auto;display:block;border:1px solid var(--line);bor
 
 
 /* case study v2 components */
+.tm-video{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#EEF0F8;border-radius:0 0 14px 14px;overflow:hidden}
+.tm-video[hidden]{display:none}
+.tm-frame[hidden]{display:none}
+.tm-video video{max-width:100%;max-height:100%;width:auto;height:100%;display:block;aspect-ratio:4/3;object-fit:contain}
+.tile .media.torch-media.tool-open{display:flex;position:relative;width:100%;padding:0;border:0;cursor:zoom-in;overflow:hidden}
+@media (max-width:760px){.tm-video{border-radius:0}}
+
 .proto-card{background:#F6F3EA;border-radius:16px;padding:26px 28px;max-width:760px}
 .proto-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A6400;background:#FBEFC4;border-radius:999px;padding:4px 10px;margin-bottom:14px}
 .proto-card p{color:var(--ink-2);font-size:15.5px;margin-bottom:14px}
@@ -1035,9 +1042,10 @@ footer a:hover{color:var(--ink)}
           <p>A tool I built with AI coding tools so marketers can add offers to ad images and videos themselves. Saves half a day or more per request. Try it with a sample ad.</p>
         </div>
         <div class="tile">
-          <div class="media torch-media">
-            <video class="torch-vid" src="assets/images/torch-relay.mp4" poster="assets/images/torch-relay-poster.jpg" muted loop playsinline preload="metadata" aria-label="Torch relay app: tap to light the torch, the flame grows, then a thank-you certificate for the torchbearer"></video>
-          </div>
+          <button type="button" class="media torch-media tool-open" data-tool-open data-video-src="assets/images/torch-relay-2026.mp4" data-video-poster="assets/images/torch-relay-2026-poster.jpg" data-tool-title="Virtual torch relay app" aria-label="Play the torch relay animation larger">
+            <video class="torch-vid" src="assets/images/torch-relay-2026.mp4" poster="assets/images/torch-relay-2026-poster.jpg" muted loop playsinline preload="metadata" aria-label="Torch relay app: welcome screen with the two mascots, lighting the torch, the flame growing, a thank-you for torchbearer 100021, then a map and Now light a friend's torch"></video>
+            <span class="tool-try"><i>▶</i> Watch it play</span>
+          </button>
           <div class="tk">Motion</div>
           <h4>Virtual torch relay app</h4>
           <p>A provincial games torch relay, moved into an app after COVID. Interaction, animation and brand.</p>
@@ -1900,12 +1908,13 @@ window.addEventListener('load',later);window.addEventListener('hashchange',later
     <button type="button" class="tm-close" data-tool-close aria-label="Close">✕</button>
   </div>
   <iframe class="tm-frame" title="Media Overlay tool" data-src="tools/media-overlay-tool.html"></iframe>
+  <div class="tm-video" hidden><video muted loop playsinline controls></video></div>
 </div>
 <script>
 (function(){
   var m=document.getElementById('tool-modal'),f=m.querySelector('iframe'),last=null;
-  function open(e){last=e&&e.currentTarget;var src=(last&&last.dataset.toolSrc)||f.dataset.src,tt=(last&&last.dataset.toolTitle)||'Media Overlay tool · live demo';if(f.getAttribute('src')!==src)f.setAttribute('src',src);m.querySelector('.tm-title').textContent=tt;m.querySelector('.tm-link').setAttribute('href',src);m.setAttribute('aria-label',tt);m.hidden=false;document.documentElement.classList.add('tm-lock');m.querySelector('.tm-close').focus();}
-  function close(){m.hidden=true;document.documentElement.classList.remove('tm-lock');if(last)last.focus();}
+  var vw=m.querySelector('.tm-video'),vv=vw.querySelector('video');function open(e){last=e&&e.currentTarget;var vs=last&&last.dataset.videoSrc,src=vs||(last&&last.dataset.toolSrc)||f.dataset.src,tt=(last&&last.dataset.toolTitle)||'Media Overlay tool · live demo';if(vs){f.hidden=true;vw.hidden=false;if(vv.getAttribute('src')!==vs){vv.setAttribute('poster',last.dataset.videoPoster||'');vv.setAttribute('src',vs);}vv.currentTime=0;var pp=vv.play();if(pp&&pp.catch)pp.catch(function(){});}else{vw.hidden=true;vv.pause();f.hidden=false;if(f.getAttribute('src')!==src)f.setAttribute('src',src);}m.querySelector('.tm-title').textContent=tt;m.querySelector('.tm-link').setAttribute('href',src);m.setAttribute('aria-label',tt);m.hidden=false;document.documentElement.classList.add('tm-lock');m.querySelector('.tm-close').focus();}
+  function close(){vv.pause();m.hidden=true;document.documentElement.classList.remove('tm-lock');if(last)last.focus();}
   document.querySelectorAll('[data-tool-open]').forEach(function(b){b.addEventListener('click',open);});
   m.querySelectorAll('[data-tool-close]').forEach(function(b){b.addEventListener('click',close);});
   m.addEventListener('click',function(e){if(e.target===m)close();});
